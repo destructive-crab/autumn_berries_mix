@@ -24,14 +24,14 @@ public sealed class AnimatorSystem : IPreRendererSystem
     {
         foreach (int entity in filter.Entities)
         {
-            ref Animator animator = ref world.GetFrom<Animator>(entity);
+            ref Animator animator = ref world.Comp<Animator>(entity);
             foreach (AnimatorState state in animator.States)
             {
                 if (state.Validate(ref animator))
                 {
                     if (animator.CurrentState != state.Id)
                     {
-                        world.GetFrom<SpriteAnimation>(entity)
+                        world.Comp<SpriteAnimation>(entity)
                              .SetClip(animator.Container.Get(state.ClipName));
                         
                         animator.CurrentState = state.Id;

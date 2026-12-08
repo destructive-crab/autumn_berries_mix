@@ -1,0 +1,282 @@
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('2','pending','XENOLOGIST','https://inheogames.itch.io/xenologist','07/05/2026','Inheo Games','Вы играете за "Ксенолога" который путешествует по галактике для изучения инопланетных существ #хоррор','["Windows","Horror","Simulator","Puzzle","3D","Free","OknoApproved"]'),
+	 ('3','pending','Practical Cosmism Demo','https://pulchersol.itch.io/practical-cosmism','07/01/2026','pulchersol','Хоррор-выживалка в ps1 стиле с элементами строительства, создания производственных цепей, крафтом, зомбе. В демке представлены основные механики и конечная цель - постройка маяка и выход под землю. В будущем будут вылазки в подземелья за лутом.','["Survival","Horror","Windows","\u003C100mb","Free","3D"]'),
+	 ('4','pending','ПРИТЧА ОБ ОКНЕ','https://runkostyaesy-entertaiment.itch.io/istoria-o-okne','06/30/2026','Runkostyaesy Entertaiment','Притча об Окне — короткая игра о разработчике, который был уверен, что его проект сможет изменить мир. Перед вами — Окно. Не просто часть стены, а символ великой идеи, настоящего искусства и надежды на то, что игра может быть чем-то большим, чем товар. Рядом — морковка. Потому что так потребовал геймджем. Или рынок. Или кто-то, кто лучше вас знает, что продаётся.','["Windows","Adventure","3D","\u003C100mb","Free"]'),
+	 ('5','pending','No Journey Ens Alone','https://quintli.itch.io/nojourneyendsalone','06/30/2026','NorQuintli','2D метроидвания о путешествии собаки Норы в «царстве доброй охоты». Приключение рассказывающее о том, что мы никогда не расстаемся с теми, кого мы любим. Геймплей состоит из исследования мира, общения с его обитателями, и, конечно, накусывания искаженных духов. Основная задача игрока остановить искажение этого мира для того, чтобы восстановить цикл перерождения.','["Windows","MacOS","Adventure","2D","Free"]'),
+	 ('6','pending','KIPU - HEAD','https://gluten64.itch.io/kipuhead','06/28/2026','Gluten64','Неужели камень виде головы может быть опасен? Убирай и Наблюдай за камнем головы и близко без костюма не подходи Зеленые сгустки сами появляются на камне вдруг когда что-то пойдет не так?','["Windows","Horror","Action","3D","\u003C100mb","Free"]'),
+	 ('7','pending','FINAL ROUTE','https://0bsessi0n.itch.io/final-route','06/28/2026','0bsessi0n','у меня вышел второй проект! буду рад любому отзыву ❤️','["Windows","Free","3D","Horror"]'),
+	 ('8','pending','HANDOVER','https://store.steampowered.com/app/4137700/HANDOVER/','06/28/2026','Jolly Fox','Пародийная комедийная хоррор игра на тематику популярного культа. Особенностью игры является получение урона игроком при атаках. Игра состоит всего лишь из двух уровней: обучение и сюжет. Сюжетный уровень можно пройти разными способами, также имеются две концовки. Проект был создан в Godot Engine за несколько месяцев.','["3D","Paid","Fighting","Windows"]'),
+	 ('9','pending','God Krazis','https://corrosivemug.itch.io/god-krazis','06/20/2026','CorrosiveMug','Сыграй за дерзкого гоблина и сразись с мощными боссами разной сложности, используя магические посохи и холодное оружие — мастерство и тактика помогут пройти скользкие пути к победе, а уникальные способности и точный расчет заставят упасть каждого титана!','["Web","2D","Free","\u003C100mb","Arcade","Bullet Hell"]'),
+	 ('10','pending','The Lost Game','https://teesgames.itch.io/thelostgame','06/17/2026','TEES Games','Это игра о мальчике, который, бродя по улице, увидел кассету с игрой, когда он вставил ее в свой компьютер, начало происходить что-то странное.','["Free","2D","Windows","Adventure","Horror","Platformer"]'),
+	 ('11','pending','WhiteWorld','https://vesk-may.itch.io/white-world','06/12/2026','Vesk','Багов наверное много будет, не бейте','["Free","3D","Horror","Windows","Simulator","OknoApproved"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('13','pending','Knight''s Errand','https://s.team/a/3452990','06/04/2026','Mark Shumarov','Roguelite в духе HoMM для тех, у кого нет времени на классические пошаговые стратегии, но кто жаждет глубокого тактического геймплея после работы. Соберите армию из бойцов с уникальными способностями, усиливайте их артефактами героя, переламывайте ход битвы с помощью заклинаний и побеждайте армии других игроков.','["Windows","Strategy","2D","RPG","Free"]'),
+	 ('14','pending','The night trip','https://coconut4ck.itch.io/the-night-trip','06/03/2026','coconut4ck','No additional info','["Horror","3D","Free","Windows","Linux"]'),
+	 ('15','pending','STOP','https://coconut4ck.itch.io/stop','06/03/2026','coconut4ck','Игра с глубоким смыслом','["Horror","Windows","3D","Free"]'),
+	 ('16','pending','Unplug it!','https://colormanyt.itch.io/unplug-it','06/03/2026','ColorManYT','Игра проходится быстро.','["Windows","\u003C100mb","Free","3D","Horror","OknoApproved"]'),
+	 ('17','pending','Without A Trace','https://0bsessi0n.itch.io/without-a-trace','06/03/2026','0bsessi0n','привет, буду очень рад если сможешь хоть немного оценить мою игру! спасибо заранее!','["Windows","Adventure","Horror","3D","Free"]'),
+	 ('18','pending','No Address Found','https://wyland.itch.io/no-address-found','06/03/2026','wyland','Low-Poly хоррор про детектива, который расследует таинственную пропажу девушки. Игроку предстоит изучать файлы на компьютере жертвы, просматривать даркнет сайты, опрашивать соседей, использовать OSINT-инструмент. В игре также есть ARG, в финале которого вы получили 15-значный код, который нужно отправить мне в лс @newyland','["Windows","Horror","3D","Free"]'),
+	 ('20','pending','The core','https://coconut4ck.itch.io/the-core','06/01/2026','coconut4ck','The core - игра, в которой нужно опуститься вниз на 40 км к ядру планеты, изучить его, а затем вернуться обратно. По пути будут препятствия: поломка вещей, опасные организмы. Мы находимся сразу в спец. кабине, в большом буре. Там есть несколько кнопок: 3 серые кнопки - починки, 3 разные кнопки: изучение ядра, старт/стоп - запускает или останавливает бур, flash кнопка - при нажатии отпугивает организмы, рычаг - при зажатии охлаждает бур.','["Windows","3D","Free","Survival"]'),
+	 ('21','pending','VOIDSTRIDE','https://coconut4ck.itch.io/voidstride','06/01/2026','Аноним','VOIDSTRIDE — это динамичный шутер, в котором главная задача — уничтожение! Мы — Страйд 1, робот, который прибудет в виртуальное пространство людей, чтобы уничтожить вирус и его ядро. Этот вирус распространился по всему виртуальному пространству, поглотил множество людей в этом пространстве и вышел в реальный мир, и чем глубже вы в него погружаетесь, тем хуже становится ситуация.','["Windows","Linux","Action","Shooter","3D","Free","OknoApproved"]'),
+	 ('22','pending','Grow the Woods','https://zanydev.itch.io/grow-the-woods','05/31/2026','ZanyDev','Привет окно, мне очень нравится что ты делаешь, я тоже снимаю видео и делаю игры, можно будет что нибудь сделать вместе)','["Free","\u003C100mb","Windows","Web","Simulator"]'),
+	 ('25','pending','LEFT IN THE DARK','https://kwetka.itch.io/left-in-the-dark','05/28/2026','Kwetka','No additional info','["Visual Novel","2D","Free","Web","Windows"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('27','pending','Helios Contract','https://kwetka.itch.io/helios-contract','05/28/2026','Kwetka','No additional info','["Arcade","Rogue-like","2D","Free","OknoApproved","Windows","Web"]'),
+	 ('28','pending','Dodger','https://rgo-999.itch.io/dodger','05/27/2026','RGO_999','Dodger — это бесконечная аркадная игра, в которой вы играете за белый треугольник, которому нужно уворачиваться от предметов, чтобы выжить… Игра выполнена в ретро-стиле с использованием векторной графики.','["Arcade","2D","Free","Windows"]'),
+	 ('29','pending','Heart abyss','https://store.steampowered.com/app/1892100/HEART_ABYSS/','05/22/2026','DEADMAP','Heart Abyss is a brutal action-platformer inspired by Japan during the 17th and 18th centuries. Wake up your inner beast and take vengeance on those who put a collar around your neck. Find your sister and uncover the mystery behind the disappearance of all jinkos
+для альфа-тестеров: 
+https://disk.yandex.ru/d/h6ku22N9EdpWqA','["Adventure","2D","Platformer","Windows"]'),
+	 ('31','pending','Antarctic Grave','https://store.steampowered.com/app/4387000/Antarctic_Grave/','05/18/2026','Kalina Developers','Survival horror в Антарктиде. Демка уже в июне, а релиз осенью 26. Тг: https://t.me/KalinaDev','["Survival","Horror","Free","Adventure","3D","Windows","MacOS","Linux"]'),
+	 ('33','pending','Mouse in Basement','https://colormanyt.itch.io/mouse-in-basement-by-colormanyt','05/17/2026','ColorMan YT','Игра ещё в состоянии демо, но набрать аудиторию не получается.','["Horror","Survival","3D","Windows","Free","OknoApproved"]'),
+	 ('34','pending','Deep Pixel Melancholy','https://store.steampowered.com/app/3694190/Deep_Pixel_Melancholy/','05/16/2026','ok/no','Вы застряли во временной петле в далеком северном городе. Разгадайте эту тайну и решите, стоит ли вообще пытаться сбежать.','["Visual Novel","2D"]'),
+	 ('35','pending','Cat Hood','https://pigeon24-studio.itch.io/cat-hood-phys','05/16/2026','DeadPigeon','Это волновой шутер, в котором все построено на физике. Если что, в игре есть баг, который я не знаю пофиксил или нет, но настройки могут не настроиться сами :P','["Shooter","3D","Windows","Free","OknoApproved"]'),
+	 ('38','pending','No Brain','https://serpulio.itch.io/no-brain','05/14/2026','Serpulio','НЕВЕРОЯТНОЕ цифровое приключение МАКСВЕЛЛА. остальное на странице. Ps. Милая игра про тысячелетнюю войну максвелла и креветок. Таинственная концовка??? Наслаждайтесь этим masterpiece.','["Windows","Linux","Shooter","Action","Adventure","3D","\u003C100mb","Free"]'),
+	 ('40','pending','PsyPro','https://store.steampowered.com/app/3999100/PsyPro/','05/13/2026','Sector13 Studio','Пока только демка, релиз (возможно/надеемся к) концу лета 2026 или осенью.','["Horror","3D","Windows","Free"]'),
+	 ('41','pending','Life In The Sewer','https://bee-fly-games.itch.io/lifeinsewers','05/13/2026','eromop:/','Life in the sewer - это комедийное приключение/песочница. Действия игры проходят в мире канализации, там живут люди и животные, которые устали от однотипных будней и пришли в канализацию за свободой и наслаждением','["Adventure","3D","Sandbox","Windows","Free","OknoApproved"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('43','pending','The Friendliest Dungeon','https://darkeer.itch.io/the-friendliest-dungeon','05/12/2026','darkeer','https://t.me/swag2026swag тг канал игры','["Adventure","Platformer","3D","Web","Windows","Free","OknoApproved"]'),
+	 ('44','pending','Mycelium Protocol','https://store.steampowered.com/app/4426050/Mycelium_Protocol/','05/10/2026','SIMIRIALS','Наш тг: https://t.me/ыходим уmyceliumprotocol Вже в 2026 году. Открыты для сотрудничества.','["2D","Visual Novel"]'),
+	 ('46','pending','Cyber Grid','https://firlik.itch.io/cyber-grid','05/10/2026','Firlik','Пошаговый рогалик-головоломка в retrowave стилистике','["Cards","Rogue-like","2D","Windows","Web","Free","\u003C100mb"]'),
+	 ('47','pending','HYPER CITY PARKOUR','https://octobus-game.itch.io/hyper-city-parkour','05/09/2026','OCTOBUS GAME','HYPER CITY PARKOUR -- Это 3D платформер ВЫ — РОБОТ НА КОЛЁСАХ ВАША ЦЕЛЬ — ДОЙТИ ДО СВОЕГО ДОМА Вам придётся прыгать по домам!!! (И всё?) НЕТ! ВЫ ОТПРАВЛЯЕТЕСЬ В ПУТЕШЕСТВИЕ НА РАЗНЫЕ ПЛАНЕТЫ ТАКИЕ КАК: ТРОПИЧЕСКАЯ ПЛАНЕТА ОСТРОВОВ ЛАВОВАЯ ПЛАНЕТА ГОР ЗАСНЕЖЕННАЯ ПЛАНЕТА И ДОБИРАЕТЕСЬ ИЗ ТОЧКИ A В ТОЧКИ Б','[]'),
+	 ('48','pending','SoulFeed','https://vividevv.itch.io/soulfeed','05/09/2026','ViviDevv','бул(щит)летхелл','["Bullet Hell","Rogue-like","\u003C100mb","Free","2D","Windows","Web"]'),
+	 ('49','pending','baabgaldai.3d slomannaja versija','https://xxxandra-ultra-bro-2012.itch.io/baabgaldai3d','05/09/2026','xxxandra2012','всем пиривет етам ая старая икра в ней многа ниприятных маментав но в целам пайдёть в икре вам нужно играть за кампьютерную рыбу и убивать кампьютерных рыю','["Shooter","3D","\u003C100mb","Free","Windows","OknoApproved"]'),
+	 ('50','pending','UnderBox','https://shvap.itch.io/undergruz','05/09/2026','Shvap','Странная коробка, обладающая огромной силой, вторглась в мир монстров. Многие защитники подземелья пали в неравной борьбе за свою свободу! Вы — отважный человек, полный решимости положить конец бесчинствам коробки. Сразитесь с обладателем могущественной силы и спасите этот мир! Всё в ваших руках! Ну ОЧЕНЬ странная пародия на известную игру "UNDERTALE", сделанная на джем "Бархат"','["Bullet Hell","2D","Free","\u003C100mb","Windows"]'),
+	 ('51','pending','Начало "Последнего Дня"','https://shvap.itch.io/devastablance-last-day-prologue-re-makealpha-test','05/09/2026','Shvap','После событий игры "Devastablance. Mountain Brotherhood" между мусорщиками и арбитрами заключается союз. Теперь сеть лабораторий НИИ, в которых из сгустков магии и радиации производятся артефакты(Которые в свою очередь обладают различными свойствами), вне закона. Легендарный мусорщик по прозвищу "Пуля" отправляется вместе со своим товарищем в одну из таких лабораторий, где должен раздобыть три легендарных артефакта.','["2D","Free","\u003C100mb","Windows"]'),
+	 ('52','pending','Горное Братство','https://store.steampowered.com/app/2894900/Devastablance_Gornoe_Bratstvo/','05/09/2026','Shvap','Динамичное научно-фантастическое приключение, события которого происходят в сеттинге пост-апокалипсиса, катализатором которого является ужасающая масштабами ядерная война.','["Windows","Linux","Puzzle","Platformer","Shooter","2D","Paid"]'),
+	 ('54','pending','The Gatekeeper','https://vipsoszzx.itch.io/the-gatekeeper','05/09/2026','vipsoszzx','Ваша задача - распределять души в Рай😇 или Ад👿 по их поступкам и качествам, приобретенным за время жизни. По мере продвижения по карьерной лестнице до главного Стража врат будут добавляться все новые и новые механики и усложнения.','["Simulator","3D","Web","Free","\u003C100mb"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('55','pending','Math.Rogue','https://vipsoszzx.itch.io/mathrogue','05/09/2026','vipsoszzx','Собери мощные выражения из карт-чисел (1, 2, 3...) и операций (+, -, *, /) на ограниченном поле! Твоя цель каждый раунд — ПРЕВЫСИТЬ заданное число!','["\u003C100mb","Free","Cards","2D","Puzzle","Web","Windows","Rogue-like"]'),
+	 ('56','pending','Dread Deal','https://vipsoszzx.itch.io/dread-deal','05/09/2026','vipsoszzx','Это карточная игра, цель которой — собрать комбинацию ближе к 21. Если переберете — проиграете, поэтому важно решать, стоит ли брать карту.','["\u003C100mb","Free","3D","Puzzle","Rogue-like","Cards","Windows","Web"]'),
+	 ('57','pending','Cubenastice(Кубнастика)','https://rgo-999.itch.io/cubenastice','05/09/2026','RGO_999','Имеет 90 уровней, в жанре головоломки(в приоритете головоломки связанные с механизмами и электричеством), является ремейком моего 2,5-летнего проекта на скретч','["2D","\u003C100mb","Free","Windows","Puzzle"]'),
+	 ('58','pending','HELLJUMP','https://watashiiiiii.itch.io/helljump','05/09/2026','Watashiiiiii','Желательно подождать 05.11.2026, крупный геймпленый апдейт запланирован, но в целом обычный режим (PvE) изменениям практически не подвергся, но опять же рекомендую дождаться. Будет мясо)','["Shooter","3D","Free","Windows"]'),
+	 ('61','pending','Repeat it Again','https://igrik030.itch.io/repeat-it-again','07/14/2026','igrik','Головоломка про цифровой мир. Много одинаковых уровней,много различных прохождений.','["Platformer","Puzzle","2D","\u003C100mb","Free","Windows"]'),
+	 ('62','pending','Dot Survival','https://rgo-999.itch.io/dot-survival','07/14/2026','RGO_999','Dot Survival(скор. Дот) - это аркадный буллет-хелл в котором вы играете за черную точку, что должна выжить 100 секунд в хаосе из красных монстров! Сделана на скретче, и перенесена в веб-билд.','["2D","Free","Web","Bullet Hell","Arcade"]'),
+	 ('63','pending','Irohasu Delivery Co','Irohasu Isshiki','07/16/2026','yvkino','Доставка тофу в стране, где тофу никто не ест
+
+Холодный минималистичный симулятор вождения с элементами визуальной новеллы. Вдохновлён Initial D, Neon White и атмосферой Скандинавии.','["Racing","3D","Windows","Free"]'),
+	 ('69','pending','Mystery Office','https://vectorrush.itch.io/mystery-office','07/21/2026','VectorRush','Полу психологический хоррор от первого лица в стиле знаменитой серии игр Fears To Fathom.Вы работаете за офисного рабочего который постоянно перерабатывает. Однажды он начал замечать какие-то странности и потихоньку видеть странные события.','["Horror","\u003C100mb","Free","3D","Windows"]'),
+	 ('71','pending','Create & Suffer','https://imzefirka.itch.io/create-and-suffer','07/24/2026','ImZefirka','Игра в жанре bullet hell, где в каждом раунде вы выбираете одно новое смертельное препятствие из множества возможных. Чем выше стоимость препятствия, тем больше очков вы зарабатываете за каждый ход, однако тем сложнее становиться выжить.','["2D","Bullet Hell","Web","Windows","Free","\u003C100mb"]'),
+	 ('72','pending','Atom','https://coconut4ck.itch.io/atom','07/25/2026','Аноним','The year is 1928. You are Wilhelm Karlovich von Reuter—a man of science, a ghost of the old world, and one of the last great minds willing to touch the sun.
+
+The world is standing on the edge of a new age, but no one has the courage to light the fuse. They call it madness. We call it progress. While other scientists cower behind equations on paper, we have agreed to stare directly into the abyss. For a fortune in dollars—and for the sake of histo','');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('75','pending','PORTALKILL','https://coffee-dev-3.itch.io/portalkill-beta','07/31/2026','Coffee Dev :3','PORTALKILL - бумер шутер с механикой порталов. Эксперимент, что будет, если скрестить динамику Ultrakill и порталы. Вышло ли интересно, тебе решать)','["3D","Shooter","Free","Windows","Linux"]'),
+	 ('77','pending','Shawarma','https://happpybread.itch.io/shawarma','07/31/2026','HapppyBread','Вы играете за бездомного, который делает шаурму, на этом всё...
+ВНИМАНИЕ: это прям ранняя и сырая версия игры','["Windows","Linux","MacOS","\u003C100mb","Simulator","3D","Free"]'),
+	 ('84','pending','The Night Trip: Tornado','https://coconut4ck.itch.io/the-night-trip-tornado','08/10/2026','coconut4ck','Вы — Марк, едете домой после долгой рабочей ночи, когда внезапно начинает формироваться торнадо EF3. Вам нужно как можно быстрее уехать, чтобы спастись, но по пути вы встречаете охотника за бурями, у которого сломалась машина. Вы подвозите его, и вы вдвоем мчитесь прочь от гигантского смерча, но, к сожалению, не успеваете добраться до безопасной зоны вовремя...','["3D","Horror","Windows","Linux","MacOS","Free"]'),
+	 ('85','pending','Loss Of Faith','https://trustill.itch.io/loss-of-faith','08/10/2026','trustill','Loss Of Faith - это моя первая небольшая игра в жанре сюрвайвл хоррор, стилизованная под ретро с низкобитной и "хрустящей" графикой. Игра создавалась лично мной в течении нескольких месяцев и была вдохновлена играми про Слендера, Слендерину. Тестеры в лице моих знакомым в основном выделяют атмосферу, страх и музыку','["Horror","3D","Free","Windows"]'),
+	 ('86','pending','The Night Contract 2','https://velsulata.itch.io/the-night-contract-2','08/10/2026','velsulata','Короткая хоррор игра, выживание.
+Цель: прожить 3 ночи, выполняя квоту и избавляясь от аномалий.
+Следить за все будет старость, которая пристрелит тебя при любой удобной ситуации.','["3D","Horror","Windows","\u003C100mb","Free"]'),
+	 ('89','pending','The Terrible Outcome','https://savokekk.itch.io/the-terrible-outcome','08/12/2026','savokekk','По сюжету Юс(вы) приезжает в деревню и поселяется в доме, который остался ему от его родителей. Однажды, выйдя из дома, он встречает странного жителя, который предлагает ему отправиться с ним в пещеру. В этой пещере находится ядро всего мира, и он просит его о помощи, ему нужен последний источник энергии. Не осознавая последствий своих действий, он помогает ему, и это становится началом пути, который приводит к точке невозврата','["2D","Windows","Free","Adventure"]'),
+	 ('95','pending','Idle poker','https://2oo7.itch.io/idle-poker','08/17/2026','2oo7','Кликер, где основной целью является открытие новых покерных комбинаций и покупка слотов под карты для повышения дохода.','["Web","Cards","Arcade","2D","Free","\u003C100mb"]'),
+	 ('96','pending','Бюро добрых дел','https://leshy33.itch.io/burodobrihdel','08/18/2026','Аноним','"Бюро добрых дел" - это визуальная новелла, в которой вы играете за путешественницу во времени, работающую на самую добрую в мире корпорацию. Общайтесь с жителями сектора Г, выполняйте их просьбы снова и снова, но не дайте рутине поглотить вас!','["Windows","Visual Novel","2D","Free"]'),
+	 ('98','pending','Interrogation of the Otherworldly','https://lomik1234.itch.io/interrogation-o-t-o-demo','08/19/2026','lomik1234','Поинт энд клик хоррор в ретро стиле с элементами визуальной новеллы.
+Вы сотрудник компании, которая занимается исследованием существ, которые отличаются от земных (Позже в народе их прозвали аномалиями). Вам надо исследовать полузаброшенные места и выполнять приказы компании.
+Но все ли здесь так легко. . ?','["Windows","Horror","Visual Novel","Puzzle","3D","2D","Free"]'),
+	 ('103','pending','ListWay','https://vipsoszzx.itch.io/listway','08/21/2026','vipsoszzx','В этой игре от первого лица вам предстоит пробираться через генерируемые комнаты. Ваша цель — найти нужные предметы и успеть сдать их в терминале квоты','["Windows","Free","\u003C100mb","3D","Action","Survival","Web","OknoApproved"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('104','pending','I.T.M','https://gluten64.itch.io/itm','08/22/2026','Gluten64','SHORT, STORY-DRIVEN GAME MADE IN A SHORT AMOUNT OF TIME, SET IN THE WINTER OF 1997 IN CANADA','["3D","Free","Windows","Horror","Action","Survival","OknoApproved"]'),
+	 ('106','pending','Your Perfect Game Studio','https://rgo-999.itch.io/your-perfect-game-studio','08/30/2026','RGO_999','Your Perfect Game Studio - это игра, в которой вы создаете свою собственную игровую студию. Покупайте коридоры, нанимайте работников, и создавайте игру своей мечты! Первая версия игры создана за 2 дня в рамках Okno Summer Jam.','["Windows","Free","2D","Simulator","Okno Summer Jam","\u003C100mb"]'),
+	 ('108','pending','Human, Help!','https://molodrum.itch.io/human-help','08/31/2026','molodrum, ZigZack','Вы оказываетесь в лабиринтах тестового комплекса, где каждый шаг — это математический расчет и проверка на сообразительность. Главный герой HelpMee абсолютно не способен передвигаться самостоятельно! Чтобы довести его до финишной зеленой клетки, вам придется буквально «запрограммировать» его траекторию, грамотно расставив и активировав интерактивные механизмы на сетке уровня.
+
+Каждый уровень — это логическая задача на контроль векторов, таймингов','["Windows","Linux","MacOS","Puzzle","Action","2D","\u003C100mb","Free"]'),
+	 ('109','pending','Your Computer Is Locked!','https://coconut4ck.itch.io/your-computer-is-locked','09/06/2026','tg @coconut4ck','Вам предложили сыграть в новую игру, но внезапно оказалось, что это вирус. Пройдите мини-игру, чтобы получить код и выиграть!','["Windows","Linux","MacOS","Android","2D","Free"]'),
+	 ('110','pending','The Meat Organism With Blood','https://lomik1234.itch.io/the-meat-organism-with-blood','09/07/2026','notlomik4444','Мясная стратегия с большим количество мясы
+(Экспериментальный хоррор, вдохновленная Frostpunk, Scorn и Iron lung.)
+мясо
+плоть
+кровь','["Windows","Visual Novel","Puzzle","Strategy","Arcade","RPG","2D","3D","\u003C100mb","Okno Summer Jam","Free"]'),
+	 ('114','pending','OUTPATIENT','https://daniellechoster.itch.io/outpatient','09/09/2026','DanielleChoster','Бесконечный рогалик про пациента на каталке, с наркотикам под ней и спистолетом в руке','["Windows","3D","Free","Rogue-like","Shooter","Arcade","Horror","OknoApproved"]'),
+	 ('115','pending','Loop Protocol','https://daniellechoster.itch.io/loop-protocol','09/09/2026','Daniellechoster','Пишешь код - смотришь результат. 
+Пишешь свои собственные алгоритмы, проходишь уровни. Никаких лишних кнопок - лишь простые функции из которых собирается управление.','["Windows","Android","Platformer","2D","Free","\u003C100mb","Puzzle"]'),
+	 ('116','pending','The "True" Way','https://vectorrush.itch.io/the-true-way','09/09/2026','VectorRush','Рефлексивный хоррор, сделанный за 6 дней. В ней я описал одну из проблем в повседневной жизни каждого. Проходиться меньше 5 минут. Баги не исключены.','["Windows","Horror","3D","\u003C100mb","Free"]'),
+	 ('117','pending','Depth of Mind','https://store.steampowered.com/app/3711100','09/09/2026','FunB4nan','JRPG Roguelike  с элементами психологического хоррора. Игроку предстоит погрузиться в разум человека, чтобы очистить его от психологических заболеванийелиз 1. Р4 сентября 2026','["Windows","Horror","Rogue-like","Cards","Strategy","RPG","2D","3D","Paid","\u003C100mb"]'),
+	 ('123','pending','The Loopa','https://xlebncat.itch.io/theloopa','09/10/2026','Xlebncat','Незнакомец оставил вам лупу.
+Она проявит вещи, скрытые от чужих глаз.','["Windows","Puzzle","Horror","Adventure","Free","3D","OknoApproved"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('131','pending','Snowmen vs Humans','https://brokenmaskorg.itch.io/snowmen-vs-humans','09/10/2026','Broken Mask','Это небольшая новогодняя инди игра в жанре Tower Defence с лёгким и незамысловатым сюжетом. Это первая игра от нашей небольшой инди студии "Broken Mask".
+Сюжет прост: Неудачливый подмастерье Санты сжёг огромную партию имбирных печенюшек, из-за чего был изгнан. Злоба затаилась в его сердце, из-за чего он с помощью чар поработил всю деревню. И теперь снеговики, верные помощники Санты, должны защитить фабрику по изготовлению подарков!','["Windows","Puzzle","Strategy","2D"]'),
+	 ('132','pending','Gold for Retirement','https://store.steampowered.com/app/3513800/Gold_for_Retireme','09/10/2026','Dagonn','Gold for Retirement — это хардкорный платформер, который бросит вам вызов и заставит проявить все свои навыки!','["Windows","Platformer","2D","Paid"]'),
+	 ('137','pending','Stay in the rhythm','https://store.steampowered.com/app/4102240/Stay_in_the_rhyth','09/10/2026','Олег Бучинский','ритм-игра, рогалик, булитхелл. При создании я вдохновлялся играми "BPM - Bullets Per Minute" и The Binding of Isaac','["Windows","Rogue-like","Arcade","Bullet Hell","2D","Paid","\u003C100mb"]'),
+	 ('139','pending','CINDERBLOCK CHALLENGE','https://gamejolt.com/games/cinderblock/1032353','09/10/2026','red_dog126','В этой игре вы можете призывать наггетсы, парировать кирпичи с газелью, оказаться в финансовом кризисе, получать китайскую рекламу, разбивать шлакоблок с помощью русско-китайского словаря, начать ядерную войну и многое другое. Всё это будет сопровождаться динамичным геймплеем с элементами шутера и музыкой.','["Windows","Android","Shooter","Action","Bullet Hell","2D","Free","\u003C100mb"]'),
+	 ('146','pending','Battle Against Kerfur','https://xamerate.itch.io/battleagainstkerfur','09/10/2026','Xamerate','Фан-игра по Undertale и VotV, где вы сражаетесь с кошкороботом-убийцей.
+📅📅📅
+Это ДКЙСТВИТЕЛЬНО крутая ИГРА ЛОЛ','["Windows","Android","Web","Bullet Hell","2D","Free","\u003C100mb","Fighting"]'),
+	 ('147','pending','Oracle: Made in USSR','https://may-lobachyov.itch.io/oracle-made-in-ussr','09/10/2026','Май Лобачёв','На компьютер пользователя попадает странная папка. После открытия в ней обнаруживается какой-то банальный ИИ ассистент с легендой создания в неком "НИИ им. Блинова". Кажется, с ним можно пообщаться. 
+
+Прим: Демонстрационная версия игры, имеющая ограниченный список вопросов и немного ивентов.','["Windows","Simulator","2D","OknoApproved"]'),
+	 ('148','pending','Chess - Like','https://krestyks-studio.itch.io/chess-like','09/10/2026','KrestYk''s Studio','Простой "Ад пуль" (не очень простой)
+Станьте чёрной пешкой и проживите как можно дольше на доске белых фигур!
+Каждые 15 секунд цвет доски меняется, а каждые 30 секунд игра усложняется в 2 раза.
+В данной версии появились скины и челленджи!
+Поиграем, в шахматы, сударь?..','["Windows","Bullet Hell","Action","2D","\u003C100mb"]'),
+	 ('149','pending','Woolgather','https://store.steampowered.com/app/4438500/Woolgather/?beta=','09/10/2026','PUR GAMES','Это хоррор в котором вы играете за волка , на которого охотятся ОВЦЫ УБИЙЦЫ. Следите за голодом и выполняйте активности чтобы выжить','["Windows","Horror","Survival","3D","2D"]'),
+	 ('150','pending','STANOK','https://lowasher.itch.io/stanok','09/10/2026','Lowash_, Fyyaa__','Вы - заключенный в тоталитарной стране и вас (с вашими почившими коллегами) отправили на комбинат по изготовлению "Ядра демона", для первой ядерной бомбы Велико-сибирского государства!
+Вам очень повезло! Ведь на ваших плечах лежит задача ТОЛЬКО ЛИШЬ смотреть за приборами и показателями, а автоматика сделает все за вас!
+
+(Игра очень (ОЧЕНЬ) сырая, так как была создана в попыхах для проекта в колледж, могут быть баги)','["Windows","Simulator","Strategy","3D","Free"]'),
+	 ('151','pending','Undead sed Butter','https://tsewiq.itch.io/undead-sed-butter','09/10/2026','tsewiq','Это визуальная новелла с элементами там иногда ходить можно(забыл как накзывается...). это совсем крастно, основное описание есть на итаче(краткий сюжет игры и варнинги)','["Windows","Visual Novel","2D","Free"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('152','pending','Mayak','https://store.steampowered.com/app/3910330/Mayak/','09/10/2026','Nikita Nplus1','Что такое Mayak -- это нарисованное вручную 2D-приключение/ВН о сигнале из космоса, в котором закодированы простые числа 3571 -> 3559 -> 3557. Все числа простые, и они уменьшаются как обратный отсчет. Вы играете за молодого астронома, который начинает изучать сигнал и постепенно раскрывает его тайну.
+Атмосфера: уютная, романтическая, загадочная и иногда мрачная. Ещё там есть туповатые шутки и милый кот.','["Windows","Adventure","2D"]'),
+	 ('153','pending','Dizalia RPG','https://dikarier.itch.io/dizalia-rpg','09/10/2026','Dikarier Studio','Dizalia RPG - сюжетная Dark Fantasy RPG с активной боевой системой, souls-like прокачкой и свободой действий. Тебе дали шанс начать жизнь с чистого листа. Но действительно ли с чистого? Ты больше не тот, кем был несколько попыток назад. В игре присутствуют эротические сцены, но по умолчанию они отключены.','["Windows","Android","RPG","2D","Paid","Free"]'),
+	 ('155','pending','GOLUBI','https://store.steampowered.com/app/4943100/GOLUBI/','09/11/2026','ArtemL','Атмосферное сюрреалистическое сюжетное приключение. Исследуйте комнаты, дома и улицы, общайтесь с персонажами и решайте головоломки. Наблюдайте, слушайте и собирайте историю из фрагментов, ведь игра не объясняет, что происходит','["Windows","Adventure","Puzzle","2D","3D","Paid"]'),
+	 ('156','pending','JACKNARK','https://lazurut.itch.io/jacknark','09/11/2026','Octobus Game (Lazurut, Moonlight, MaxLish)','ВЫ САДОВНИК 
+Выращивайте и продавайте овощи 
+
+Звучит вроде легко да ?
+
+НО ПОЧЕМУ ТО НА ВАС ВЕЧНО НАПАДАЮТ МЕНТЫ 
+(даже не знаю почему ) 
+
+ПОКУПАЙТЕ ОРУЖИЕ ИИИИИИ 
+убивайте ментов 
+ЦУНАМИ ИЗ ГОВНА ПРИБЛИЖАЕТСЯ.....
+(Сможете прожить 100 волн ????) (тупой вопрос кто в это будет играть)
+УПРАВЛЕНИЕ: 
+
+W/A/S/D - передвижение
+Space - прыжок
+
+Ctrl - присесть 
+
+Q -  Смена Оружия','["Windows","Strategy","Survival","Arcade","Action","3D","Free"]'),
+	 ('157','pending','Harold.exe - Demo Version 1.2b','https://m1n1-0h.itch.io/haroldexe','09/11/2026','HelloWorld! prod.','Игра c эстетикой старых windows  (98,95,2000), MS-DOS, Screensaver,BIOS
+Мечтали о таком?
+Вы - 19 летний Сэм, приехали к своей тёте и увидели старый компьютер 90-х годов. Ваша тётя объясняет, то что это компьютер ее мертвого мужа Гарольда, который умер от редкой болезни. Вы решаетесь посмотреть что там находится, и натыкаетесь на рабочем столе на очень странный файл...','["Windows","Horror","Adventure","2D","3D","Free"]'),
+	 ('160','pending','Plants vs Zombies 8-bit','https://catronick.itch.io/pvz8bit','09/11/2026','CaTronick','Фан игра по Plants vs Zombies. Новые растения, зомби, а также погодные условия, которые будут всячески мешать и помогать игроку!','["Windows","Strategy","Arcade","2D","\u003C100mb","Free"]'),
+	 ('163','pending','Wake Up','https://fim0z.itch.io/wake-up','09/12/2026','Fim0z','Вы оказываетесь в странном сне, из которого не можете проснуться. Единственный выход исследовать этот мир и найти порталы, ведущие в различные места.','["Windows","Adventure","Horror","3D","Free"]'),
+	 ('167','pending','Post modern chess','https://fantom-door.itch.io/post-modern-chess','09/12/2026','Fantom Door','игра основанно на видео ктотакопса по бесконечным шахматам. хоть и ктотакопс создает игру по своему ыидео однако я сделал это первее.
+так или иначе. игра представляет собой рпг с замажкой на рогалик на 1 час. игра харадкорная поэтому да.','["Windows","Adventure","Rogue-like","RPG","2D","Free"]'),
+	 ('168','pending','Mega PIZZA Co','https://coconut4ck.itch.io/mega-pizza-co','09/13/2026','tg @coconut4ck','Привет! Меня зовут Вика, и я занимаюсь доставкой пиццы.   
+
+— Несколько дней назад вы устроились на работу в очень хорошую компанию, Mega PIZZA Co., которая готовит и доставляет вкусную пиццу... ОЧЕНЬ БЫСТРО!
+
+— У вас будет всего пара минут, чтобы доставить пиццу клиенту домой, но будьте осторожны, чтобы пицца не испортилась — тогда клиент будет доволен и поставит вам 5 звезд!
+
+Удачи!','["Windows","Linux","MacOS","Android","Action","Arcade","Racing","3D","Free","OknoApproved"]'),
+	 ('170','pending','PRIORS','https://mygreatgstory.itch.io/priors','09/13/2026','MyGreatGStory','PRIORS - это пазл-игра от первого лица в стиле Source о сотрудничестве с самим собой.
+Буквально: с вашими собственными прошлыми попытками.
+
+Создано для maxter jam за 3 дня.','["Windows","Puzzle","3D","Free","Platformer"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('173','pending','Lusa the Cathead','https://gern05.itch.io/lusa-the-cathead','09/13/2026','Gern05','Испытайте погружение в абсолютно новую альтернативную реальность.
+Уникальное смешение модернизированного скоростного платформера ретро-образца (наподобии 2D тайтлов серии Sonic the Hedgehog) и RPG-механик. Упор не только на геймплей, но на сюжет и иммерсию. Все игровые механики - часть мира.
+
+...
+
+Ynk cuarj hk g vkxlkiz bkyykr.','["Windows","Platformer","Adventure","RPG","Action","2D","Free"]'),
+	 ('174','pending','Syntezis','https://talit35kekw.itch.io/syntazis','09/13/2026','talit35','Однажды странствуя по космосу, вы обнаружили загадочное устройство,
+ее, честно, было трудно затащить на корабль...
+Она вам шепчет, и вы не можете устоять. Что она хочет приготовить?
+Сыграйте в синтез, синтезируйте новое.
+Благодаря - Синтез-машине... Прямиком из космоса...','["Windows","Puzzle","Horror","Adventure","3D","2D","Free"]'),
+	 ('176','pending','UU','https://augenblick848.itch.io/uu','09/13/2026','Talit35','Канун Хэллоуина, и ваши новые друзья...','["Adventure","Puzzle","RPG","2D","3D","Windows","Web"]'),
+	 ('177','pending','Unter Druck','https://eeriesun.itch.io/under-pressure','09/14/2026','eeriesun','штука про подводную лодку','["Windows","Horror","3D","Free","Okno Summer Jam","\u003C100mb","OknoApproved"]'),
+	 ('178','pending','Scoundrel','https://myosotis-gs.itch.io/scoundrel','09/14/2026','Myosotis_GS','Scoundrel — это классическая карточная игра, созданная Заком Гейджем и Куртом Бигом. Раньше это была обычная колода карт на столе, но теперь всё иначе! Спуститесь в глубины любимого подземелья, представшего в совершенно новой атмосфере.
+
+Сразитесь с 26 грозными противниками — с умом используйте каждое найденное оружие и зелье! Правила стали строже и рассчитаны на опытных игроков: здесь нет места ошибкам! Совершенствуйте свои навыки и ставьте новы','["Windows","Cards","Rogue-like","Arcade","3D","\u003C100mb","Free"]'),
+	 ('180','pending','Blue Life: Escape Or Drown','https://molodrum.itch.io/blue-life','09/15/2026','molodrum, ZigZack','An atmospheric first-person survival horror game where the isolation of the open ocean meets the intense pressure of protecting a helpless life.
+
+Атмосферный хоррор-симулятор выживания от первого лица, в котором изоляция посреди открытого океана сочетается с огромным напряжением, вызванным необходимостью защищать беспомощное существо.','["Windows","Linux","Horror","Survival","3D","\u003C100mb"]'),
+	 ('182','pending','Slay the GoblinZ!','https://store.steampowered.com/app/4787200/Slay_the_GoblinZ_','09/16/2026','Burg Entertainment','Привет! Указана ссылка на ДЕМО-версию игры, которая не очень актуальна на данный момент, более актуальные скрины и трейлер есть на основной странице игры. Это Инкрементальная 2д игра про уничтожение орд Гоблинов с малой Rigue-like составляющей.','["Windows","Rogue-like","Arcade","2D","\u003C100mb","Okno Summer Jam"]'),
+	 ('183','pending','E-Files','https://saint2150.itch.io/bleeding-and-dying','09/17/2026','Cube_Studio','The internet remembers a lot. But some things were better left undiscovered.
+For years, “Redroom” was dismissed as just another creepy story from anonymous forums. Nonsense, an urban legend, someone’s twisted imagination. But after the release of the secret files, things started to look very different.
+
+E-FILES is a horror game inspired by the classics of the PlayStation 1 era. Low-poly graphics, grimy textures, screen interference, and fixed cam','["Windows","Linux","Platformer","Horror","3D","Free"]'),
+	 ('184','pending','Я не робот!','https://store.steampowered.com/app/3954370/Im_not_a_robot/','09/17/2026','@Nikzzon','"Я не робот" - это атмосферный хоррор c олдскульным 3D и чёрным юмором, который рассказывает о быстром заработке 300 долларов в тёмной подворотне. Звучит безопасно, согласны?','["Windows","Horror","Arcade","Adventure","3D","Paid"]'),
+	 ('187','pending','Crazy Way Sage Demo','https://slibby-team.itch.io/crazy-way-demo','09/17/2026','Slibby Team','Будучи офисным работником вы оказываетесь совсем в другом мире, где вам придется пройти безумные уровни и общаться с не менее сумасшедшими жителями этой страны','["Windows","Platformer","Adventure","Action","2D","Free"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('189','pending','EchoDrive','https://kick-de-generat.itch.io/carxaos','09/18/2026','Kick_de_Generat','С каждым разом ты сам себе становишься препядствием','["Web","Racing","Arcade","3D","\u003C100mb","Free"]'),
+	 ('194','pending','Zurbagan','https://gleg3002.itch.io/zurbagan','09/23/2026','Gleeg3002','Это простой пазл про кубы и нажимные плиты с киллерфичей в виде рыбалки и езды на велосипеде','["Windows","Platformer","Simulator","Puzzle","3D","Free"]'),
+	 ('195','pending','Concrete Noise [DEMO]','https://pyrodevelop.itch.io/concrete-noise','09/24/2026','https://t.me/pyrodevelop','Жанр: Психоделический PSX хоррор-шутер от первого лица.
+​Описание:
+Главный герой тяжелое время страдает от психозов и сидит на сильных препаратах. Обычная поездка за красивым кадром на крышу заброшки превращается в кошмар — один пропущенный прием таблеток полностью ломает реальность, выплескивая на него жуткие галлюцинации.
+​Примечание к Demo 1.0: Данный срез показывает самое начало истории — вылазку на заброшку, первый приступ и вводную боевку.','["Android","Horror","Shooter","3D","Free"]'),
+	 ('199','pending','The Sky is Haunting','https://vortexbound.itch.io/the-sky-is-haunting','09/24/2026','Vortexbound Systems','Тебе нужно сбежать, используя всё, что есть под рукой.','["Windows","Web","Horror","Simulator","3D","Free","\u003C100mb"]'),
+	 ('200','pending','Question','https://coconut4ck.itch.io/question','09/24/2026','tg @coconut4ck','Вам предстоит пройти тест, состоящий из 500 различных вопросов, среди которых есть как очень простые, так и очень сложные. Постарайтесь ответить на все вопросы за 30 минут, а в конце мы узнаем результаты','["Windows","Linux","MacOS","3D","Free","\u003C100mb","Puzzle"]'),
+	 ('202','pending','FORM 12-T','https://savokekk.itch.io/form-12-t','09/26/2026','savok','FORM 12-T эта короткий ретрохоррор от первого лица о ночной смене в закрытом техническом кабинете.
+Ваша работа проста: проверять магнитно-оптические диски, читать находящиеся на них файлы, проверять целостность данных и принимать решение диск типа ИСПРАВЕН, СБОЙ или должен быть УНИЧТОЖЕН ААА💥💥','["Windows","Horror","3D","\u003C100mb","Free","OknoApproved"]'),
+	 ('204','pending','.Vermicular.','https://puchura.itch.io/vermicular','09/27/2026','Puchuracult','Запертому внутри идеального кокона, вам лишь остается прожить день за день в бесконечном отпуске, пока в вашей жизни не вонзаются новые больные краски. Сможете ли вы выдержать незаметное и остаться человеком?
+        Загадочный паразит, что распространился в привычном обиталище с пугающей скоростью, обратив вашу высылку в отпуск в добровольное заключение под надзором образованного на скорую руку комитета жилых блоков.','["Web","Visual Novel","2D","Free"]'),
+	 ('206','pending','Something extra','https://fi7games.itch.io/something-extra','09/28/2026','Fi7Games','это короткая игра про работника киоска который делает напитки (типа хоррор)','["Windows","Horror","3D","Free"]'),
+	 ('207','pending','Not This Life','https://atamanpixels.itch.io/not-this-life','09/28/2026','https://t.me/AtamanPixelsGameDev','"Not This Life" - RPG с необычной механикой управления через файловую систему Windows.
+
+Вместо обычного меню игрок получает чёрный блокнот, куда можно вводить команды, похожие на СЬВ. Через них можно перемещаться, взаимодействовать с файлами, находить секреты и решать головоломки. Некоторые элементы игры спрятаны прямо в папках и файлах компьютера. Игра на раннем этапе разработки.','["Windows","Adventure","Puzzle","RPG","2D"]'),
+	 ('208','pending','What I Was Allowed to Remember','https://gamepatmake.itch.io/what-i-was-allowed-to-remember','09/29/2026','Gamepatmake','What I Was Allowed to Remember - пиксельная головоломка про хронику, которую никто не должен был записать
+
+Есть место, которого нет на картах. Поле, овраг, пара сухих деревьев и черта, которую почти не видно. Кто её перешёл, тот остаётся. Там никто не умирает.
+
+Вы - рассказчик без имени и лица. Слова из хроники разбежались, и их нужно вернуть: найти в мире, на табличках, в чужих разговорах, и вписать в пропуски. Не то слово хроника сотрёт. А иног','["Windows","Puzzle","Visual Novel","Adventure","2D","Free"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('209','pending','Echolocation','https://gav-entertainment.itch.io/echolocation','10/01/2026','StilAlive','Подводный хоррор от первого лица для 1-4 игроков. Ты — дельфин, отправленный исследовать заброшенный научный центр косаток. Изучай затопленные коридоры, восстанавливай оборудование и выясни, что здесь осталось.','["Windows","MacOS","Horror","Adventure","3D"]'),
+	 ('210','pending','F100','https://coconut4ck.itch.io/f100','10/01/2026','tg @coconut4ck','Вы оказались в ловушке в ночном лесу и можете только оглядываться по сторонам. Но помните, что ваш свет не вечен, и каждый раз, когда вы смотрите в темноту, ваш душевный покой теряется. Чем дольше вы смотрите, тем больше бесчисленных глаз появляется среди деревьев, и наступает момент, когда этого становится слишком много и невыносимо. Это никогда не закончится. Потому что вы сами являетесь частью этого вечного цикла.','["Windows","Horror","Survival","2D","\u003C100mb","Free"]'),
+	 ('211','pending','Save Us, Doctor Faust!','https://store.steampowered.com/app/4988800/Save_Us_Doctor_Fa','10/03/2026','miwaVV','Иммерсивный симулятор средневекового врача. Изучайте болезни, диагностируйте пациентов и создавайте лекарства вручную — от измельчения ингредиентов до дистилляции и смешивания. Ошибка в лечении может стоить пациенту жизни. А еще есть рыбалка вооооот.','["Windows","Simulator","3D","Free"]'),
+	 ('220','pending','PULSE','https://yminstudio.itch.io/pulse','10/06/2026','tyruver','PULSE - это быстрая, напряжённая монохромная аркада на выживание о ритме, дистанции и контролируемом хаосе.
+
+Ты - одна точка в пустом поле. Тапни или кликни, чтобы выпустить расширяющееся кольцо импульса: оно наносит урон всему, чего касается, и притягивает тебя к точке нажатия. Собирай цепочки убийств, копи комбо и заряжай шкалу Перегрузки, чтобы высвободить очищающую экран ударную волну.
+
+На каждом уровне ты выбираешь одно из трёх улучшений. Ск','["Web","Arcade","2D","Free"]'),
+	 ('223','pending','Kami no me','https://coconut4ck.itch.io/kami-no-me','10/09/2026','tg @coconut4ck','Я в коридоре. Это не заканчивается. Записки на стене. "Вперед". Появляются глаза. Увеличение. В конце концов, это исчезает. Стена открывается. Пустой. Божье око. Наблюдающий. сколько вас всего людей?','["Windows","Linux","MacOS","Horror","Survival","3D","\u003C100mb","Free"]'),
+	 ('230','pending','ELEMENTALIT','https://talit35kekw.itch.io/elementalit','10/11/2026','talit35, солнечная белка, и великий тим','Вы - Жаба Степов, вы вылезли из прекрасной уютной лужи, в непонятный мир? И вы были не готовы встретить на своем пути множество противников, хорошо что вы можете их убить, и продвигаться дальше, параллельно разгадывая, что за мир вы попали.','["Windows","Platformer","Adventure","Puzzle","3D","2D","Free"]'),
+	 ('237','pending','project lao','https://matthexin.itch.io/project-lao','10/12/2026','matthexin','шутер в двух цветах','["Windows","Action","Shooter","3D","Free"]'),
+	 ('239','pending','Triple Date Dash','https://paufau.itch.io/triple-date-dash','10/15/2026','paufau','Сегодня у тебя есть шанс завоевать девушку своей мечты, но её лучшие подруги следят за каждым твоим словом и готовы слить тебя при первой же возможности. Но и ты не один! Тысячи зрителей наблюдают за тобой в прямом эфире, ожидая посмеяться, кринжануть или закидать тебя донатами','["Windows","Linux","MacOS","Web","Simulator","2D","Free"]'),
+	 ('242','pending','The cell war','https://coconut4ck.itch.io/the-cell-war','10/15/2026','tg @coconut4ck','The Cell War — это компактная пошаговая стратегическая игра на клеточном поле. Вы начинаете с одной клетки, захватываете территории, строите заводы и нанимаете юнитов. Каждая новая клетка приносит монету — потратьте её на развитие или атаку. Управляйте всего 1-3 действиями за ход: расширяйтесь, стройте, сражайтесь или наносите ядерный удар. Пять уровней сложности, процедурно генерируемые карты и умные противники, которые не сидят на месте. Уютный','["Web","Strategy","Survival","Fighting","Rogue-like","2D","\u003C100mb","Free"]'),
+	 ('243','pending','UnFold House','https://talit35kekw.itch.io/unfold-house','10/17/2026','Talit35, ArkPon, GluTen64, Olqqqa','Осенняя игра на Comfy Jam - Исполните свое желание
+Найдите общий язык с домом.','[]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('245','pending','SYSTEM-1987','https://theshadyshade.itch.io/system-1987','10/19/2026','ShadyShade','1-bit 3D Stealth с элементами платформинга и хакинга.
+Вы - ИИ, живущий в компьютере 1987-ого года.
+К несчастью, кто-то собирается его окончательно отключить.
+Желаю удачи, она вам понадобится.','["Windows","Web","Adventure","Horror","3D","\u003C100mb","Free","Platformer"]'),
+	 ('246','pending','Waiting for You','https://kt4909.itch.io/waiting-for-you','10/20/2026','KeyTrov','Вы — офисный работник по имени Дэниел.
+Как обычно, после работы вы направляетесь домой, но в этот раз ваш автомобиль ломается на пустынной дороге. Вы ловите попутку, и водитель высаживает вас на автобусной остановке, где можно дождаться автобуса, чтобы добраться до дома.
+Однако происходит нечто странное: чем дольше вы там находитесь, тем более загадочным кажется это место.
+Вы начинаете понимать, что вернуться домой будет не так-то просто...','["Windows","Linux","Adventure","3D","Free"]'),
+	 ('247','pending','SHUTERPYPER','https://stasprosolo.itch.io/shuter','10/20/2026','stasprosolo','3D-рогалик от первого лица в стиле Doom. Каждый этаж — одна большая арена: в центре руна, вокруг колонны, скалы и руины, по краям высокие стены. Враги лезут непрерывно, часть из них заходит со спины. Каждые 22 секунды приходит «ОРДА!», и вокруг тебя смыкается кольцо врагов.','["Windows","Web","Rogue-like","Shooter","Arcade","3D","\u003C100mb","Free"]'),
+	 ('248','pending','VOXBOX','https://bilalikus.itch.io/vox-box','10/20/2026','BILALIKUS','VOXBOX - Воксельная физическая игры по типу как Teardown, есть подержка LAN игры и системы модов, игра находится в разроботке также если вы найдете баги пишите мне - voxboxgame@gmail.com','["MacOS","Android","IOS","Windows","Sandbox","Action","Simulator","3D"]'),
+	 ('250','pending','emBARK','https://store.steampowered.com/app/5115150/emBARK/','10/22/2026','Lotok Inc.','это ембарк братанчик','["Windows","Linux","Adventure","3D"]'),
+	 ('252','pending','CHROME ORCHID','https://lkgds.itch.io/chrome-orchid','10/24/2026','Last Known Good.ds (foil_lover, Olegzei)','Шутер, основная механика которого не просто убить всех врагов, а сделать это как можно быстрее и красивее. Каждое оружие не только убивает, но и обладает уникальными механиками для продвижения. Игра вдохновлена Source-играми с приятным мувментом, BunnyHop, Strafe - используй эти механики, чтобы проходить уровни быстро и стильно.','["Windows","Shooter","Action","3D","Free"]'),
+	 ('255','pending','GEORE','https://molodrum.itch.io/geore','10/26/2026','molodrum','u are a child who has ended up (where??) as the result of an experiment. Solve a simple puzzle to escape.
+
+ты — ребёнок, который оказался (где??) в результате эксперимента. реши простую головоломку, чтобы выбраться.','["Windows","Linux","Adventure","Platformer","Puzzle","3D","\u003C100mb","Free"]'),
+	 ('256','pending','Leon&Suharto','https://store.steampowered.com/app/4823420/LeonSuharto/','10/27/2026','Amber Mae Rosenthal','Интерактивная визуальная новелла в жанре драматический триллер.История о мести, любви, преданности и предательстве. Наша особенность заключается в интерактивных механиках, которая влияет на сюжет. А еще игра следит за вами, пока вы играете ;)','["Windows","Linux","MacOS","Adventure","Visual Novel","2D","Paid","Free"]'),
+	 ('258','pending','RED CAT','https://leolohandro.itch.io/redcat','10/30/2026','Lohandro','Игра о милых котятах и их внутренем мире!!!
+Red cat - изометрический экшен рогалик в котором вам предстоит весело бегать и убивать котят!
+Проект находится на стадии прототипа и будет разрабатываться дальше!','["Windows","Web","Action","Rogue-like","Free","3D","2D"]'),
+	 ('263','pending','PARASITE','https://coconut4ck.itch.io/parasite','11/01/2026','tg @coconut4ck','Ты паразит внутри маленькой девочки.
+
+Ты мучаешь ее.
+
+Тебе нужно жить.
+
+Девушка хочет покончить с собой,
+
+если она это сделает, ты умрешь.
+
+Если ты сможешь отговорить ее от этого,
+
+контролировать ее подсознание,
+
+тогда ты выживешь,
+
+ПАРАЗИТ!','["Windows","Linux","MacOS","Free","3D","Horror"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('270','pending','Flower Exist','https://rekordthenukem.itch.io/flowerexist','11/04/2026','RekordTheNukem','Вы играете за человека, который сталкивается с жизненными трудностями, но находит счастье в одном - в своих цветах.Ваша задача - поливать их и не давать им засохнуть: покупайте улучшения, принимайте решения и делайте всё возможное, чтобы цветы не завяли.','[]'),
+	 ('278','pending','SHOT ON SHOT','https://2oo7.itch.io/shot-on-shot','11/08/2026','2007','рубилово мясилово на арене','["Windows","Web","Shooter","Bullet Hell","Action","3D","\u003C100mb","Free"]'),
+	 ('282','pending','GREENWOOD PARK','https://gluten64.itch.io/greenwood-park','11/09/2026','Gluten64','the game tells a short, terrifying story about a girl named Naomi Kurovelle.
+Players will witness her story, occasionally pressing keys to make choices and act as Naomi herself might in those situations...','["Windows","3D","Survival","Action","Horror","Free"]'),
+	 ('285','pending','Reflex','https://vipsoszzx.itch.io/reflex','11/12/2026','vipsoszzx','Аркада на реакцию. Один на арене против орды мячей.
+Есть 4 режима игры и онлайн-лидерборд для всех режимов','["Windows","Web","Arcade","Bullet Hell","3D","\u003C100mb","Free"]'),
+	 ('298','pending','Hospitality: Treat or Eat','https://ksatta.itch.io/hospitality-treat-or-eat','11/19/2026','Ksatta','Игра сделана на чреватый джем. Ты оказываешься в доме-монстр. Монстр заставляет тебя делать конфеты и кормить его в Хелоуинскую ночь, тебе мешают его «кузены», а так же приходят неожиданные гости. Каждый гость - LLM модель со своим характером. Общайся с ним и получай доверие гостя. Можешь пригласить его внутрь или же прогнать, интересно, что понравится больше монстрам? В игре 2 концовки, геймплей 20-25 минут.','["Windows","Linux","MacOS","Adventure","Arcade","3D","Free","\u0427\u0420\u0415\u0412\u0410\u0422\u042B\u0419 \u0414\u0416\u0415\u041C"]'),
+	 ('299','unverified','Frog in the system','https://yodabross.itch.io/frog-in-the-system','11/20/2026','Yodabros','Разработчик игры попал в своё творение и собирает своё сознание по кусочкам а как закончиться история решаешь ты. Игра на ранец стадии разработки. Новости по разработке https://t.me/froggamee','["Windows","Horror","Shooter","3D","Free"]'),
+	 ('301','unverified','Anemoia','https://gamejolt.com/games/Anemoia/1085299','11/20/2026','Mart','backrooms, horror','["Windows","OknoApproved","Horror","3D","Free"]'),
+	 ('303','unverified','Bunker','https://ddrka.itch.io/bunker-online','11/22/2026','DDRka','Bunker Online — это онлайн-ремейк любимой настольной карточной игры, в котором всё, что вы в ней цените, перенесено в современный цифровой формат. Спорьте, блефуйте и докажите, почему вы заслуживаете место в убежище!','["Windows","Android","Rogue-like","Strategy","Cards","Survival","2D","Free"]'),
+	 ('304','unverified','Timberwalk','https://timberwalk.itch.io/timberwalk','11/22/2026','Sabert42','Low-poly песочница выживание в фэнтезийном сеттинге, игра крутится вокруг путешествия по миру на ходячей магической платформе, её можно перестроить, как угодно(в приделах разумного)','["Windows","Adventure","RPG","Shooter","Sandbox","Survival","3D","\u003C100mb","Free","Okno Summer Jam","\u0427\u0420\u0415\u0412\u0410\u0422\u042B\u0419 \u0414\u0416\u0415\u041C"]'),
+	 ('305','unverified','FullTilt','https://nikosa876.itch.io/fulltilt','11/22/2026','','Динамичный хардкорный платформер из нескольких локаций. На уровнях можно получать медали за скорость, а также находить секретные части катриджа для секретного уровня каждой локации.','["Windows","Android","Platformer","Web","Arcade","Action","2D","Free"]');
+INSERT INTO submissions (id,status,name,link,date,author,additionalInfo,tags) VALUES
+	 ('306','unverified','FRACTURED RED','https://store.steampowered.com/app/3870260/FRACTURED_RED/','11/22/2026','тг- https://t.me/dr_wat, коллектив STORY GAMES','Научно-фантастическая визуальная новелла. Глубоко под поверхностью Марса скрывается тайна, которая изменит всё. Шесть исследователей. Один разлом. Никто не вернётся прежним.
+
+Пресс-кит здесь: https://disk.yandex.ru/d/EjMBV-vyWOZXNA','["Windows","Visual Novel","Adventure","2D"]'),
+	 ('307','unverified','Fatal Midnight Dormitory','https://store.steampowered.com/app/5284810/Fatal_MidnightDor','11/27/2026','armormember x Sweatyhand','Fatal Midnight: Dormitory" - психологический хоррор от первого лица. Общежитие. Сосед из другой комнаты пропал. Кажется что за вами следит какой то человек. Сосед ли это...?','["Horror","Simulator","3D","Okno Summer Jam","Windows"]');

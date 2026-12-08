@@ -1,5 +1,4 @@
 using autumn_berries_mix;
-using destruct;
 using destruct.assets;
 using destruct.debug;
 using destruct.developer_tools;
@@ -17,6 +16,7 @@ using destruct.tweens;
 using mix.gameplay.abilities;
 using destruct.postprocessing;
 using destruct.renderer;
+using mix.code_base.gameplay.systems;
 using mix.inputs;
 using Raylib_cs;
 
@@ -74,7 +74,9 @@ public sealed class TestScene : ECSScene, IDependenciesProvider
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new PositionTweenSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new RotationTweenSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new ColorTweenSystem(), Systems));
-
+        
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new PlayerUnitGUISystem(), Systems));
+        
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CursorSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SelectionSoundSystem(), Systems));
         
@@ -85,6 +87,8 @@ public sealed class TestScene : ECSScene, IDependenciesProvider
 
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new HealthSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new GhostSystem(), Systems));
+        
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new UnitAbilityFlagsResetSystem(), Systems));
        
         gameMap.Create(10,10);
         camera.CurrentCamera = new Camera2D();

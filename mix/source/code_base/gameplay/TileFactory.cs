@@ -1,4 +1,3 @@
-using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct;
@@ -15,7 +14,7 @@ public struct TileIds
 {
     //environment
     public const string AutumnTerrain = "autumn_terrain";
-    public const string AutumnTree = "autumn_tree";
+    public const string AutumnTree    = "autumn_tree";
 
     //player units
     public const string Chainy = "chainy";
@@ -37,7 +36,6 @@ public sealed class TileFactory : ITileFactory
     {
         switch (id)
         {
-
             case TileIds.AutumnTerrain:
             {
                 Entity e = world.New()
@@ -92,12 +90,14 @@ public sealed class TileFactory : ITileFactory
                     .With((ref PlayerUnit u) =>
                          {
                              Entity moveAbility = world.New()
-                                 .With(new PlayerUnitAbility(tileEntity.Id, "assets/units/player/move_ability.png"))
+                                 .With(new UnitAbility(tileEntity.Id, "assets/units/player/move_ability.png"))
+                                 .With(new Name("Move"))
+                                 .With(new Description("Allows to move in every direction"))
                                  .With(new MoveAbility());
                              
                              Entity chainsawAttack = world.New()
-                                 .With(new PlayerUnitAbility(tileEntity.Id, "assets/units/player/chainsaw_attack_ability.png"))
-                                 .With(new BasicAttackAbility(1, SFX.Chainsaw));
+                                 .With(new UnitAbility(tileEntity.Id, "assets/units/player/chainsaw_attack_ability.png"))
+                                 .With(new BasicAttackSkill(1, SFX.Chainsaw));
                              
                              u.Default();
                              u.Abilities = [ moveAbility.Id, chainsawAttack.Id ];

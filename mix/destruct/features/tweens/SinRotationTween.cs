@@ -41,14 +41,14 @@ public sealed class SinRotationTweenSystem : IPreRendererSystem
     {
         foreach (int entity in filter.Entities)
         {
-            ref SinRotationTween tween = ref world.GetFrom<SinRotationTween>(entity);
+            ref SinRotationTween tween = ref world.Comp<SinRotationTween>(entity);
 
-            world.GetFrom<Rotation>(entity).Angle = tween.Radius * MathF.Sin(tween.CurrentSinAngle);
+            world.Comp<Rotation>(entity).Angle = tween.Radius * MathF.Sin(tween.CurrentSinAngle);
             
             tween.CurrentSinAngle += Game.DeltaTime*tween.Speed;
             
-            if (world.GetFrom<SinScaleTween>(entity).CurrentSinAngle >= 360)
-                world.GetFrom<SinScaleTween>(entity).CurrentSinAngle = 0;
+            if (world.Comp<SinScaleTween>(entity).CurrentSinAngle >= 360)
+                world.Comp<SinScaleTween>(entity).CurrentSinAngle = 0;
         }
     }
 }

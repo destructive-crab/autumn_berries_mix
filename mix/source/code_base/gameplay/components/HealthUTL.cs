@@ -8,13 +8,12 @@ public static class HealthUTL
 {
     public static void Hit(ECSWorld world, int entity, int damage)
     {
-        world.GetFrom<Health>(entity).Current -= damage;
+        world.Comp<Health>(entity).Current -= damage;
         Tweens.PingPongColorTween(world, entity, new(255, 0, 0, 200), 1200);
-
 
         if (world.HasIn<HitSound>(entity))
         {
-            var sound = world.GetFrom<HitSound>(entity);
+            var sound = world.Comp<HitSound>(entity);
             Game.AudioService.PlaySound(sound.AssetPath, sound.Volume, UTL.RandomPitchForSound());
         }
     }

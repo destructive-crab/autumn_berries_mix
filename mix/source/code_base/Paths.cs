@@ -19,6 +19,12 @@ public struct SpriteAssets
     public const string AutumnTree    = "assets/tiles/autumn_tree.png";
 }
 
+public struct UnitsUI
+{
+    public const string ChainyMoveAbility = "assets/units/player/move_ability.png";
+    public const string ChainyChainsawAbility = "assets/units/player/chainsaw_attack_ability.png";
+}
+
 public struct OverlayAssets
 {
     public const string PointedCellBorder  = "assets/overlay/cell_pointed_by_mivioon.png";

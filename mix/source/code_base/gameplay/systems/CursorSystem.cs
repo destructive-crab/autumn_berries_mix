@@ -10,6 +10,7 @@ namespace destruct.gameplay.systems;
 public sealed class CursorSystem : ISystem, IInputsProcessSystem 
 {
     public string DebugName() => nameof(CursorSystem);
+    
     [Inject] private ECSWorld world;
     [Inject] private ICameraInputSystem inputService;
     

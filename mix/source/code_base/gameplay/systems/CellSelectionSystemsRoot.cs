@@ -62,7 +62,7 @@ public sealed class CellSelectionSystemsRoot : ISystem
         if (cells.Count() != 1) return;
 
         CurrentSelectedCell = cells.Last();
-        World.GetFrom<Position>(selectedCellOverlayEntity).Set(World.GetFrom<Position>(CurrentSelectedCell));
+        World.Comp<Position>(selectedCellOverlayEntity).Set(World.Comp<Position>(CurrentSelectedCell));
             
         Current?.OnCellSelected(CurrentSelectedCell);
         World.Pool<Sprite>().Get(pointedCellOverlayEntity).Hidden = true;

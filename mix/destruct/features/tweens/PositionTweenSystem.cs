@@ -27,8 +27,8 @@ public sealed class PositionTweenSystem : ISystem, IWorldRendererSystem
         if (filter == null || filter.Entities == null) return;
         foreach (int entity in filter.Entities)
         {
-            var tween = world.GetFrom<PositionTween>(entity);
-            if (world.GetFrom<Position>(entity).MoveTowards(tween.Destination, tween.Speed * Game.DeltaTime))
+            var tween = world.Comp<PositionTween>(entity);
+            if (world.Comp<Position>(entity).MoveTowards(tween.Destination, tween.Speed * Game.DeltaTime))
             {
                 world.Pool<PositionTween>().Remove(entity);
                 tween.Completed?.Invoke();

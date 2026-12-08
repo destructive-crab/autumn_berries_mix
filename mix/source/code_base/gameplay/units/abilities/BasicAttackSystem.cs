@@ -1,58 +1,91 @@
 using destruct;
-using destruct.debug;
 using destruct.DI;
+using destruct.ecs;
 using destruct.gameplay.systems;
-using destruct.tweens;
 using mix.gameplay.overlay;
-using Raylib_cs;
 
 namespace mix.gameplay.abilities;
 
-public sealed class BasicAttackSystem : PlayerAbilitySystem<BasicAttackAbility>
+public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGameLogicSystem
 {
-    public override string DebugName() => nameof(BasicAttackSystem);
+    public string DebugName() => nameof(BasicAttackSystem);
 
     [Inject] private OverlayFactory overlayFactory;
-    private AreaTracker areaTracker;
+    [Inject] private SelectionSystem selectionSystem;
+    [Inject] private GameMap gameMap;
 
-    public BasicAttackSystem()
+    private IFilter filter;
+
+    private IEnumerable<int> currentOverlay;
+
+    protected override void AfterWorldInjected()
     {
-        areaTracker = Game.G<DIKernel>().InjectWithBase(new AreaTracker());
+        filter = World.Filter()
+            .In<BasicAttackSkill>()
+            .Evaluate();
     }
 
-    protected override void SelectAbilities(IEnumerable<int> selectedAbilities)
+    public void Process()
     {
-        foreach (int ability in selectedAbilities)
+        foreach (int entity in filter.Entities)
         {
-            var area = areaTracker.TrackWith<Health>(ability, PositionOf(ability), c => true);
-            areaTracker.RegisterDependenciesThatWillBeDeletedWhenTrackStoppedFor(ability, overlayFactory.SpawnAttackPointers(area));
+            if (World.Comp<UnitAbility>(entity).WasDeselected) Deselect();
+            if (World.Comp<UnitAbility>(entity).WasSelected)   Select(entity);
         }
     }
 
-    protected override void DeselectAbilities(IEnumerable<int> deselectedAbilities)
+    private void Select(int entity)
     {
-        foreach (int ability in deselectedAbilities)
-            areaTracker.StopTrack(ability);
+        if (CurrentId != -1) Deselect();
+        
+        CurrentId = entity;
+        
+        Vec2I position = World.GetCellPositionOfUnitFromSkill(entity);
+        IEnumerable<Vec2I> cells = gameMap.GetExistingCellsAroundPositionThatHaveEntityWith<Health>(position);
+                
+        currentOverlay = overlayFactory.SpawnAttackPointers(cells);
+
+        selectionSystem.PushAsFirstProcessor(this);
     }
 
-    protected override void OnCellWithHealthSelected(Vec2I cellPosition)
+    private void Deselect()
     {
-        if (areaTracker.TryGetAreaIdIfCellInIt(cellPosition, out var ability))
+        if (CurrentId == -1)
         {
-            PerformHit(ability, cellPosition);
+            throw new Exception($"No current ability selected. Trying to perform deselection in {nameof(BasicAttackSystem)}");
         }
+        
+        World.Delete(currentOverlay);
+        currentOverlay = null;
+        selectionSystem.RemoveProcessor(this);
+        CurrentId = -1;
     }
 
-    private void PerformHit(int ability, Vec2I cellPosition)
+    public override bool Validate(int selectedEntity)
     {
-        foreach (int entity in Map.GetEntities(cellPosition))
+        if (CurrentId == ECSWorld.INVALID_ENTITY)
         {
-            if (World.HasIn<Health>(entity))
+            throw new Exception($"No ability selected but selection processor of {nameof(BasicAttackSystem)} is not removed from selection system");
+        }
+        
+        if (World.HasIn<Cell>(selectedEntity) && gameMap.IsNeighbors(selectedEntity, gameMap.GetCellOfTile(World.GetUnitOfSkill(CurrentId))))
+        {
+            if (gameMap.TryGetTopTileWith<Health>(selectedEntity, out var tileToAttack))
             {
-                Game.AudioService.PlaySound(AbilityComponent(ability).SoundPath, 0.8f, UTL.RandomPitchForSound());
-                HealthUTL.Hit(World, entity, AbilityComponent(ability).Damage);
+                PerformHit(tileToAttack);
+                Deselect();
             }
         }
+
+        return true;
+    }
+
+    private void PerformHit(int entityToHit)
+    {
+        if (CurrentId == ECSWorld.INVALID_ENTITY) throw new Exception("Cannot perform hit because no skill selected");
+        
+        Game.AudioService.PlaySound(CurrentSkill().SoundPath, 0.8f, UTL.RandomPitchForSound());
+        HealthUTL.Hit(World, entityToHit, CurrentSkill().Damage);
 
         //if (World.HasIn<Animator>(attackerUnit))
         //{
@@ -62,7 +95,7 @@ public sealed class BasicAttackSystem : PlayerAbilitySystem<BasicAttackAbility>
         //        animator.HasTrigger("basic_attack");
         //}
         
-        World.RemoveFrom<Selected>(ability);
-        CurrentTurn.RemovePoints(1);
+        World.RemoveFrom<Selected>(CurrentId);
+        CurrentTurn().RemovePoints(1);
     }
 }

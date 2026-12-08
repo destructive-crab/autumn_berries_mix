@@ -1,5 +1,7 @@
 using destruct;
+using destruct.debug;
 using destruct.DI;
+using destruct.ecs;
 using destruct.gameplay.systems;
 using destruct.renderer;
 using destruct.tweens;
@@ -7,78 +9,110 @@ using mix.gameplay.overlay;
 
 namespace mix.gameplay.abilities;
 
-public sealed class MoveAbilitySystem : PlayerAbilitySystem<MoveAbility>
+public static class GameplayUTL
 {
-    public override string DebugName() => nameof(MoveAbilitySystem);
+    public static int GetUnitOfSkill(this ECSWorld world, int ability)
+    {
+        return world.Comp<UnitAbility>(ability).OwnerUnit;
+    }
 
-    private AreaTracker areaTracker;
-
-    [Inject] private readonly OverlayFactory overlayFactory;
+    public static Vec2I GetCelPosition(this ECSWorld world, int cellId)
+    {
+        return world.Comp<Cell>(cellId).Position;
+    }
     
-    protected override void SelectAbilities(IEnumerable<int> selectedAbilities)
+    public static Vec2I GetCellPositionOfTile(this ECSWorld world, int tile)
     {
-        if (areaTracker == null) areaTracker = new(Map, World);
-        
-        foreach (int ability in selectedAbilities)
+        return world.Comp<Cell>(world.Comp<Tile>(tile).CellId).Position;
+    }
+
+    public static int GetCellIdOfUnit(this GameMap map, int unitId)
+    {
+        return map.GetCellOfTile(unitId);
+    }
+    
+    public static Vec2I GetCellPositionOfUnitFromSkill(this ECSWorld world, int ability)
+    {
+        return world.GetCellPositionOfTile(world.Comp<UnitAbility>(ability).OwnerUnit);
+    }
+}
+
+public sealed class MoveAbilitySystem : SelectionProcessor, IGameLogicSystem
+{
+    public string DebugName() => nameof(MoveAbilitySystem);
+    
+    [Inject] private readonly OverlayFactory overlayFactory;
+    [Inject] private readonly GameMap gameMap;
+    [Inject] private readonly SelectionSystem selectionSystem;
+    
+    private ECSWorld world;
+    private TurnState turnState;
+
+    private IFilter abilities;
+    private int currentSkill;
+    private List<int> currentOverlay;
+    private HashSet<Vec2I> availableCells = new();
+    
+    protected PlayerTurn CurrentTurn => turnState.CurrentTurn as PlayerTurn;
+
+    [Inject]
+    private void Inject(ECSWorld world, TurnState turnState)
+    {
+        this.world = world;
+        this.turnState = turnState;
+        abilities = world.Filter().In<MoveAbility>();
+    }
+    
+    public void Process()
+    {
+        foreach (int entity in abilities.Entities)
         {
-            Vec2I position = World.GetFrom<Position>(UnitOf(ability)).ToRoundedV2I(); 
-            IEnumerable<Vec2I> cells = areaTracker.TrackWithout<BlockCell>(ability, position, c => true);
-            areaTracker.RegisterDependenciesThatWillBeDeletedWhenTrackStoppedFor(ability, overlayFactory.SpawnArrows(cells, position));
+            if (world.Comp<UnitAbility>(entity).WasDeselected) Deselect(entity);
+            if (world.Comp<UnitAbility>(entity).WasSelected)   Select(entity);
         }
     }
 
-    protected override void DeselectAbilities(IEnumerable<int> deselectedAbilities)
+    private void Select(int entity)
     {
-        foreach (int ability in deselectedAbilities)
-        {
-            areaTracker.StopTrack(ability);
-        }
+        currentSkill = entity;
+        Vec2I position = world.GetCellPositionOfUnitFromSkill(entity);
+        IEnumerable<Vec2I> cells = gameMap.GetExistingCellsAroundPositionThatDoesNotHaveEntitiesWith<BlockCell>(position);
+                
+        foreach (var vec2I in cells) availableCells.Add(vec2I);
+                
+        currentOverlay = overlayFactory.SpawnArrows(cells, position);
+
+        selectionSystem.PushAsFirstProcessor(this);
     }
 
-    protected override void OnFreeCellSelected(Vec2I cellPosition)
+    private void Deselect(int entity)
     {
-        bool moveWasPerformed = false;
-        
-        areaTracker.Foreach((int abilityId, IEnumerable<Vec2I> cells) =>
-        {
-            if (cells.Contains(cellPosition))
-            {
-                PerformMove(abilityId, cellPosition);
-                moveWasPerformed = true;
-                return true;
-            }
-
-            return false;
-        });
-
-        if (!moveWasPerformed)
-        {
-            DeselectCurrent();
-        }
-    }
-
-    protected override void OnBlockedCellSelected(Vec2I cellPosition)
-    {
-        DeselectCurrent();
+        if (entity != currentSkill) throw new Exception("Move Ability was deselected. But its not current ability in system");
+                
+        currentSkill = -1;
+        world.Delete(currentOverlay);
+        availableCells.Clear();
+        selectionSystem.RemoveProcessor(this);
     }
 
     private void PerformMove(int abilityId, Vec2I destPosition)
     {
-        int unit = UnitOf(abilityId);
+        int unit = world.GetUnitOfSkill(abilityId);
 
-        if (World.HasIn<Sprite>(unit))
+        if (world.HasIn<Sprite>(unit))
         {
-            World.GetFrom<Sprite>(unit).MirroredHorizontal = World.GetFrom<Position>(unit).X > destPosition.X;
+            world.Comp<Sprite>(unit).MirroredHorizontal = world.Comp<Position>(unit).X > destPosition.X;
         }
         
-        World.Pool<PositionTween>().New(unit, (ref PositionTween t) =>
+        world.Pool<PositionTween>().New(unit, (ref PositionTween t) =>
         {
+            CurrentTurn.Mute = true;
             List<AudioService.SoundLoopController> walkSounds = new(2);
-            foreach (int entity in Map.GetEntities(destPosition))
+            foreach (int entity in gameMap.GetEntities(destPosition))
             {
-                if (World.HasIn<TileWalkSound>(entity))
+                if (world.HasIn<TileWalkSound>(entity))
                 {
-                    string soundAssetPath = World.GetFrom<TileWalkSound>(entity).SoundAssetPath;
+                    string soundAssetPath = world.Comp<TileWalkSound>(entity).SoundAssetPath;
                     AudioService.SoundLoopController loopController = new AudioService.SoundLoopController();
                     Game.AudioService.PlaySoundLoop(soundAssetPath, 0.4f, Random.Shared.Next(90, 101)/100f, loopController);
                     walkSounds.Add(loopController);
@@ -87,23 +121,42 @@ public sealed class MoveAbilitySystem : PlayerAbilitySystem<MoveAbility>
             t.Destination = destPosition;
             t.Speed = 2;
 
-            if (World.HasIn<SinScaleTween>(unit))
+            if (world.HasIn<SinScaleTween>(unit))
             {
-                World.GetFrom<SinScaleTween>(unit).Speed += 2;
-                World.AddComponentFor(unit, new SinRotationTween(10, 20));
+                world.Comp<SinScaleTween>(unit).Speed += 2;
+                world.AddComponentFor(unit, new SinRotationTween(10, 20));
                     
                 t.Completed += () =>
                 {
-                    World.RemoveFrom<SinRotationTween>(unit);
-                    World.GetFrom<Rotation>(unit).Angle = 0;
-                    World.GetFrom<SinScaleTween>(unit).Speed -= 2;
+                    CurrentTurn.Mute = false;
+                    world.RemoveFrom<SinRotationTween>(unit);
+                    world.Comp<Rotation>(unit).Angle = 0;
+                    world.Comp<SinScaleTween>(unit).Speed -= 2;
                     foreach (var loop in walkSounds) loop.Stop();
                 }; 
             }
         });
 
-        Map.MoveTile(UnitOf(abilityId), destPosition);
-        World.Pool<Selected>().Remove(abilityId);
+        gameMap.MoveTile(world.GetUnitOfSkill(abilityId), destPosition);
+        world.Pool<Selected>().Remove(abilityId);
         CurrentTurn.RemovePoints(1);
+    }
+
+    public override bool Validate(int selectedEntity)
+    {
+        LGR.PM(selectedEntity + " " + currentSkill);
+        if (currentSkill == -1) return true;
+        if (world.HasIn<Cell>(selectedEntity))
+        {
+            var p = world.Comp<Cell>(selectedEntity).Position;
+            LGR.PENUMERABLE(availableCells);
+            if (availableCells.Contains(p))
+            {
+                PerformMove(currentSkill, p);
+                Deselect(currentSkill);
+            }
+        }
+
+        return true;
     }
 }

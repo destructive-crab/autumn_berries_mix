@@ -34,8 +34,8 @@ public class AnimationCursorReactionSystem : ISystem
             {
                 if (w.HasIn<SpriteAnimation>(entity))
                 {
-                    w.GetFrom<Animator>(entity).SetCondition(w.GetFrom<CursorAnimationReaction>(entity).Idle, true);
-                    w.GetFrom<Animator>(entity).SetCondition(w.GetFrom<CursorAnimationReaction>(entity).Hovered, false);
+                    w.Comp<Animator>(entity).SetCondition(w.Comp<CursorAnimationReaction>(entity).Idle, true);
+                    w.Comp<Animator>(entity).SetCondition(w.Comp<CursorAnimationReaction>(entity).Hovered, false);
                 }
             }
         }
@@ -43,8 +43,8 @@ public class AnimationCursorReactionSystem : ISystem
         currentHover = entities;
         foreach (int entity in currentHover)
         {
-            w.GetFrom<Animator>(entity).SetCondition(w.GetFrom<CursorAnimationReaction>(entity).Hovered, true);
-            w.GetFrom<Animator>(entity).SetCondition(w.GetFrom<CursorAnimationReaction>(entity).Idle, false);
+            w.Comp<Animator>(entity).SetCondition(w.Comp<CursorAnimationReaction>(entity).Hovered, true);
+            w.Comp<Animator>(entity).SetCondition(w.Comp<CursorAnimationReaction>(entity).Idle, false);
         }
     }
 }

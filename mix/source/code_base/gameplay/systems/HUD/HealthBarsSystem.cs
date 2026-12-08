@@ -60,9 +60,9 @@ public sealed class HealthBarsSystem : IGUISystem
     private void DrawHealthBar(int entity)
     {
         string label = $"Health {entity}";
-        ref Health health = ref w.GetFrom<Health>(entity);
+        ref Health health = ref w.Comp<Health>(entity);
         
-        if (w.HasIn<Name>(entity)) label = w.GetFrom<Name>(entity).Value;
+        if (w.HasIn<Name>(entity)) label = w.Comp<Name>(entity).Value;
         
         deGUI.BeginContainer(0, 40, HealthBarWidth, HealthBarHeight);
         deGUI.ContainerBorder();

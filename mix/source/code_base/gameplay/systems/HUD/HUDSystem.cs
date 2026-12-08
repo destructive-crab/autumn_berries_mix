@@ -59,7 +59,7 @@ public sealed class HUDSystem : ISystem, IGUISystem
 
             if (world.Pool<PlayerUnit>().Has(entity))
             {
-                ref PlayerUnit unit = ref world.GetFrom<PlayerUnit>(entity);
+                ref PlayerUnit unit = ref world.Comp<PlayerUnit>(entity);
                 playerUnitAbilities = unit.Abilities;
                 selectedAbility = unit.PreviousSelectedAbility;
             }
@@ -86,7 +86,8 @@ public sealed class HUDSystem : ISystem, IGUISystem
     private void DrawPlayerTurnHUD(PlayerTurn playerTurn)
     {
         deGUI.TextXCenter($"Points left {playerTurn.PointsLeft}", 30, 30, Color.White);
-        ActionsPanel();
+        //ActionsPanel();
+        
         DescriptionsPanel();
     }
 
@@ -112,11 +113,11 @@ public sealed class HUDSystem : ISystem, IGUISystem
             {
                 foreach (var ability in playerUnitAbilities)
                 {
-                    PlayerUnitAbility abilityComponent = world.GetFrom<PlayerUnitAbility>(ability);
+                    UnitAbility abilityComponent = world.Comp<UnitAbility>(ability);
                     if (!world.Pool<Selected>().Has(ability))
                     {
                         if (selectedAbility == ability) selectedAbility = -1;
-                        if (deGUI.ImageButton(abilityComponent.Icon, 10 + deGUI.NextX(), 10, 60, 60))
+                        if (deGUI.ImageButton(abilityComponent.DefaultIcon, 10 + deGUI.NextX(), 10, 60, 60))
                         {
                             if (selectedAbility != -1)
                             {

@@ -56,8 +56,8 @@ public sealed class RotationTweenSystem : IGameLogicSystem
 
         foreach (int entity in filter.Entities)
         {
-            ref RotationTween tween    = ref world.GetFrom<RotationTween>(entity);
-            ref Rotation      rotation = ref world.GetFrom<Rotation>(entity);
+            ref RotationTween tween    = ref world.Comp<RotationTween>(entity);
+            ref Rotation      rotation = ref world.Comp<Rotation>(entity);
                 
             rotation.Angle = UTL.MoveTowards(rotation.Angle, tween.DestinationValue, Game.DeltaTime*tween.Speed);
 

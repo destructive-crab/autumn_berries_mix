@@ -5,6 +5,7 @@ using destruct.ecs;
 using destruct.gameplay.systems;
 using destruct.postprocessing;
 using destruct.renderer;
+using mix.gameplay.abilities;
 
 namespace destruct;
 
@@ -40,7 +41,7 @@ public sealed class GameMap
     {
         foreach (int cell in cells)
         {
-            world.GetFrom<Cell>(cell).Entities.Clear();
+            world.Comp<Cell>(cell).Entities.Clear();
         }
 
         foreach (int entity in entities)
@@ -52,7 +53,7 @@ public sealed class GameMap
             }
 
             var p = GetCellPositionForTile(entity);
-            world.GetFrom<Tile>(entity).CellId = cells[V2IToIndex(p)];
+            world.Comp<Tile>(entity).CellId = cells[V2IToIndex(p)];
             GetCell(p).Entities.Add(entity);
         }
     }
@@ -156,7 +157,50 @@ public sealed class GameMap
 
         return result;
     }
+    
+    public void ProcessCellsAround(Vec2I position, Action<Vec2I> valid, int radius = 1)
+    {
+        for (int x = -radius; x <= radius; x++)
+        {
+            for (int y = -radius; y <= radius; y++)
+            {
+                if (x == 0 && y == 0) continue;
+                Vec2I cellPosition = position + new Vec2I(x,y);
 
+                if (Contains(cellPosition)) 
+                    valid(cellPosition);
+            }
+        }
+    }
+    
+    public bool IsNeighbors(int aCellEntityId, int bCellEntityId)
+    {
+        return IsNeighbors(world.Comp<Cell>(aCellEntityId).Position, world.Comp<Cell>(bCellEntityId).Position);
+    }
+
+    public bool IsNeighbors(Vec2I a, Vec2I b)
+    {
+        return Contains(a) && Contains(b) && (MathF.Abs(a.X - b.X) + MathF.Abs(a.Y - b.Y)) <= 2;
+    }
+
+    public bool TryGetTopTileWith<TComponent>(int cellId, out int tileId)
+        where TComponent : struct
+    {
+        tileId = GetTopTileWith<TComponent>(cellId);
+        return tileId != ECSWorld.INVALID_ENTITY;
+    }
+
+    public int GetTopTileWith<TComponent>(int cellId) 
+        where TComponent : struct
+    {
+        foreach (int tileId in world.Comp<Cell>(cellId).Entities)
+        {
+            if (world.HasIn<TComponent>(tileId)) return tileId;
+        }
+
+        return ECSWorld.INVALID_ENTITY;
+    }
+    
     public IEnumerable<Vec2I> GetExistingCellsAroundPositionThatHaveEntityWith<TComponent>(Vec2I position,
         int radius = 1)
         where TComponent : struct
@@ -197,16 +241,16 @@ public sealed class GameMap
 
     public void QuitMap(int tileId)
     {
-        ref Cell cell = ref world.GetFrom<Cell>(world.GetFrom<Tile>(tileId).CellId);
+        ref Cell cell = ref world.Comp<Cell>(world.Comp<Tile>(tileId).CellId);
         
         cell.Entities.Remove(tileId);
 
-        world.GetFrom<Tile>(tileId).CellId = -1;
+        world.Comp<Tile>(tileId).CellId = ECSWorld.INVALID_ENTITY;
     }
 
     public bool IsTileAttachedToCell(int tileId)
     {
-        return world.GetFrom<Tile>(tileId).CellId != -1;
+        return world.Comp<Tile>(tileId).CellId != ECSWorld.INVALID_ENTITY;
     }
 
     public void TryMoveTileOrAddToCell(int tileId, Vec2I cellPosition)
@@ -225,7 +269,7 @@ public sealed class GameMap
         {
             GetCell(cellPosition).Entities.Add(tileId);
             
-            world.GetFrom<Tile>(tileId).CellId = GetCellId(cellPosition);
+            world.Comp<Tile>(tileId).CellId = GetCellId(cellPosition);
         }
     }
 
@@ -245,7 +289,7 @@ public sealed class GameMap
         
         GetCell(cellPosition).Entities.Add(tileId);
         
-        world.GetFrom<Tile>(tileId).CellId = GetCellId(cellPosition);
+        world.Comp<Tile>(tileId).CellId = GetCellId(cellPosition);
     }
     
     public void MoveTile(int tileId, Vec2I newPosition)
@@ -256,13 +300,13 @@ public sealed class GameMap
             return;
         }
 
-        ref Cell cell = ref world.GetFrom<Cell>(world.GetFrom<Tile>(tileId).CellId);
+        ref Cell cell = ref world.Comp<Cell>(world.Comp<Tile>(tileId).CellId);
         
         cell.Entities.Remove(tileId);
         
         GetCell(newPosition).Entities.Add(tileId);
         
-        world.GetFrom<Tile>(tileId).CellId = GetCellId(newPosition);
+        world.Comp<Tile>(tileId).CellId = GetCellId(newPosition);
     }
 
     private void DropCellPositionOutOfBoundsError(Vec2I position)
@@ -276,10 +320,12 @@ public sealed class GameMap
 
         if (world.HasIn<Tile>(entity))
         {
-            position = world.GetFrom<Cell>(world.GetFrom<Tile>(entity).CellId).Position;
+            position = world.Comp<Cell>(world.Comp<Tile>(entity).CellId).Position;
             return true;
         }
 
         return false;
     }
+
+    public int GetCellOfTile(int tileId) => world.Comp<Tile>(tileId).CellId;
 }

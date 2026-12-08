@@ -11,10 +11,10 @@ public static class RendererUTL
     {
         if (w.HasIn<DrawOffset>(entity))
         {
-            return w.GetFrom<Position>(entity).ToV2() * Global.PixelsPerUnit + w.GetFrom<DrawOffset>(entity).OffsetInPixels;
+            return w.Comp<Position>(entity).ToV2() * Global.PixelsPerUnit + w.Comp<DrawOffset>(entity).OffsetInPixels;
         }
         
-        return w.GetFrom<Position>(entity).ToV2() * Global.PixelsPerUnit;
+        return w.Comp<Position>(entity).ToV2() * Global.PixelsPerUnit;
     }
 }
 
@@ -71,10 +71,10 @@ public sealed class SpriteRendererSystem : ISystem, IWorldRendererSystem
             Vector2 scale = world.Pool<Scale>().Get(entity).ToV2();
             
             Color color = Color.White;
-            if (world.HasIn<RendererColor>(entity)) color = world.GetFrom<RendererColor>(entity).Value;
+            if (world.HasIn<RendererColor>(entity)) color = world.Comp<RendererColor>(entity).Value;
             
             float rotation = 0;
-            if (world.HasIn<Rotation>(entity)) rotation = world.GetFrom<Rotation>(entity).Angle;
+            if (world.HasIn<Rotation>(entity)) rotation = world.Comp<Rotation>(entity).Angle;
 
             origin = new(origin.X * sprite.Fragment.Rect.Width * scale.X, origin.Y * sprite.Fragment.Rect.Height * scale.Y);
             Rectangle sourceRect = sprite.Fragment.Rect;
@@ -85,8 +85,8 @@ public sealed class SpriteRendererSystem : ISystem, IWorldRendererSystem
                 sourceRect.Height *= -1;
 
             Rectangle destinationRect = new(RendererUTL.GetRendererPosition(world, entity), sprite.Fragment.Rect.Width, sprite.Fragment.Rect.Height);
-            destinationRect.Width *= world.GetFrom<Scale>(entity).X;
-            destinationRect.Height *= world.GetFrom<Scale>(entity).Y;
+            destinationRect.Width *= world.Comp<Scale>(entity).X;
+            destinationRect.Height *= world.Comp<Scale>(entity).Y;
 
             Raylib.DrawTexturePro(sprite.Fragment.Texture.Get(), sourceRect, destinationRect, origin, rotation, color);
         }

@@ -1,7 +1,14 @@
 namespace destruct.ecs;
 
+public static class ECS
+{
+    public const int INVALID_ENTITY = -1;
+}
+
 public sealed class ECSWorld
 {
+    public const int INVALID_ENTITY = -1;
+    
     private readonly Dictionary<int, IEntityComponentPool> pools = new();
     private EntityData[] entities;
     
@@ -48,12 +55,17 @@ public sealed class ECSWorld
         return entity;
     }
 
+    public void Delete(IEnumerable<int> entityIds)
+    {
+        foreach (int id in entityIds) Delete(id);
+    }
+
     public void Delete(int entityId)
     {
         if (entityId < 0 || entityId > lastEntityId)
             throw new Exception($"Invalid entity id: {entityId}");
         if (entities[entityId].World == null)
-            throw new Exception("Entity not created or was destroyed");
+            throw new Exception("Entity is not created or was destroyed");
 
         for (var i = 0; i < entities[entityId].Components.Count; i++)
         {
@@ -69,8 +81,8 @@ public sealed class ECSWorld
     {
         return pools[index];
     }
-
-    public ref TComponent GetFrom<TComponent>(int entityId) 
+    
+    public ref TComponent Comp<TComponent>(int entityId) 
         where TComponent : struct 
         => ref Pool<TComponent>().Get(entityId);
 
@@ -79,7 +91,7 @@ public sealed class ECSWorld
     {
         if (!HasIn<TComponent>(entityId)) Pool<TComponent>().New(entityId);
 
-        return ref GetFrom<TComponent>(entityId);
+        return ref Comp<TComponent>(entityId);
     }
     
     public void GetOrAdd<TComponent>(int entityId, ComponentConfiguration<TComponent> configurator)
@@ -87,7 +99,7 @@ public sealed class ECSWorld
     {
         if (!HasIn<TComponent>(entityId)) Pool<TComponent>().New(entityId);
 
-        configurator.Invoke(ref GetFrom<TComponent>(entityId));
+        configurator.Invoke(ref Comp<TComponent>(entityId));
     }
     
     public bool HasIn<TComponent>(int entityId)

@@ -37,7 +37,7 @@ public sealed class DebugHUDSystem : IGUISystem
             deGUI.BeginContainer(deGUI.ConW() - 300, 0, 300, 120);
             {
                 deGUI.FillContainer(Color.Black);
-                ref Cell cell = ref world.GetFrom<Cell>(selectedCellFilter.Entities.Last());
+                ref Cell cell = ref world.Comp<Cell>(selectedCellFilter.Entities.Last());
                 deGUI.TextXCenter(selectionRoot?.Current?.DebugName(), 20, 20, Color.White);
                 deGUI.YSpace(20);
                 deGUI.TextXCenter(cell.Position.ToString(), deGUI.NextY(), 20, Color.White);

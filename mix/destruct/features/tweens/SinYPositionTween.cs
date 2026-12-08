@@ -40,12 +40,12 @@ public sealed class SinYPositionTweenSystem : IPreRendererSystem
     {
         foreach (int entity in filter.Entities)
         {
-            world.GetFrom<Scale>(entity).Y = 1 + MathF.Sin(world.GetFrom<SinYPositionTween>(entity).CurrentSinAngle)/20;
-            ref SinYPositionTween tween = ref world.GetFrom<SinYPositionTween>(entity);
+            world.Comp<Scale>(entity).Y = 1 + MathF.Sin(world.Comp<SinYPositionTween>(entity).CurrentSinAngle)/20;
+            ref SinYPositionTween tween = ref world.Comp<SinYPositionTween>(entity);
             tween.CurrentSinAngle += Game.DeltaTime*tween.Speed;
             
-            if (world.GetFrom<SinYPositionTween>(entity).CurrentSinAngle >= 360)
-                world.GetFrom<SinYPositionTween>(entity).CurrentSinAngle = 0;
+            if (world.Comp<SinYPositionTween>(entity).CurrentSinAngle >= 360)
+                world.Comp<SinYPositionTween>(entity).CurrentSinAngle = 0;
         }
     }
 }

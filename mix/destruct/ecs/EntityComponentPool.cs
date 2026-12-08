@@ -136,7 +136,7 @@ public sealed class EntityComponentPool<TComponent> : IEntityComponentPool
     public ref TComponent Get(int entityId)
     {
         if (!Has(entityId))
-            throw new Exception($"No component attached to {entityId}");
+            throw new Exception($"No component {typeof(TComponent).Name} attached to {entityId}");
 
         return ref components[GetIndex(entityId)];
     }

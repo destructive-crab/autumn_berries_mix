@@ -53,7 +53,7 @@ public sealed class OverlayFactory
             new(["spawn"], [], "spawn")
         ));
         
-        world.GetFrom<Animator>(entityId).Trigger("spawn");
+        world.Comp<Animator>(entityId).Trigger("spawn");
         
         world.Pool<Position>().New(entityId, (ref Position p) => p.Set(x, y, Const.TerrainOverlayZ));
         world.Pool<Scale>().New(entityId, (ref Scale s) => s.Set(1,1));

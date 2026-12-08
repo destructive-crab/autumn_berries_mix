@@ -8,8 +8,7 @@ namespace destruct.gameplay.systems;
 
 public interface IPlayerTurnSystem
 {
-    void Begin(PlayerTurn turn);
-    void End(PlayerTurn turn);
+    void OnPlayerTurn(PlayerTurn playerTurn);
 }
    
 public sealed class TurnState 
@@ -43,7 +42,9 @@ public abstract class Turn
 
 public sealed class PlayerTurn : Turn
 {
+    public int CurrentSelectedPlayerUnit = -1;
     public int PointsLeft { get; private set; } = 3;
+    public bool Mute { get; set; }
 
     public void RemovePoints(int points)
     {
@@ -52,7 +53,7 @@ public sealed class PlayerTurn : Turn
 
     public override async Task Perform()
     {
-        while (PointsLeft > 0)
+        while (PointsLeft > 0 || Mute)
         {
             await Task.Yield();
         }
@@ -69,8 +70,8 @@ public sealed class EnemyTurn : Turn
         foreach (int entity in filters.EnemyUnits.Entities)
         {
             LGR.PM($"ENEMY {entity} IS TAKING TURN");
-            world.GetFrom<EnemyUnit>(entity).ReadyToTakeTurn = true;
-            while (world.GetFrom<EnemyUnit>(entity).ReadyToTakeTurn)
+            world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = true;
+            while (world.Comp<EnemyUnit>(entity).ReadyToTakeTurn)
             {
                 await Task.Yield();
             }

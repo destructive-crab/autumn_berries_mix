@@ -50,7 +50,7 @@ public sealed class DrawOffsetSinTweenSystem : IGameLogicSystem
     {
         foreach (int entity in xTweens.Entities)
         {
-            ref XSinDrawOffsetTween tween = ref world.GetFrom<XSinDrawOffsetTween>(entity);
+            ref XSinDrawOffsetTween tween = ref world.Comp<XSinDrawOffsetTween>(entity);
         }
     }
 }

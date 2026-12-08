@@ -38,9 +38,9 @@ public sealed class SinScaleTweenSystem : IPreRendererSystem
     {
         foreach (int entity in filter.Entities)
         {
-            world.GetFrom<Scale>(entity).Y = 1 + MathF.Sin(world.GetFrom<SinScaleTween>(entity).CurrentSinAngle)/20;
+            world.Comp<Scale>(entity).Y = 1 + MathF.Sin(world.Comp<SinScaleTween>(entity).CurrentSinAngle)/20;
             
-            SinAngleUpdateUTL.UpdateAngle(ref world.GetFrom<SinScaleTween>(entity));
+            SinAngleUpdateUTL.UpdateAngle(ref world.Comp<SinScaleTween>(entity));
         }
     }
 }

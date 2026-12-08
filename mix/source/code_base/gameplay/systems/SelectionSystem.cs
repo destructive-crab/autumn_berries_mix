@@ -1,4 +1,3 @@
-using destruct;
 using destruct.DI;
 using destruct.ecs;
 using destruct.scenes;
@@ -9,6 +8,11 @@ namespace destruct.gameplay.systems;
 
 public struct Selected { }
 public struct Selectable { }
+
+public abstract class SelectionProcessor
+{
+    public abstract bool Validate(int selectedEntity);
+}
 
 public sealed class SelectionSystem : ISystem, IInputsProcessSystem
 {
@@ -22,6 +26,9 @@ public sealed class SelectionSystem : ISystem, IInputsProcessSystem
 
     private readonly List<int> hoveredEntitiesSorted = new();
     private int currentSelected = -1;
+    
+    private readonly List<SelectionProcessor> processors = new();
+    private readonly Queue<SelectionProcessor> toRemove = new();
 
     [Inject]
     private void Inject(ECSWorld world, IGeneralInputService levelInputService)
@@ -40,6 +47,47 @@ public sealed class SelectionSystem : ISystem, IInputsProcessSystem
 
         inputService = levelInputService;
     }
+
+    public void PushAsLastProcessor(SelectionProcessor p)
+    {
+        processors.Add(p);
+    }
+    
+    public void PushAsFirstProcessor(SelectionProcessor p)
+    {
+        processors.Insert(0, p);
+    }
+    
+    public void RemoveProcessor(SelectionProcessor p)
+    {
+        toRemove.Enqueue(p);
+    }
+
+    public void PushProcessorAfter<TProcessor>(SelectionProcessor p)
+        where TProcessor : SelectionProcessor
+    {
+        for (var i = 0; i < processors.Count; i++)
+        {
+            if (processors[i] is TProcessor)
+            {
+                processors.Insert(i+1, p);
+                return;
+            }
+        }
+    }
+    
+    public void PushProcessorBefore<TProcessor>(SelectionProcessor p)
+        where TProcessor : SelectionProcessor
+    {
+        for (var i = 0; i < processors.Count; i++)
+        {
+            if (processors[i] is TProcessor)
+            {
+                processors.Insert(i, p);
+                return;
+            }
+        }
+    }
     
     public void ProcessInputs(bool guiWasOverlapped)
     {
@@ -53,8 +101,16 @@ public sealed class SelectionSystem : ISystem, IInputsProcessSystem
                 {
                     selectedPool.Remove(currentSelected);
                 }
+                
+                foreach (SelectionProcessor processor in processors)
+                    if (!processor.Validate(entity)) return;
+                
                 selectedPool.New(entity);
                 currentSelected = entity;
+
+                while (toRemove.TryDequeue(out var p))
+                    processors.Remove(p);
+                
                 return;
             }
         }

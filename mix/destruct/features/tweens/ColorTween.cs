@@ -42,8 +42,8 @@ public sealed class ColorTweenSystem : IGameLogicSystem
     {
         foreach (int entity in filter.Entities)
         {
-            ref RendererColor entityColor = ref world.GetFrom<RendererColor>(entity);
-            ref ColorTween    tween       = ref world.GetFrom<ColorTween>(entity);
+            ref RendererColor entityColor = ref world.Comp<RendererColor>(entity);
+            ref ColorTween    tween       = ref world.Comp<ColorTween>(entity);
 
             byte r = (byte)UTL.MoveTowards(entityColor.Value.R, tween.Destination.R, Game.DeltaTime * tween.Speed);
             byte g = (byte)UTL.MoveTowards(entityColor.Value.G, tween.Destination.G, Game.DeltaTime * tween.Speed);

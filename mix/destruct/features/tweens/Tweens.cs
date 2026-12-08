@@ -46,7 +46,7 @@ public static class Tweens
         {
             color.Destination = destination;
             color.Speed       = speed;
-            color.Initial     = world.GetFrom<RendererColor>(entity).Value;
+            color.Initial     = world.Comp<RendererColor>(entity).Value;
             color.PingPong    = true;
         });
     }

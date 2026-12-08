@@ -49,7 +49,7 @@ public sealed class GhostSystem : IGameLogicSystem
     {
         foreach (int entity in filter.Entities)
         {
-            ref EnemyUnit ghostUnit = ref world.GetFrom<EnemyUnit>(entity);
+            ref EnemyUnit ghostUnit = ref world.Comp<EnemyUnit>(entity);
             
             if (ghostUnit.ReadyToTakeTurn)
             {
@@ -117,7 +117,7 @@ public sealed class GhostSystem : IGameLogicSystem
             
         Vec2I currentCell = start;
 
-        world.GetFrom<Sprite>(entity).MirroredHorizontal = moveDir.X < 0;
+        world.Comp<Sprite>(entity).MirroredHorizontal = moveDir.X < 0;
         
         for (int i = 0; i < map.CellsCount; i++)
         {
@@ -140,7 +140,7 @@ public sealed class GhostSystem : IGameLogicSystem
             {
                 foreach (var entityToHit in map.GetEntitiesWith<Health>(nextCell))
                 {
-                    HealthUTL.Hit(world, entityToHit, world.GetFrom<Ghost>(entity).Damage);
+                    HealthUTL.Hit(world, entityToHit, world.Comp<Ghost>(entity).Damage);
                 }
 
                 Vec2I nextNextCell = currentCell + moveDir;
@@ -156,7 +156,7 @@ public sealed class GhostSystem : IGameLogicSystem
 
         if (world.HasIn<RotationTween>(entity))
         {
-            world.GetFrom<RotationTween>(entity).DestinationValue = 0;
+            world.Comp<RotationTween>(entity).DestinationValue = 0;
         }
         else
         {
@@ -167,7 +167,7 @@ public sealed class GhostSystem : IGameLogicSystem
             });
         }
         map.AddTileToCell(entity, currentCell);
-        world.GetFrom<EnemyUnit>(entity).ReadyToTakeTurn = false;
+        world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = false;
             
         async Task<Vec2I> PerformMoveTween(Vec2I nextCell)
         {

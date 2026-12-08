@@ -4,19 +4,23 @@ using destruct.assets;
 
 namespace mix.gameplay.abilities;
 
-public struct PlayerUnitAbility
+public struct UnitAbility
 {
-    public int UnitId;
     public int Cost;
     
-    public TextureFragment Icon;
+    public TextureFragment DefaultIcon;
     public TextureFragment SelectedIcon;
+    
+    public bool WasSelected;
+    public bool WasDeselected;
+    
+    public int OwnerUnit;
 
-    public PlayerUnitAbility(int unitId, string pathToIconsSheet)
+    public UnitAbility(int unitId, string pathToIconsSheet)
     {
-        UnitId = unitId;
+        OwnerUnit = unitId;
         
-        Icon = TextureFragment.FromZeroTo(Assets.Textures.Load(pathToIconsSheet), 
+        DefaultIcon = TextureFragment.FromZeroTo(Assets.Textures.Load(pathToIconsSheet), 
             Global.IconStandardSize, Global.IconStandardSize);
         SelectedIcon = TextureFragment.WithRect(Assets.Textures.Load(pathToIconsSheet), 
             Global.IconStandardSize, 0, Global.IconStandardSize, Global.IconStandardSize); 

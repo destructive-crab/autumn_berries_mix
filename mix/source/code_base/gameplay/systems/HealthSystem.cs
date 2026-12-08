@@ -23,7 +23,7 @@ public sealed class HealthSystem : IGameLogicSystem
     {
         foreach (int entity in healthFilter.Entities)
         {
-            if (world.GetFrom<Health>(entity).Current <= 0)
+            if (world.Comp<Health>(entity).Current <= 0)
             {
                 //if (AnimatorUTL.AnimatorHasState(world, entity, "death"))
                 //{
