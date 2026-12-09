@@ -1,6 +1,5 @@
 using destruct.ecs;
 using destruct.tweens;
-using Raylib_cs;
 
 namespace destruct;
 
@@ -15,6 +14,14 @@ public static class HealthUTL
         {
             var sound = world.Comp<HitSound>(entity);
             Game.AudioService.PlaySound(sound.AssetPath, sound.Volume, UTL.RandomPitchForSound());
+        }
+        
+        if (world.HasIn<ScaleTweenOnHit>(entity))
+        {
+            world.AddComponentFor(entity, new PunchYTween(() =>
+            {
+                world.AddComponentFor(entity, new PunchYTween(1));
+            }));
         }
     }
 }

@@ -27,7 +27,13 @@ public abstract class ECSScene : Scene
     public readonly ECSWorld World = new();
 }
 
-public sealed class TestScene : ECSScene, IDependenciesProvider
+public interface ILevelScene
+{
+    public bool Finished { get; }
+    public void Finish(bool playerWon);
+}
+
+public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
 {
     private Camera camera;
     
@@ -37,6 +43,8 @@ public sealed class TestScene : ECSScene, IDependenciesProvider
 
     private TurnState turnState;
     private List<Vec2I> path;
+
+    public bool Finished { get; private set; }
 
     public override IDependenciesProvider[] GetProviders()
     {
@@ -58,8 +66,11 @@ public sealed class TestScene : ECSScene, IDependenciesProvider
         
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new BackgroundSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SpriteRendererSystem(World), Systems));
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new FinishFadeOutSystem(), Systems));
+        
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SinScaleTweenSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SinRotationTweenSystem(), Systems));
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new PunchYTweenSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new GameMapSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new HoverSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SelectionSystem(), Systems));
@@ -89,6 +100,8 @@ public sealed class TestScene : ECSScene, IDependenciesProvider
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new GhostSystem(), Systems));
         
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new UnitAbilityFlagsResetSystem(), Systems));
+        
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new LevelFinishSystem(), Systems));
        
         gameMap.Create(10,10);
         camera.CurrentCamera = new Camera2D();
@@ -159,6 +172,8 @@ public sealed class TestScene : ECSScene, IDependenciesProvider
         {
             postRenderer.PostWorldRenderer();
         }
+
+        if (Finished) return;
         
         deGUI.BeginGUI();
         {
@@ -168,8 +183,16 @@ public sealed class TestScene : ECSScene, IDependenciesProvider
             }
         }
         deGUI.EndGUI();
-        
     }
+
+    public void Finish(bool playerWon)
+    {
+        inputService.Stop();
+        Finished = true;
+    }
+
+    [Provide(true)]
+    private ILevelScene ProvideLevelSceneForDI() => this;
 
     [Provide(true)]
     private ECSWorld ProvideECSWorldForDI() => World;

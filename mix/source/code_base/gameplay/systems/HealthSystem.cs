@@ -25,14 +25,7 @@ public sealed class HealthSystem : IGameLogicSystem
         {
             if (world.Comp<Health>(entity).Current <= 0)
             {
-                //if (AnimatorUTL.AnimatorHasState(world, entity, "death"))
-                //{
-                //    PlayDeathAnimationAndDelete(entity);
-                //}
-                //else
-                //{
-                //    world.Delete(entity);
-                //}
+                world.Delete(entity);
             }
             
             //healthLastFrame.Add(entity, world.GetFrom<Health>(entity).Current);

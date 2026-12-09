@@ -8,6 +8,10 @@ namespace destruct.tweens;
 
 public static class Tweens
 {
+    public static float EaseOutQuint(float x, float final) {
+        return (float)(final - Math.Pow(final - x, 5)*Game.DeltaTime);
+    }
+    
     public static async Task MoveTween(ECSWorld world, int entity, Vector2 destPosition, int speed)
     {
         bool completed = false;
