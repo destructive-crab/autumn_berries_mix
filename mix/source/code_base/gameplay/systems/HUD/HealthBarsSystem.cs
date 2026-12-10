@@ -64,9 +64,9 @@ public sealed class HealthBarsSystem : IGUISystem
         
         if (w.HasIn<Name>(entity)) label = w.Comp<Name>(entity).Value;
         
-        deGUI.BeginContainer(0, 40, HealthBarWidth, HealthBarHeight);
-        deGUI.ContainerBorder();
+        deGUI.BeginContainer(0, 40 + deGUI.NextY(), HealthBarWidth, HealthBarHeight);
         {
+            deGUI.ContainerBorder();
             deGUI.YSpace(TopPadding);
             int textW = Raylib.MeasureText(label, FontSize);
             deGUI.Rectangle(deGUI.CenteredXFor(textW), deGUI.NextY(), textW, FontSize, Color.Black);

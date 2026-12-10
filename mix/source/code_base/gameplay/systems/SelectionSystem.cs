@@ -12,7 +12,7 @@ public struct Selectable { }
 
 public abstract class SelectionProcessor
 {
-    public abstract bool Validate(int selectedEntity);
+    public abstract bool ValidateSelection(int selectedEntity);
 }
 
 public sealed class SelectionSystem : ISystem, IInputsProcessSystem
@@ -93,7 +93,7 @@ public sealed class SelectionSystem : ISystem, IInputsProcessSystem
                 }
                 
                 foreach (SelectionProcessor processor in processors)
-                    if (!processor.Validate(entity)) return;
+                    if (!processor.ValidateSelection(entity)) return;
                 
                 selectedPool.New(entity);
                 currentSelected = entity;

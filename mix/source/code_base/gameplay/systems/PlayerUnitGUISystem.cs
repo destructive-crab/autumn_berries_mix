@@ -31,7 +31,7 @@ public sealed class PlayerUnitGUISystem : IGUISystem
 
     private IFilter abilities;
     
-    private int currentAbility = -1;
+    private int currentSkill = -1;
     private ECSWorld world;
 
     [Inject]
@@ -51,34 +51,33 @@ public sealed class PlayerUnitGUISystem : IGUISystem
             deGUI.ContainerBorder();
             deGUI.FillContainer(new Color(0, 0, 0, 100));
             
+
+            if (!world.HasIn<Selected>(currentSkill))
+                ECS.ResetToInvalid(ref currentSkill);
+            
             foreach (int entity in abilities.Entities)
             {
                 ref UnitAbility skill = ref world.Comp<UnitAbility>(entity);
                 
                 if (!world.HasIn<Selected>(skill.OwnerUnit)) continue;
-
-                if (currentAbility == entity && !world.HasIn<Selected>(entity))
-                    currentAbility = -1;
                 
-                if (currentAbility == entity && 
+                if (currentSkill == entity && 
                     deGUI.ImageButton(skill.SelectedIcon, 10 + deGUI.NextX(), 10, 60, 60))
                 {
                     world.RemoveFrom<Selected>(entity);
-                    skill.WasDeselected = true;
                     
-                    currentAbility = -1;
+                    ECS.ResetToInvalid(ref currentSkill);
                 }
-                else if(currentAbility != entity && deGUI.ImageButton(skill.DefaultIcon, 10 + deGUI.NextX(), 10, 60, 60))
+                else if(currentSkill != entity && deGUI.ImageButton(skill.DefaultIcon, 10 + deGUI.NextX(), 10, 60, 60))
                 {
-                    if (currentAbility != -1)
+                    if (!ECS.IsInvalidEntityID(currentSkill) && world.HasIn<Selected>(currentSkill))
                     {
-                        world.RemoveFrom<Selected>(currentAbility);
-                        world.Comp<UnitAbility>(currentAbility).WasDeselected = true;
+                        world.RemoveFrom<Selected>(currentSkill);
                     }
+                    
                     world.AddComponentTo<Selected>(entity);
-                    skill.WasSelected = true;
 
-                    currentAbility = entity;
+                    currentSkill = entity;
                 }
             } 
         }

@@ -19,6 +19,11 @@ public struct Ghost
     }
 }
 
+public struct EnemyUnitTakingTurn
+{
+    
+}
+
 public sealed class GhostSystem : IGameLogicSystem
 {
     public string DebugName() => nameof(GhostSystem);
@@ -51,10 +56,10 @@ public sealed class GhostSystem : IGameLogicSystem
         {
             ref EnemyUnit ghostUnit = ref world.Comp<EnemyUnit>(entity);
             
-            if (ghostUnit.ReadyToTakeTurn)
+            if (ghostUnit.ReadyToTakeTurn && !ghostUnit.TakingTurn)
             {
-                ghostUnit.ReadyToTakeTurn = false;
                 MakeMove(entity);
+                ghostUnit.TakingTurn = true;
             }
 
             if (ghostUnit.ShowTurnPlan)
@@ -66,6 +71,8 @@ public sealed class GhostSystem : IGameLogicSystem
 
     private async Task MakeMove(int entity)
     {
+        try
+        {
         List<Vec2I> bestPath = null;
 
         AudioService.SoundLoopController loop = new();
@@ -101,6 +108,14 @@ public sealed class GhostSystem : IGameLogicSystem
         Vec2I moveDir = bestPath[0] - pStart;
         await MakeMove(entity, pStart, moveDir);
         loop.Stop();
+        world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = false;
+        world.Comp<EnemyUnit>(entity).TakingTurn = false;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
     }
 
     private async Task MakeMove(int entity, Vec2I start, Vec2I moveDir, int howManyTimesAlreadyWasRepeated = 0)

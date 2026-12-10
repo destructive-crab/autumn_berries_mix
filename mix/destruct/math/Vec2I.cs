@@ -246,4 +246,6 @@
     { 
       return (float)((float)Math.Atan2(Y, X) * (180 / Math.PI));
     }
-  }
+
+    public Vector2 ToVector2() => new(X, Y);
+}

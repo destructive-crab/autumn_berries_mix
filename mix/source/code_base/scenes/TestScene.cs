@@ -7,6 +7,7 @@ using destruct.ecs;
 using destruct.gameplay;
 using destruct.gameplay.systems;
 using destruct.gameplay.units.ghost;
+using destruct.gameplay.units.siberian;
 using destruct.graphics;
 using destruct.imgui;
 using destruct.scenes;
@@ -53,6 +54,11 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
     
     protected override void OnSceneLoaded()
     {
+        Assets.AnimationContainers.Load(AnimationContainerAssets.Chainy);
+        Assets.AnimationContainers.Load(OverlayAssets.ArrowOverlayAnimationContainer);
+        Assets.Textures.Load(OverlayAssets.PointedCellBorder);
+        Assets.Textures.Load(OverlayAssets.SelectedCellBorder);
+        
         Game.NewPostProcessingOverride<ChannelMixer>()
             .SetRed  (0.5f, 0.5f, 0)
             .SetGreen(0,    1,    0)
@@ -81,10 +87,13 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CellSelectionRedirector(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new AnimationCursorReactionSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new MoveAbilitySystem(), Systems));
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new PushAttackSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new BasicAttackSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new PositionTweenSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new RotationTweenSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new ColorTweenSystem(), Systems));
+        
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new ChainyStateMachine(), Systems));
         
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new PlayerUnitGUISystem(), Systems));
         
@@ -99,8 +108,6 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new HealthSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new GhostSystem(), Systems));
         
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new UnitAbilityFlagsResetSystem(), Systems));
-        
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new LevelFinishSystem(), Systems));
        
         gameMap.Create(10,10);
@@ -113,19 +120,27 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
             for (int y = 0; y < gameMap.LayerHeight; y++)
             {
                 tileFactory.CreateTileFromID(TileIds.AutumnTerrain, x, y);
-                if ((x != 1 && y != 1) && (x == 0 || y == 0 || y == 5 || x == 7 || Random.Shared.Next(0, 3) == 1))
-                {
-                    tileFactory.CreateTileFromID(TileIds.AutumnTree, x, y);
-                }
             }
         }
 
         World.UnblockFiltersEvaluationAndEvaluate();
 
         tileFactory.CreateTileFromID(TileIds.Chainy, 1, 1);
-        tileFactory.CreateTileFromID(TileIds.Chainy, 2, 6);
+        tileFactory.CreateTileFromID(TileIds.Siberian, 2, 6);
         tileFactory.CreateTileFromID(TileIds.Ghost, 3, 6);
         tileFactory.CreateTileFromID(TileIds.Ghost, 1, 2);
+        
+        
+        for (int x = 0; x < gameMap.LayerWidth; x++)
+        {
+            for (int y = 0; y < gameMap.LayerHeight; y++)
+            {
+                if ((x != 1 && y != 1) && (x == 0 || y == 0 || y == 5 || x == 7 || Random.Shared.Next(0, 3) == 1) && !gameMap.CellHasEntityWith<BlockCell>(x,y))
+                {
+                    tileFactory.CreateTileFromID(TileIds.AutumnTree, x, y);
+                }
+            }
+        }
         
         turnState.StartTurnCycle(new PlayerTurn());
         

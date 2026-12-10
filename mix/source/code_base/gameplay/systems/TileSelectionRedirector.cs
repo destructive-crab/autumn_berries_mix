@@ -40,7 +40,7 @@ public sealed class CellSelectionRedirector : ISystemBasedOnCellSelection, ISyst
         int prevSelectedTile = currentSelectedTile;
         currentSelectedTile = topTile;
         
-        if (prevSelectedTile != -1)
+        if (world.EntityExists(prevSelectedTile))
             world.Pool<Selected>().Remove(prevSelectedTile);
         
         world.Pool<Selected>().New(topTile);

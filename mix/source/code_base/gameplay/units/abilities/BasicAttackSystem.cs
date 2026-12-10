@@ -2,6 +2,7 @@ using destruct;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
+using mix.code_base.gameplay.systems;
 using mix.gameplay.overlay;
 
 namespace mix.gameplay.abilities;
@@ -31,7 +32,7 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
         selectionSystem.RemoveProcessor(this);
     }
 
-    public override bool Validate(int selectedEntity)
+    public override bool ValidateSelection(int selectedEntity)
     {
         if (CurrentId == ECS.INVALID_ENTITY)
         {
@@ -56,6 +57,7 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
         
         Game.AudioService.PlaySound(CurrentSkill().SoundPath, 0.8f, UTL.RandomPitchForSound());
         HealthUTL.Hit(World, entityToHit, CurrentSkill().Damage);
+        World.AddComponentTo<PerformingChainsawAttack>(CurrentSkillOwner());
 
         //if (World.HasIn<Animator>(attackerUnit))
         //{

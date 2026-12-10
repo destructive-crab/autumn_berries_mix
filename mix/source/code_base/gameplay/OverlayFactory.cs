@@ -1,4 +1,3 @@
-using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct;
@@ -6,11 +5,6 @@ using destruct.postprocessing;
 using destruct.renderer;
 
 namespace mix.gameplay.overlay;
-
-public struct OverlayAssetPaths
-{
-    public const string Arrow = "assets/overlay/arrow.png";
-}
 
 public struct CursorAnimationReaction
 {
@@ -46,10 +40,10 @@ public sealed class OverlayFactory
         entity.With(new Rotation(dir.Angle()));
         world.Pool<SpriteAnimation>().New(entityId);
 
-        entity.With(new Animator("assets/overlay/arrow.ase", 
+        entity.With(new Animator(OverlayAssets.ArrowOverlayAnimationContainer, 
             ["idle", "hovered"], 
-            new([], [new("idle", true)], "idle"), 
-            new([], [new("hovered", true)], "hovered"),
+            new([], [new AnimatorCondition("idle", true)],    "idle"), 
+            new([], [new AnimatorCondition("hovered", true)], "hovered"),
             new(["spawn"], [], "spawn")
         ));
         
@@ -104,7 +98,7 @@ public sealed class OverlayFactory
             .With<Position>(new Position(x, y, Const.TerrainOverlayZ))
             .With<Scale>(new Scale(1, 1))
             .With<Origin>(new Origin(0.5f, 0.5f))
-            .With<Sprite>(Sprite.From("assets/overlay/attack_pointer.png"))
+            .With<Sprite>(Sprite.From(OverlayAssets.AttackPointer))
             .Id;
     }
 }

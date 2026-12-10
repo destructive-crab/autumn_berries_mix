@@ -43,6 +43,8 @@ public sealed class ECSWorld
         }
     }
     
+    public bool EntityExists(int entity) => !ECS.IsInvalidEntityID(entity) && GetData(entity).World != null;
+    
     public bool WasAddedTo<TComponent>(int entityId) 
         where TComponent : struct
     {

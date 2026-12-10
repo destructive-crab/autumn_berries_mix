@@ -3,8 +3,10 @@ using destruct.ecs;
 using destruct;
 using destruct.gameplay.units;
 using destruct.gameplay.units.ghost;
+using destruct.gameplay.units.siberian;
 using destruct.renderer;
 using destruct.tweens;
+using mix.code_base.gameplay.systems;
 using mix.gameplay.abilities;
 using Raylib_cs;
 
@@ -17,7 +19,8 @@ public struct TileIds
     public const string AutumnTree    = "autumn_tree";
 
     //player units
-    public const string Chainy = "chainy";
+    public const string Chainy   = "chainy";
+    public const string Siberian = "siberian";
 
     //enemy units
     public const string Ghost = "ghost";
@@ -74,6 +77,7 @@ public sealed class TileFactory : ITileFactory
                 Entity tileEntity = world.New();
                 
                 tileEntity
+                    .With<Chainy>()
                     .With(new Position(x, y, Const.EntitiesZ))
                     .With(Origin.CenterBottom())
                     .With(Scale.One())
@@ -120,6 +124,60 @@ public sealed class TileFactory : ITileFactory
                 */
                 return tileEntity.Id;
             }
+            case TileIds.Siberian:
+            {
+                Entity tileEntity = world.New();
+                
+                tileEntity
+                    .With(new Position(x, y, Const.EntitiesZ))
+                    .With(Origin.CenterBottom())
+                    .With(Scale.One())
+                    .With<Rotation>()
+                    .With(new SinScaleTween(3))
+                    .With(Sprite.From(SpriteAssets.Siberian))
+                    .With<Tile>()
+                    .With<RendererColor>(new RendererColor(Color.White))
+                    .With<BlockCell>()
+                    .With<HitSound>(new HitSound(SFX.ChainyHit, 1))
+                    .With(new Health(5,5))
+                    .With(new Name("Chainy"))
+                    .With(new Description("chain chain chain swag"))
+                    .With((ref PlayerUnit u) =>
+                         {
+                             Entity moveAbility = world.New()
+                                 .With(new UnitAbility(tileEntity.Id, "assets/units/player/move_ability.png"))
+                                 .With(new Name("Move"))
+                                 .With(new Description("Allows to move in every direction"))
+                                 .With(new MoveAbility());
+                             
+                             Entity pushAttack = world.New()
+                                 .With(new UnitAbility(tileEntity.Id, "assets/units/player/push_attack.png"))
+                                 .With(new Name("Push Attack"))
+                                 .With(new Description("Damages and pushes away unit or other tile"))
+                                 .With(new PushAttackSkill())
+                                 .With(new Damage(1));
+                             
+                             u.Default();
+                             u.Abilities = [ moveAbility.Id, pushAttack.Id ];
+                         });
+                
+                /*
+                world.Pool<SpriteAnimation>().New(tileEntity, (ref SpriteAnimation animator) =>
+                {
+                    //animator.InitializeFromAse("assets/units/player/chainy.ase");
+                    //animator.Play("idle");
+                });
+                
+                tileEntity.With(new Animator("assets/units/player/chainy_by_mivioon.ase", 
+                    ["move"],
+                    new AnimatorState(["hit"], [], "hit"),
+                    new AnimatorState(["basic_attack"], [], "basic_attack"),
+                    new AnimatorState([], [new("move", true)], "move"),
+                    new AnimatorState("idle")
+                ));
+                */
+                return tileEntity.Id;
+            }
             case TileIds.Ghost:
             {
                 Entity tileEntity = world.New();
@@ -133,6 +191,7 @@ public sealed class TileFactory : ITileFactory
                     .With(new SinScaleTween(3))
                     .With(Sprite.From(SpriteAssets.Ghost))
                     .With<Tile>()
+                    .With<Pushable>()
                     .With<EnemyUnit>()
                     .With<Ghost>(new Ghost(1))
                     .With<HitSound>(new HitSound(SFX.GhostHit, 0.8f))

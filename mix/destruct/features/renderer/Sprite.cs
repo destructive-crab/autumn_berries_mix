@@ -78,6 +78,12 @@ public struct Origin
     {
         return new(0.5f, 0.5f);
     }
+
+    public void SetCenterBottom()
+    {
+        X = 0.5f;
+        Y = 1f;
+    }
     
     public static Origin CenterBottom()
     {
@@ -116,5 +122,10 @@ public struct Sprite
         s.Fragment = TextureFragment.Full(Assets.Textures.Load(assetPath));
         s.Hidden = false;
         return s;
+    }
+
+    public void SetFrom(string assetPath)
+    {
+        Fragment = TextureFragment.Full(Assets.Textures.Load(assetPath));
     }
 }

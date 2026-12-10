@@ -29,7 +29,6 @@ public sealed class HUDSystem : ISystem, IGUISystem
         this.turnState = turnState;
         
         world.Filter()
-            .In<Tile>()
             .In<Selected>()
             .Subscribe(SelectedTilesChanged)
             .Evaluate();
@@ -40,34 +39,28 @@ public sealed class HUDSystem : ISystem, IGUISystem
         PanelLabelText = "";
         PanelDescriptionText = "";
 
-        if (entities.Count() > 1)
-        {
-            PanelLabelText = "Multiple selection";
-            PanelDescriptionText = $"{entities.Count()} tiles selected";
-        }
-        else if (entities.Count() == 1)
-        {
-            int entity = entities.First();
-            if (world.Pool<Name>().Has(entity))
-            {
-                PanelLabelText = world.Pool<Name>().Get(entity).Value;
-            }
-            if (world.Pool<Description>().Has(entity))
-            {
-                PanelDescriptionText = deGUI.WrapText(world.Pool<Description>().Get(entity).Value, 350, 20);
-            }
+        if (entities.Count() == 0) return;
 
-            if (world.Pool<PlayerUnit>().Has(entity))
-            {
-                ref PlayerUnit unit = ref world.Comp<PlayerUnit>(entity);
-                playerUnitAbilities = unit.Abilities;
-                selectedAbility = unit.PreviousSelectedAbility;
-            }
-            else
-            {
-                playerUnitAbilities = [];
-                selectedAbility = -1;
-            }
+        int entity = entities.Last();
+        if (world.Pool<Name>().Has(entity))
+        {
+            PanelLabelText = world.Pool<Name>().Get(entity).Value + $" ({entity})";
+        }
+        if (world.Pool<Description>().Has(entity))
+        {
+            PanelDescriptionText = deGUI.WrapText(world.Pool<Description>().Get(entity).Value, 350, 20);
+        }
+
+        if (world.Pool<PlayerUnit>().Has(entity))
+        {
+            ref PlayerUnit unit = ref world.Comp<PlayerUnit>(entity);
+            playerUnitAbilities = unit.Abilities;
+            selectedAbility = unit.PreviousSelectedAbility;
+        }
+        else
+        {
+            playerUnitAbilities = [];
+            selectedAbility = -1;
         }
     }
 

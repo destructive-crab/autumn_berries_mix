@@ -11,7 +11,7 @@ namespace mix.gameplay.abilities;
 public sealed class MoveAbilitySystem : UnitSkillSystem<MoveAbility>, IGameLogicSystem
 {
     public string DebugName() => nameof(MoveAbilitySystem);
-    
+  
     [Inject] private readonly OverlayFactory  overlayFactory;
     [Inject] private readonly GameMap         gameMap;
     [Inject] private readonly SelectionSystem selectionSystem;
@@ -80,7 +80,7 @@ public sealed class MoveAbilitySystem : UnitSkillSystem<MoveAbility>, IGameLogic
         CurrentTurn().RemovePoints(1);
     }
 
-    public override bool Validate(int selectedEntity)
+    public override bool ValidateSelection(int selectedEntity)
     {
         if (ECS.IsInvalidEntityID(CurrentId)) return true;
 

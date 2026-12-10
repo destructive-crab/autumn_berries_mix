@@ -11,9 +11,6 @@ public struct UnitAbility
     public TextureFragment DefaultIcon;
     public TextureFragment SelectedIcon;
     
-    public bool WasSelected;
-    public bool WasDeselected;
-    
     public int OwnerUnit;
 
     public UnitAbility(int unitId, string pathToIconsSheet)

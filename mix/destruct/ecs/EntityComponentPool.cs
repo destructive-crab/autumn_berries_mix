@@ -120,7 +120,7 @@ public sealed class EntityComponentPool<TComponent> : IEntityComponentPool
     {
         if (!Has(entityId))
         {
-            throw new Exception($"No component attached to {entityId}. Can not remove it");
+            throw new Exception($"No component {typeof(TComponent).Name} attached to {entityId}. Can not remove it");
         }
 
         int componentIndex = GetIndex(entityId);

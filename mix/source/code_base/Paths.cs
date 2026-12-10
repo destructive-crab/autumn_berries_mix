@@ -17,6 +17,12 @@ public struct SpriteAssets
     public const string Chainy        = "assets/units/player/chainy.png";
     public const string AutumnTerrain = "assets/tiles/autumn_terrain.png";
     public const string AutumnTree    = "assets/tiles/autumn_tree.png";
+    public const string Siberian      = "assets/units/player/siberian.png";
+}
+
+public struct AnimationContainerAssets
+{
+    public const string Chainy = "assets/units/player/chainy_animations.ase";
 }
 
 public struct UnitsUI
@@ -29,4 +35,12 @@ public struct OverlayAssets
 {
     public const string PointedCellBorder  = "assets/overlay/cell_pointed_by_mivioon.png";
     public const string SelectedCellBorder = "assets/overlay/cell_selected_by_mivioon.png";
+    
+    public const string ArrowOverlayAnimationContainer = "assets/overlay/arrow.ase";
+    public const string AttackPointer = "assets/overlay/attack_pointer.png";
+}
+
+public struct AudioAssets
+{
+    public const string HammerAudio = "assets/audio/hammer.ogg";
 }

@@ -15,7 +15,7 @@ public static class GameplayUTL
         return world.Comp<Cell>(cellId).Position;
     }
     
-    public static Vec2I GetCellPositionOfTile(this ECSWorld world, int tile)
+    public static Vec2I TilePosition(this ECSWorld world, int tile)
     {
         return world.Comp<Cell>(world.Comp<Tile>(tile).CellId).Position;
     }
@@ -27,6 +27,6 @@ public static class GameplayUTL
     
     public static Vec2I GetCellPositionOfUnitFromSkill(this ECSWorld world, int ability)
     {
-        return world.GetCellPositionOfTile(world.Comp<UnitAbility>(ability).OwnerUnit);
+        return world.TilePosition(world.Comp<UnitAbility>(ability).OwnerUnit);
     }
 }

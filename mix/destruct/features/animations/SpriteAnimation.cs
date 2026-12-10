@@ -12,6 +12,11 @@ public struct SpriteAnimation
 
     public bool IsEmpty() => string.IsNullOrEmpty(Clip.Name);
 
+    public SpriteAnimation(AnimationClip clip)
+    {
+        Clip = clip;
+    }
+
     public void SetClip(AnimationClip clip)
     {
         Clip = clip;

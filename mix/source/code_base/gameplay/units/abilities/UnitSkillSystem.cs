@@ -1,3 +1,5 @@
+using destruct;
+using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
@@ -43,20 +45,23 @@ public abstract class UnitSkillSystem<TSkill> : SelectionProcessor
     {
         foreach (int skillEntityId in skillsFilter.Entities)
         {
-            if (World.WasRemovedFrom<Selected>(skillEntityId)) DeselectSkill(skillEntityId);
+            if (World.WasRemovedFrom<Selected>(skillEntityId) && skillEntityId == CurrentId) DeselectSkill(skillEntityId);
             if (World.WasAddedTo<Selected>(skillEntityId))     Select(skillEntityId);
         }
     }
 
-    protected ref TSkill CurrentSkill()
-    {
-        return ref World.Comp<TSkill>(CurrentId);
-    }
-    
+    protected ref TSkill CurrentSkill() => ref World.Comp<TSkill>(CurrentId);
+    protected int CurrentSkillOwner() => World.Comp<UnitAbility>(CurrentId).OwnerUnit;
+    protected int CurrentSkillCost() => World.Comp<UnitAbility>(CurrentId).Cost;
+    protected int DamageOfCurrent() => World.Comp<Damage>(CurrentId).Value;
+
     protected PlayerTurn CurrentTurn() => TurnState.CurrentTurn as PlayerTurn;
 
     protected void Select(int abilityId)
     {
+        LGR.PM($"SELECTED {abilityId}");
+        if (!ECS.IsInvalidEntityID(CurrentId)) DeselectSkill(CurrentId);
+        
         CurrentId = abilityId;
         SelectImp(abilityId);
     }
@@ -67,17 +72,21 @@ public abstract class UnitSkillSystem<TSkill> : SelectionProcessor
     {
         if (ECS.IsInvalidEntityID(CurrentId))
         {
-            throw new Exception($"Cannot deselect {typeof(TSkill).Name} current skill because none skills are selected");
+            throw new Exception($"Cannot deselect {typeof(TSkill).Name} skill({skillEntityId}) because none skills are selected");
         }
         
         if (skillEntityId != CurrentId)
         {
-            throw new Exception($"Cannot deselect {typeof(TSkill).Name} skill because current selected skill is different");
+            throw new Exception($"Cannot deselect {typeof(TSkill).Name} skill({skillEntityId}) because current({CurrentId}) selected skill is different");
         }
         
         ECS.ResetToInvalid(ref CurrentId);
         DeselectCurrentImp();
         ClearSelectionEntitiesBuffer();
+        
+        ECS.ResetToInvalid(ref CurrentId);
+        
+        LGR.PM($"DESELECTED {CurrentId}");
     }
 
     protected virtual void DeselectCurrentImp() { }

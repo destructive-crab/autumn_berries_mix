@@ -129,6 +129,12 @@ public sealed class GameMap
     {
         return CellHasEntityWith<TComponent>(world.Comp<Cell>(cellId).Position);
     }
+    
+    public bool CellHasEntityWith<TComponent>(int x, int y)
+        where TComponent : struct
+    {
+        return CellHasEntityWith<TComponent>(new Vec2I(x,y));
+    }
 
     public bool CellHasEntityWith<TComponent>(Vec2I position) 
         where TComponent : struct
@@ -179,6 +185,11 @@ public sealed class GameMap
         }
     }
     
+    public bool IsStraightNeighbors(int aCellEntityId, int bCellEntityId)
+    {
+        return IsStraightNeighbors(world.Comp<Cell>(aCellEntityId).Position, world.Comp<Cell>(bCellEntityId).Position);
+    }
+    
     public bool IsNeighbors(int aCellEntityId, int bCellEntityId)
     {
         return IsNeighbors(world.Comp<Cell>(aCellEntityId).Position, world.Comp<Cell>(bCellEntityId).Position);
@@ -186,7 +197,12 @@ public sealed class GameMap
 
     public bool IsNeighbors(Vec2I a, Vec2I b)
     {
-        return Contains(a) && Contains(b) && (MathF.Abs(a.X - b.X) + MathF.Abs(a.Y - b.Y)) <= 2;
+        return Contains(a) && Contains(b) && (int)MathF.Max(MathF.Abs(a.X - b.X), MathF.Abs(a.Y - b.Y)) == 1;
+    }
+    
+    public bool IsStraightNeighbors(Vec2I a, Vec2I b)
+    {
+        return Contains(a) && Contains(b) && ((int)MathF.Abs(a.X - b.X) + (int)MathF.Abs(a.Y - b.Y)) == 1;
     }
 
     public bool TryGetTopTileWith<TComponent>(int cellId, out int tileId)
