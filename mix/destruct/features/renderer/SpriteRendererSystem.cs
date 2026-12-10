@@ -67,26 +67,35 @@ public sealed class SpriteRendererSystem : ISystem, IWorldRendererSystem
             if (sprite.Hidden) continue;
             
             Position position = positionPool.Get(entity);
-            Vector2 origin = world.Pool<Origin>().Get(entity).ToV2();
-            Vector2 scale = world.Pool<Scale>().Get(entity).ToV2();
+            Vector2 origin = world.Comp<Origin>(entity).ToV2();
+            Vector2 scale = world.Comp<Scale>(entity).ToV2();
             
             Color color = Color.White;
             if (world.HasIn<RendererColor>(entity)) color = world.Comp<RendererColor>(entity).Value;
             
             float rotation = 0;
             if (world.HasIn<Rotation>(entity)) rotation = world.Comp<Rotation>(entity).Angle;
-
-            origin = new(origin.X * sprite.Fragment.Rect.Width * scale.X, origin.Y * sprite.Fragment.Rect.Height * scale.Y);
-            Rectangle sourceRect = sprite.Fragment.Rect;
-            if (sprite.MirroredHorizontal)
-                sourceRect.Width *= -1;
             
-            if (sprite.MirroredVertical)
-                sourceRect.Height *= -1;
-
             Rectangle destinationRect = new(RendererUTL.GetRendererPosition(world, entity), sprite.Fragment.Rect.Width, sprite.Fragment.Rect.Height);
-            destinationRect.Width *= world.Comp<Scale>(entity).X;
-            destinationRect.Height *= world.Comp<Scale>(entity).Y;
+            
+            destinationRect.Width  *= scale.X;
+            destinationRect.Height *= scale.Y;
+
+            Rectangle sourceRect = sprite.Fragment.Rect;
+            
+            origin = new(origin.X * destinationRect.Width, origin.Y * destinationRect.Height);
+            
+            if (sprite.MirroredHorizontal)
+            {
+                sourceRect.Width *= -1;
+                origin.X = destinationRect.Width - origin.X;
+            }
+
+            if (sprite.MirroredVertical)
+            {
+                sourceRect.Height *= -1;
+                origin.Y = destinationRect.Height - origin.Y;
+            }
 
             Raylib.DrawTexturePro(sprite.Fragment.Texture.Get(), sourceRect, destinationRect, origin, rotation, color);
         }
