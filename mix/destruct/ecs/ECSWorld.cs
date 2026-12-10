@@ -129,6 +129,23 @@ public sealed class ECSWorld
         return Pool<TComponent>().Has(entityId);
     }
 
+    public bool HasIn<TComponent1, TComponent2>(int entityId) 
+        where TComponent1 : struct
+        where TComponent2 : struct 
+    {
+        
+        return HasIn<TComponent1>(entityId) && HasIn<TComponent2>(entityId);
+    }
+    
+    public bool HasIn<TComponent1, TComponent2, TComponent3>(int entityId) 
+        where TComponent1 : struct
+        where TComponent2 : struct 
+        where TComponent3 : struct
+    {
+        
+        return HasIn<TComponent1>(entityId) && HasIn<TComponent2>(entityId) && HasIn<TComponent3>(entityId);
+    }
+
     public void RemoveFrom<TComponent>(int entity)
         where TComponent : struct
     {
