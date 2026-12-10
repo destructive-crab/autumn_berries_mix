@@ -1,3 +1,4 @@
+using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.scenes;
@@ -48,20 +49,9 @@ public sealed class SelectionSystem : ISystem, IInputsProcessSystem
         inputService = levelInputService;
     }
 
-    public void PushAsLastProcessor(SelectionProcessor p)
-    {
-        processors.Add(p);
-    }
-    
-    public void PushAsFirstProcessor(SelectionProcessor p)
-    {
-        processors.Insert(0, p);
-    }
-    
-    public void RemoveProcessor(SelectionProcessor p)
-    {
-        toRemove.Enqueue(p);
-    }
+    public void PushAsLastProcessor(SelectionProcessor p) => processors.Add(p);
+    public void PushAsFirstProcessor(SelectionProcessor p) => processors.Insert(0, p);
+    public void RemoveProcessor(SelectionProcessor p) => toRemove.Enqueue(p);
 
     public void PushProcessorAfter<TProcessor>(SelectionProcessor p)
         where TProcessor : SelectionProcessor
@@ -108,11 +98,10 @@ public sealed class SelectionSystem : ISystem, IInputsProcessSystem
                 selectedPool.New(entity);
                 currentSelected = entity;
 
-                while (toRemove.TryDequeue(out var p))
-                    processors.Remove(p);
-                
                 return;
             }
         }
+        
+        while (toRemove.TryDequeue(out var p)) processors.Remove(p);
     }
 }
