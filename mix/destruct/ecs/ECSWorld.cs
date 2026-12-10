@@ -3,6 +3,9 @@ namespace destruct.ecs;
 public static class ECS
 {
     public const int INVALID_ENTITY = -1;
+    
+    public static void ResetToInvalid(ref int id) => id = INVALID_ENTITY;
+    public static bool IsInvalidEntityID(in int id) => id == INVALID_ENTITY;
 }
 
 public sealed class ECSWorld

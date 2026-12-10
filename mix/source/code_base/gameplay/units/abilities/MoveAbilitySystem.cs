@@ -37,82 +37,54 @@ public static class GameplayUTL
     }
 }
 
-public sealed class MoveAbilitySystem : SelectionProcessor, IGameLogicSystem
+public sealed class MoveAbilitySystem : UnitSkillSystem<MoveAbility>, IGameLogicSystem
 {
     public string DebugName() => nameof(MoveAbilitySystem);
     
-    [Inject] private readonly OverlayFactory overlayFactory;
-    [Inject] private readonly GameMap gameMap;
+    [Inject] private readonly OverlayFactory  overlayFactory;
+    [Inject] private readonly GameMap         gameMap;
     [Inject] private readonly SelectionSystem selectionSystem;
     
-    private ECSWorld world;
-    private TurnState turnState;
+    private readonly HashSet<Vec2I> availableCells = new();
 
-    private IFilter abilities;
-    private int currentSkill;
-    private List<int> currentOverlay;
-    private HashSet<Vec2I> availableCells = new();
-    
-    protected PlayerTurn CurrentTurn => turnState.CurrentTurn as PlayerTurn;
+    public void Process() => UpdateSelections();
 
-    [Inject]
-    private void Inject(ECSWorld world, TurnState turnState)
+    protected override void SelectImp(int entity)
     {
-        this.world = world;
-        this.turnState = turnState;
-        abilities = world.Filter().In<MoveAbility>();
-    }
-    
-    public void Process()
-    {
-        foreach (int entity in abilities.Entities)
-        {
-            if (world.Comp<UnitAbility>(entity).WasDeselected) Deselect(entity);
-            if (world.Comp<UnitAbility>(entity).WasSelected)   Select(entity);
-        }
-    }
-
-    private void Select(int entity)
-    {
-        currentSkill = entity;
-        Vec2I position = world.GetCellPositionOfUnitFromSkill(entity);
+        Vec2I position = World.GetCellPositionOfUnitFromSkill(entity);
         IEnumerable<Vec2I> cells = gameMap.GetExistingCellsAroundPositionThatDoesNotHaveEntitiesWith<BlockCell>(position);
                 
-        foreach (var vec2I in cells) availableCells.Add(vec2I);
+        foreach (var x in cells) availableCells.Add(x);
                 
-        currentOverlay = overlayFactory.SpawnArrows(cells, position);
+        AddEntitiesToSelectionBuffer(overlayFactory.SpawnArrows(cells, position));
 
         selectionSystem.PushAsFirstProcessor(this);
     }
 
-    private void Deselect(int entity)
+    protected override void DeselectCurrentImp()
     {
-        if (entity != currentSkill) throw new Exception("Move Ability was deselected. But its not current ability in system");
-                
-        currentSkill = -1;
-        world.Delete(currentOverlay);
-        availableCells.Clear();
         selectionSystem.RemoveProcessor(this);
     }
 
     private void PerformMove(int abilityId, Vec2I destPosition)
     {
-        int unit = world.GetUnitOfSkill(abilityId);
+        int unit = World.GetUnitOfSkill(abilityId);
 
-        if (world.HasIn<Sprite>(unit))
+        if (World.HasIn<Sprite>(unit))
         {
-            world.Comp<Sprite>(unit).MirroredHorizontal = world.Comp<Position>(unit).X > destPosition.X;
+            World.Comp<Sprite>(unit).MirroredHorizontal = World.Comp<Position>(unit).X > destPosition.X;
         }
         
-        world.Pool<PositionTween>().New(unit, (ref PositionTween t) =>
+        World.Pool<PositionTween>().New(unit, (ref PositionTween t) =>
         {
-            CurrentTurn.Mute = true;
+            CurrentTurn().Mute = true;
             List<AudioService.SoundLoopController> walkSounds = new(2);
+            
             foreach (int entity in gameMap.GetEntities(destPosition))
             {
-                if (world.HasIn<TileWalkSound>(entity))
+                if (World.HasIn<TileWalkSound>(entity))
                 {
-                    string soundAssetPath = world.Comp<TileWalkSound>(entity).SoundAssetPath;
+                    string soundAssetPath = World.Comp<TileWalkSound>(entity).SoundAssetPath;
                     AudioService.SoundLoopController loopController = new AudioService.SoundLoopController();
                     Game.AudioService.PlaySoundLoop(soundAssetPath, 0.4f, Random.Shared.Next(90, 101)/100f, loopController);
                     walkSounds.Add(loopController);
@@ -121,39 +93,36 @@ public sealed class MoveAbilitySystem : SelectionProcessor, IGameLogicSystem
             t.Destination = destPosition;
             t.Speed = 2;
 
-            if (world.HasIn<SinScaleTween>(unit))
+            if (World.HasIn<SinScaleTween>(unit))
             {
-                world.Comp<SinScaleTween>(unit).Speed += 2;
-                world.AddComponentTo(unit, new SinRotationTween(10, 20));
+                World.Comp<SinScaleTween>(unit).Speed += 2;
+                World.AddComponentTo(unit, new SinRotationTween(10, 20));
                     
                 t.Completed += () =>
                 {
-                    CurrentTurn.Mute = false;
-                    world.RemoveFrom<SinRotationTween>(unit);
-                    world.Comp<Rotation>(unit).Angle = 0;
-                    world.Comp<SinScaleTween>(unit).Speed -= 2;
+                    CurrentTurn().Mute = false;
+                    World.RemoveFrom<SinRotationTween>(unit);
+                    World.Comp<Rotation>(unit).Angle = 0;
+                    World.Comp<SinScaleTween>(unit).Speed -= 2;
                     foreach (var loop in walkSounds) loop.Stop();
                 }; 
             }
         });
 
-        gameMap.MoveTile(world.GetUnitOfSkill(abilityId), destPosition);
-        world.Pool<Selected>().Remove(abilityId);
-        CurrentTurn.RemovePoints(1);
+        gameMap.MoveTile(World.GetUnitOfSkill(abilityId), destPosition);
+        CurrentTurn().RemovePoints(1);
     }
 
     public override bool Validate(int selectedEntity)
     {
-        LGR.PM(selectedEntity + " " + currentSkill);
-        if (currentSkill == -1) return true;
-        if (world.HasIn<Cell>(selectedEntity))
+        if (CurrentId == -1) return true;
+        if (World.HasIn<Cell>(selectedEntity))
         {
-            var p = world.Comp<Cell>(selectedEntity).Position;
-            LGR.PENUMERABLE(availableCells);
+            var p = World.Comp<Cell>(selectedEntity).Position;
             if (availableCells.Contains(p))
             {
-                PerformMove(currentSkill, p);
-                Deselect(currentSkill);
+                PerformMove(CurrentId, p);
+                World.RemoveFrom<Selected>(CurrentId);
             }
         }
 

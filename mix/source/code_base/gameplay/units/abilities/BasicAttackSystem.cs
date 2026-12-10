@@ -1,5 +1,4 @@
 using destruct;
-using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
@@ -15,62 +14,21 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
     [Inject] private SelectionSystem selectionSystem;
     [Inject] private GameMap gameMap;
 
-    private IFilter filter;
+    public void Process() => UpdateSelections();
 
-    private IEnumerable<int> currentOverlay;
-
-    protected override void AfterWorldInjected()
+    protected override void SelectImp(int skillId) 
     {
-        filter = World.Filter()
-            .In<BasicAttackSkill>()
-            .Evaluate();
-    }
-
-    public void Process()
-    {
-        foreach (int entity in filter.Entities)
-        {
-            if (World.WasAddedTo<Selected>(entity))
-            {
-                LGR.PM($"SELECT {entity}");
-                Select(entity);
-            }
-
-            if (World.WasRemovedFrom<Selected>(entity))
-            {
-                LGR.PM($"DESELECT {entity}");
-                Deselect();
-            }
-        }
-    }
-
-    private void Select(int entity)
-    {
-        if (CurrentId != ECS.INVALID_ENTITY) Deselect();
-
-        CurrentId = entity;
-        LGR.PM($"Current ID: {CurrentId}");
-        
-        Vec2I position = World.GetCellPositionOfUnitFromSkill(entity);
+        Vec2I position = World.GetCellPositionOfUnitFromSkill(skillId);
         IEnumerable<Vec2I> cells = gameMap.GetExistingCellsAroundPositionThatHaveEntityWith<Health>(position);
                 
-        currentOverlay = overlayFactory.SpawnAttackPointers(cells);
+        AddEntitiesToSelectionBuffer(overlayFactory.SpawnAttackPointers(cells));
 
         selectionSystem.PushAsFirstProcessor(this);
     }
 
-    private void Deselect()
+    protected override void DeselectCurrentImp()
     {
-        if (CurrentId == ECS.INVALID_ENTITY)
-        {
-            throw new Exception($"No current ability selected. Trying to perform deselection in {nameof(BasicAttackSystem)}");
-        }
-        
-        World.Delete(currentOverlay);
-        currentOverlay = null;
         selectionSystem.RemoveProcessor(this);
-        
-        CurrentId = ECS.INVALID_ENTITY;
     }
 
     public override bool Validate(int selectedEntity)
