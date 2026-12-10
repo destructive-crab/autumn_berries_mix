@@ -1,5 +1,4 @@
 using destruct;
-using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
@@ -9,34 +8,6 @@ using mix.gameplay.overlay;
 
 namespace mix.gameplay.abilities;
 
-public static class GameplayUTL
-{
-    public static int GetUnitOfSkill(this ECSWorld world, int ability)
-    {
-        return world.Comp<UnitAbility>(ability).OwnerUnit;
-    }
-
-    public static Vec2I GetCelPosition(this ECSWorld world, int cellId)
-    {
-        return world.Comp<Cell>(cellId).Position;
-    }
-    
-    public static Vec2I GetCellPositionOfTile(this ECSWorld world, int tile)
-    {
-        return world.Comp<Cell>(world.Comp<Tile>(tile).CellId).Position;
-    }
-
-    public static int GetCellIdOfUnit(this GameMap map, int unitId)
-    {
-        return map.GetCellOfTile(unitId);
-    }
-    
-    public static Vec2I GetCellPositionOfUnitFromSkill(this ECSWorld world, int ability)
-    {
-        return world.GetCellPositionOfTile(world.Comp<UnitAbility>(ability).OwnerUnit);
-    }
-}
-
 public sealed class MoveAbilitySystem : UnitSkillSystem<MoveAbility>, IGameLogicSystem
 {
     public string DebugName() => nameof(MoveAbilitySystem);
@@ -44,19 +15,15 @@ public sealed class MoveAbilitySystem : UnitSkillSystem<MoveAbility>, IGameLogic
     [Inject] private readonly OverlayFactory  overlayFactory;
     [Inject] private readonly GameMap         gameMap;
     [Inject] private readonly SelectionSystem selectionSystem;
-    
-    private readonly HashSet<Vec2I> availableCells = new();
 
     public void Process() => UpdateSelections();
 
     protected override void SelectImp(int entity)
     {
         Vec2I position = World.GetCellPositionOfUnitFromSkill(entity);
-        IEnumerable<Vec2I> cells = gameMap.GetExistingCellsAroundPositionThatDoesNotHaveEntitiesWith<BlockCell>(position);
-                
-        foreach (var x in cells) availableCells.Add(x);
-                
-        AddEntitiesToSelectionBuffer(overlayFactory.SpawnArrows(cells, position));
+        IEnumerable<Vec2I> availableCellsToMove = gameMap.GetExistingCellsAroundPositionThatDoesNotHaveEntitiesWith<BlockCell>(position);
+        
+        AddEntitiesToSelectionBuffer(overlayFactory.SpawnArrows(availableCellsToMove, position));
 
         selectionSystem.PushAsFirstProcessor(this);
     }
@@ -115,15 +82,17 @@ public sealed class MoveAbilitySystem : UnitSkillSystem<MoveAbility>, IGameLogic
 
     public override bool Validate(int selectedEntity)
     {
-        if (CurrentId == -1) return true;
-        if (World.HasIn<Cell>(selectedEntity))
+        if (ECS.IsInvalidEntityID(CurrentId)) return true;
+
+        if (!World.HasIn<Cell>(selectedEntity)) return true;
+        if (gameMap.CellHasEntityWith<BlockCell>(selectedEntity)) return true;
+        
+        var p = World.Comp<Cell>(selectedEntity).Position;
+        
+        if (gameMap.IsNeighbors(selectedEntity, gameMap.GetCellOfTile(World.GetUnitOfSkill(CurrentId))))
         {
-            var p = World.Comp<Cell>(selectedEntity).Position;
-            if (availableCells.Contains(p))
-            {
-                PerformMove(CurrentId, p);
-                World.RemoveFrom<Selected>(CurrentId);
-            }
+            PerformMove(CurrentId, p);
+            World.RemoveFrom<Selected>(CurrentId);
         }
 
         return true;

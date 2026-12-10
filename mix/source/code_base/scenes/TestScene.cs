@@ -123,6 +123,8 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
         World.UnblockFiltersEvaluationAndEvaluate();
 
         tileFactory.CreateTileFromID(TileIds.Chainy, 1, 1);
+        tileFactory.CreateTileFromID(TileIds.Chainy, 2, 6);
+        tileFactory.CreateTileFromID(TileIds.Ghost, 3, 6);
         tileFactory.CreateTileFromID(TileIds.Ghost, 1, 2);
         
         turnState.StartTurnCycle(new PlayerTurn());

@@ -124,6 +124,12 @@ public sealed class GameMap
         return result;
     }
 
+    public bool CellHasEntityWith<TComponent>(int cellId)
+        where TComponent : struct
+    {
+        return CellHasEntityWith<TComponent>(world.Comp<Cell>(cellId).Position);
+    }
+
     public bool CellHasEntityWith<TComponent>(Vec2I position) 
         where TComponent : struct
     {
