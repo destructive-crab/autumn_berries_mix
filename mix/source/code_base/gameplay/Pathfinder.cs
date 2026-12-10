@@ -124,6 +124,8 @@ namespace autumn_berries_mix
                 
                 nextPoints.Sort(new PointComparer());
 
+                if (nextPoints.Count == 0) return null;
+                
                 currentPathNode = nextPoints[0];
                 nextPoints.Remove(currentPathNode);
             }
