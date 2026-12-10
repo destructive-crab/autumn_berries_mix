@@ -152,6 +152,8 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
         foreach (var gameLogic in Systems.Filter<IGameLogicSystem>())
             gameLogic.Process();
         
+        World.FinishECSLogicUpdate();
+        
         foreach (var preWorldRenderer in Systems.Filter<IPreRendererSystem>())
             preWorldRenderer.PreRenderer();
     }
@@ -183,6 +185,7 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
             }
         }
         deGUI.EndGUI();
+        
     }
 
     public void Finish(bool playerWon)

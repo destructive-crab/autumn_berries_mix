@@ -1,4 +1,5 @@
 using destruct;
+using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
@@ -29,16 +30,26 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
     {
         foreach (int entity in filter.Entities)
         {
-            if (World.Comp<UnitAbility>(entity).WasDeselected) Deselect();
-            if (World.Comp<UnitAbility>(entity).WasSelected)   Select(entity);
+            if (World.WasAddedTo<Selected>(entity))
+            {
+                LGR.PM($"SELECT {entity}");
+                Select(entity);
+            }
+
+            if (World.WasRemovedFrom<Selected>(entity))
+            {
+                LGR.PM($"DESELECT {entity}");
+                Deselect();
+            }
         }
     }
 
     private void Select(int entity)
     {
-        if (CurrentId != -1) Deselect();
-        
+        if (CurrentId != ECS.INVALID_ENTITY) Deselect();
+
         CurrentId = entity;
+        LGR.PM($"Current ID: {CurrentId}");
         
         Vec2I position = World.GetCellPositionOfUnitFromSkill(entity);
         IEnumerable<Vec2I> cells = gameMap.GetExistingCellsAroundPositionThatHaveEntityWith<Health>(position);
@@ -50,7 +61,7 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
 
     private void Deselect()
     {
-        if (CurrentId == -1)
+        if (CurrentId == ECS.INVALID_ENTITY)
         {
             throw new Exception($"No current ability selected. Trying to perform deselection in {nameof(BasicAttackSystem)}");
         }
@@ -58,12 +69,13 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
         World.Delete(currentOverlay);
         currentOverlay = null;
         selectionSystem.RemoveProcessor(this);
-        CurrentId = -1;
+        
+        CurrentId = ECS.INVALID_ENTITY;
     }
 
     public override bool Validate(int selectedEntity)
     {
-        if (CurrentId == ECSWorld.INVALID_ENTITY)
+        if (CurrentId == ECS.INVALID_ENTITY)
         {
             throw new Exception($"No ability selected but selection processor of {nameof(BasicAttackSystem)} is not removed from selection system");
         }
@@ -73,7 +85,7 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
             if (gameMap.TryGetTopTileWith<Health>(selectedEntity, out var tileToAttack))
             {
                 PerformHit(tileToAttack);
-                Deselect();
+                World.RemoveFrom<Selected>(CurrentId);
             }
         }
 
@@ -82,7 +94,7 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
 
     private void PerformHit(int entityToHit)
     {
-        if (CurrentId == ECSWorld.INVALID_ENTITY) throw new Exception("Cannot perform hit because no skill selected");
+        if (CurrentId == ECS.INVALID_ENTITY) throw new Exception("Cannot perform hit because no skill selected");
         
         Game.AudioService.PlaySound(CurrentSkill().SoundPath, 0.8f, UTL.RandomPitchForSound());
         HealthUTL.Hit(World, entityToHit, CurrentSkill().Damage);
@@ -95,7 +107,6 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
         //        animator.HasTrigger("basic_attack");
         //}
         
-        World.RemoveFrom<Selected>(CurrentId);
         CurrentTurn().RemovePoints(1);
     }
 }

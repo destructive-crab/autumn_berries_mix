@@ -7,8 +7,6 @@ public static class ECS
 
 public sealed class ECSWorld
 {
-    public const int INVALID_ENTITY = -1;
-    
     private readonly Dictionary<int, IEntityComponentPool> pools = new();
     private EntityData[] entities;
     
@@ -32,6 +30,26 @@ public sealed class ECSWorld
     public int EntitiesCount()
     {
         return lastEntityId - freeEntities.Count + 1;
+    }
+
+    public void FinishECSLogicUpdate()
+    {
+        foreach (IEntityComponentPool pool in pools.Values)
+        {
+            pool.ResetFlags();
+        }
+    }
+    
+    public bool WasAddedTo<TComponent>(int entityId) 
+        where TComponent : struct
+    {
+        return Pool<TComponent>().WasAdded(entityId);
+    }
+
+    public bool WasRemovedFrom<TComponent>(int entityId) 
+        where TComponent : struct
+    {
+        return Pool<TComponent>().WasRemoved(entityId);
     }
 
     public Entity New()
@@ -159,19 +177,19 @@ public sealed class ECSWorld
         return ref entities[entity.Id];
     }
 
-    public void AddComponentFor<TComponent>(int entityId) 
+    public void AddComponentTo<TComponent>(int entityId) 
         where TComponent : struct
     {
         Pool<TComponent>().New(entityId);
     }
     
-    public void AddComponentFor<TComponent>(int entityId, TComponent component) 
+    public void AddComponentTo<TComponent>(int entityId, TComponent component) 
         where TComponent : struct
     {
         Pool<TComponent>().New(entityId, (ref TComponent c) => c = component);
     }
     
-    public void AddComponentFor(int entityId, int componentIndex)
+    public void AddComponentTo(int entityId, int componentIndex)
     {
         GetData(entityId).Components.Add(componentIndex);
         EvaluateFiltersWith(componentIndex);

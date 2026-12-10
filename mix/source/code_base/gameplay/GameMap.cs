@@ -187,7 +187,7 @@ public sealed class GameMap
         where TComponent : struct
     {
         tileId = GetTopTileWith<TComponent>(cellId);
-        return tileId != ECSWorld.INVALID_ENTITY;
+        return tileId != ECS.INVALID_ENTITY;
     }
 
     public int GetTopTileWith<TComponent>(int cellId) 
@@ -198,7 +198,7 @@ public sealed class GameMap
             if (world.HasIn<TComponent>(tileId)) return tileId;
         }
 
-        return ECSWorld.INVALID_ENTITY;
+        return ECS.INVALID_ENTITY;
     }
     
     public IEnumerable<Vec2I> GetExistingCellsAroundPositionThatHaveEntityWith<TComponent>(Vec2I position,
@@ -245,12 +245,12 @@ public sealed class GameMap
         
         cell.Entities.Remove(tileId);
 
-        world.Comp<Tile>(tileId).CellId = ECSWorld.INVALID_ENTITY;
+        world.Comp<Tile>(tileId).CellId = ECS.INVALID_ENTITY;
     }
 
     public bool IsTileAttachedToCell(int tileId)
     {
-        return world.Comp<Tile>(tileId).CellId != ECSWorld.INVALID_ENTITY;
+        return world.Comp<Tile>(tileId).CellId != ECS.INVALID_ENTITY;
     }
 
     public void TryMoveTileOrAddToCell(int tileId, Vec2I cellPosition)

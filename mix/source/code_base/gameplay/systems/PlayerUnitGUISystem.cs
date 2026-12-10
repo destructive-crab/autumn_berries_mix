@@ -63,7 +63,7 @@ public sealed class PlayerUnitGUISystem : IGUISystem
                 if (currentAbility == entity && 
                     deGUI.ImageButton(skill.SelectedIcon, 10 + deGUI.NextX(), 10, 60, 60))
                 {
-                    world.Pool<Selected>().Remove(entity);
+                    world.RemoveFrom<Selected>(entity);
                     skill.WasDeselected = true;
                     
                     currentAbility = -1;
@@ -75,7 +75,7 @@ public sealed class PlayerUnitGUISystem : IGUISystem
                         world.RemoveFrom<Selected>(currentAbility);
                         world.Comp<UnitAbility>(currentAbility).WasDeselected = true;
                     }
-                    world.AddComponentFor<Selected>(entity);
+                    world.AddComponentTo<Selected>(entity);
                     skill.WasSelected = true;
 
                     currentAbility = entity;

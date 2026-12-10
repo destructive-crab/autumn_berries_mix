@@ -10,7 +10,11 @@ public sealed class EntityComponentPool<TComponent> : IEntityComponentPool
 
     private TComponent[] components;
     private int[] entityToComponent;
+    
     private readonly Queue<int> freeComponents = new();
+    
+    private readonly HashSet<int> wereRemovedOnFrame = new();
+    private readonly HashSet<int> wereAddedOnFrame = new();
 
     private int entitiesCapacity;
     private int poolCapacity;
@@ -83,13 +87,30 @@ public sealed class EntityComponentPool<TComponent> : IEntityComponentPool
         
         entityToComponent[entityId] = index;
         
+        wereAddedOnFrame.Add(entityId);
         OnNew?.Invoke(this, entityId);
 
-        world.AddComponentFor(entityId, EntityComponent<TComponent>.TypeIndex);
+        world.AddComponentTo(entityId, EntityComponent<TComponent>.TypeIndex);
         
         return index;
     }
 
+
+    public ref TComponent New(int entityId, ComponentConfiguration<TComponent> configuration)
+    {
+        int index = GetNewComponentIndexFor(entityId);
+        
+        entityToComponent[entityId] = index;
+        configuration?.Invoke(ref components[index]);
+        
+        OnNew?.Invoke(this, entityId);
+
+        world.AddComponentTo(entityId, EntityComponent<TComponent>.TypeIndex);
+        wereAddedOnFrame.Add(entityId);
+        
+        return ref components[index];
+    }
+    
     public bool Has(int entityId)
     {
         return entityToComponent.Length > entityId && entityId >= 0 && entityToComponent[entityId] != 0;
@@ -106,23 +127,19 @@ public sealed class EntityComponentPool<TComponent> : IEntityComponentPool
         components[componentIndex] = default;
         freeComponents.Enqueue(componentIndex);
         entityToComponent[entityId] = 0;
-        
+
+        wereRemovedOnFrame.Add(entityId);
         world.RemoveComponentFor(entityId, EntityComponent<TComponent>.TypeIndex);
         OnRemoved?.Invoke(this, entityId);
     }
 
-    public ref TComponent New(int entityId, ComponentConfiguration<TComponent> configuration)
-    {
-        int index = GetNewComponentIndexFor(entityId);
-        
-        entityToComponent[entityId] = index;
-        configuration?.Invoke(ref components[index]);
-        
-        OnNew?.Invoke(this, entityId);
+    public bool WasAdded(int entityId)   => wereAddedOnFrame.Contains(entityId);
+    public bool WasRemoved(int entityId) => wereRemovedOnFrame.Contains(entityId);
 
-        world.AddComponentFor(entityId, EntityComponent<TComponent>.TypeIndex);
-        
-        return ref components[index];
+    public void ResetFlags()
+    {
+        wereAddedOnFrame.Clear();
+        wereRemovedOnFrame.Clear();
     }
     
     public ref TComponent New(Entity entity, ComponentConfiguration<TComponent> configuration = null)

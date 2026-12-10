@@ -124,7 +124,7 @@ public sealed class MoveAbilitySystem : SelectionProcessor, IGameLogicSystem
             if (world.HasIn<SinScaleTween>(unit))
             {
                 world.Comp<SinScaleTween>(unit).Speed += 2;
-                world.AddComponentFor(unit, new SinRotationTween(10, 20));
+                world.AddComponentTo(unit, new SinRotationTween(10, 20));
                     
                 t.Completed += () =>
                 {

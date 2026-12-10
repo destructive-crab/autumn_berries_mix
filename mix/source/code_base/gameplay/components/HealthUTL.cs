@@ -18,9 +18,9 @@ public static class HealthUTL
         
         if (world.HasIn<ScaleTweenOnHit>(entity))
         {
-            world.AddComponentFor(entity, new PunchYTween(() =>
+            world.AddComponentTo(entity, new PunchYTween(() =>
             {
-                world.AddComponentFor(entity, new PunchYTween(1));
+                world.AddComponentTo(entity, new PunchYTween(1));
             }));
         }
     }
