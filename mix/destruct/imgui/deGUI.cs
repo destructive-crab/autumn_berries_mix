@@ -220,6 +220,8 @@ public static class deGUI
     {
         int index = containers.Count - 1;
         
+        lastDrawnElementOfEachContainer[index - 1] = Container().Rect;
+        
         containers.RemoveAt(index);
         lastDrawnElementOfEachContainer.RemoveAt(index);
     }
