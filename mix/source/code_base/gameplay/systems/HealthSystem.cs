@@ -1,5 +1,8 @@
+using destruct.assets;
 using destruct.DI;
 using destruct.ecs;
+using destruct.postprocessing;
+using destruct.renderer;
 
 namespace destruct.gameplay.systems;
 
@@ -25,6 +28,18 @@ public sealed class HealthSystem : IGameLogicSystem
         {
             if (world.Comp<Health>(entity).Current <= 0)
             {
+                if (world.HasIn<DeathEntityWithAnimationSpawner>(entity))
+                {
+                    var deathAnimation = world.Comp<DeathEntityWithAnimationSpawner>(entity);
+                    world.New()
+                        .With(world.Comp<Position>(entity))
+                        .With(Scale.One())
+                        .With(world.Comp<Origin>(entity))
+                        .With(new Sprite())
+                        .With(new SpriteAnimation(Assets.AnimationContainers.Load(deathAnimation.AnimationContainerPath).Get(deathAnimation.Animation)))
+                        .With<DeleteEntityAfterAnimationFinished>();
+                }
+                
                 world.Delete(entity);
             }
             

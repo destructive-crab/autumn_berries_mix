@@ -53,6 +53,10 @@ public sealed class AnimationSystem : ISystem, IWorldRendererSystem
                     spriteAnimation.TimeLeftToNextFrame = spriteAnimation.Clip.Frames[0].FrameDurationMS;
                     sprite.Fragment = spriteAnimation.Clip.Frames[spriteAnimation.ClipFrame].Fragment;
                 }
+                else if (world.HasIn<DeleteEntityAfterAnimationFinished>(animatedSprite))
+                {
+                    world.Delete(animatedSprite);
+                }
                 else if (spriteAnimation.Clip.Cycle)
                 {
                     spriteAnimation.ClipFrame = -1;
