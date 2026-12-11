@@ -23,11 +23,12 @@ public struct SpriteAssets
 public struct AnimationContainerAssets
 {
     public const string Chainy = "assets/units/player/chainy_animations.ase";
+    public const string Ghost  = "assets/units/enemies/ghost_animations.ase";
 }
 
 public struct UnitsUI
 {
-    public const string ChainyMoveAbility = "assets/units/player/move_ability.png";
+    public const string ChainyMoveAbility     = "assets/units/player/move_ability.png";
     public const string ChainyChainsawAbility = "assets/units/player/chainsaw_attack_ability.png";
 }
 
@@ -37,7 +38,7 @@ public struct OverlayAssets
     public const string SelectedCellBorder = "assets/overlay/cell_selected_by_mivioon.png";
     
     public const string ArrowOverlayAnimationContainer = "assets/overlay/arrow.ase";
-    public const string AttackPointer = "assets/overlay/attack_pointer.png";
+    public const string AttackPointer                  = "assets/overlay/attack_pointer.png";
 }
 
 public struct AudioAssets

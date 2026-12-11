@@ -46,6 +46,7 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
             {
                 PerformHit(tileToAttack);
                 World.RemoveFrom<Selected>(CurrentId);
+                return false;
             }
         }
 

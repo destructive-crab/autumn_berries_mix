@@ -55,6 +55,7 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
     protected override void OnSceneLoaded()
     {
         Assets.AnimationContainers.Load(AnimationContainerAssets.Chainy);
+        Assets.AnimationContainers.Load(AnimationContainerAssets.Ghost);
         Assets.AnimationContainers.Load(OverlayAssets.ArrowOverlayAnimationContainer);
         Assets.Textures.Load(OverlayAssets.PointedCellBorder);
         Assets.Textures.Load(OverlayAssets.SelectedCellBorder);

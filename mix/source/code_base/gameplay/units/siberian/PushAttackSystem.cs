@@ -48,7 +48,7 @@ public sealed class PushAttackSystem : UnitSkillSystem<PushAttackSkill>, IGameLo
             return true;
 
         PerformAttack(gameMap.GetTopTileWith<Pushable>(selectedEntity));
-        return true;
+        return false;
     }
 
     private void PerformAttack(int pushableTile)
@@ -88,6 +88,7 @@ public sealed class PushAttackSystem : UnitSkillSystem<PushAttackSkill>, IGameLo
             });
         }
         
+        CurrentTurn().RemovePoints(2);
         World.RemoveFrom<Selected>(CurrentId);
     }
 }

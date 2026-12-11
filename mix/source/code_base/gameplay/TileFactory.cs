@@ -197,6 +197,7 @@ public sealed class TileFactory : ITileFactory
                     .With<HitSound>(new HitSound(SFX.GhostHit, 0.8f))
                     .With<BlockCell>()
                     .With(new Health(5, 5))
+                    .With(new DeathEntityWithAnimationSpawner(AnimationContainerAssets.Ghost, "death"))
                     .With(new Name("Ghost"))
                     .With(new Description("oOooOooooooO"));
                 
