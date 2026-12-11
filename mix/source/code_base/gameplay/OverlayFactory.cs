@@ -1,6 +1,7 @@
 using destruct.DI;
 using destruct.ecs;
 using destruct;
+using destruct.debug;
 using destruct.postprocessing;
 using destruct.renderer;
 
@@ -15,23 +16,41 @@ public struct CursorAnimationReaction
     public string Idle;
     public string Hovered;
     public string Pressed;
+
+    public CursorAnimationReaction(string idle, string hovered)
+    {
+        Idle = idle;
+        Hovered = hovered;
+    }
 }
 
 public sealed class OverlayFactory
 {
     [Inject] private ECSWorld world;
 
-    public List<int> SpawnArrows(IEnumerable<Vec2I> positions, Vec2I origin)
+
+    private int[] SpawnMultiple(IEnumerable<Vec2I> positions, Func<Vec2I, int> factory)
     {
-        List<int> overlayEntityIds = new();
+        int[] result = new int[positions.Count()];
+        int i = 0;
+        
         foreach (Vec2I position in positions)
         {
-            overlayEntityIds.Add(SpawnArrow(position.X, position.Y, position - origin));
+            result[i] = factory(position);
+            i++;
         }
 
-        return overlayEntityIds;
+        return result;
     }
+    
+    public int[] SpawnArrows(IEnumerable<Vec2I> positions, Vec2I origin) 
+        => SpawnMultiple(positions, (p) => SpawnArrow(p, p-origin));
 
+    public int[] SpawnSelectableArrows(IEnumerable<Vec2I> positions, Vec2I origin)
+        => SpawnMultiple(positions, (p) => SpawnSelectableArrow(p, p-origin));
+    
+    public int SpawnArrow(Vec2I p, Vec2I dir) => SpawnArrow(p.X, p.Y, dir);
+    
     public int SpawnArrow(int x, int y, Vec2I dir)
     {
         Entity entity = world.New();
@@ -52,14 +71,18 @@ public sealed class OverlayFactory
         world.Pool<Position>().New(entityId, (ref Position p) => p.Set(x, y, Const.TerrainOverlayZ));
         world.Pool<Scale>().New(entityId, (ref Scale s) => s.Set(1,1));
         world.Pool<Origin>().New(entityId, (ref Origin o) => o.Set(0.5f, 0.5f));
-        world.Pool<Hoverable>().New(entityId);
-        world.Pool<CursorAnimationReaction>().New(entityId, (ref CursorAnimationReaction r) =>
-        {
-            r.Idle = "idle";
-            r.Hovered = "hovered";
-        });
 
         return entityId;
+    }
+
+    public int SpawnSelectableArrow(Vec2I p, Vec2I moveDir)
+    {
+        int arrow = SpawnArrow(p, moveDir);
+        
+        world.AddComponentTo<Hoverable>(arrow);
+        world.AddComponentTo(arrow, new CursorAnimationReaction("idle", "hovered"));
+        
+        return arrow;
     }
     
     public int CreateSelectedCellOverlay(ECSWorld world)
@@ -81,17 +104,11 @@ public sealed class OverlayFactory
     }
 
     public int[] SpawnAttackPointers(IEnumerable<Vec2I> positions)
-    {
-        int i = 0;
-        int[] result = new int[positions.Count()];
-        foreach (Vec2I position in positions)
-        {
-            result[i] = SpawnAttackPointer(position.X, position.Y);
-        }
+        => SpawnMultiple(positions, SpawnAttackPointer);
 
-        return result;
-    }
 
+    public int SpawnAttackPointer(Vec2I p) => SpawnAttackPointer(p.X, p.Y);
+    
     public int SpawnAttackPointer(int x, int y)
     {
         return world.New()

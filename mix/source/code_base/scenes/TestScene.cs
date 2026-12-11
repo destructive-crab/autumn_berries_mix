@@ -110,7 +110,7 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
         
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new LevelFinishSystem(), Systems));
        
-        gameMap.Create(10,10);
+        gameMap.Create(4,8);
         camera.CurrentCamera = new Camera2D();
         camera.CurrentCamera.Zoom = 0.5f;
 
@@ -125,17 +125,38 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
 
         World.UnblockFiltersEvaluationAndEvaluate();
 
-        tileFactory.CreateTileFromID(TileIds.Chainy, 1, 1);
-        tileFactory.CreateTileFromID(TileIds.Siberian, 2, 6);
-        tileFactory.CreateTileFromID(TileIds.Ghost, 3, 6);
-        tileFactory.CreateTileFromID(TileIds.Ghost, 1, 2);
+        tileFactory.CreateTileFromID(TileIds.Chainy, 2, 4);
+        tileFactory.CreateTileFromID(TileIds.Siberian, 2, 3);
+        tileFactory.CreateTileFromID(TileIds.Ghost, 2, 2);
+        tileFactory.CreateTileFromID(TileIds.Ghost, 2, 1);
+
+
+        World.New()
+            .With(new Position(10, 10, 10))
+            .With(new Scale(2, 2))
+            .With(Origin.Center())
+            .With(new Rotation(0))
+            .With(new Name("SQUARE"))
+            .With(Sprite.From("assets/square.png"))
+            .With<Hoverable>()
+            .With<Selectable>();
         
-        
+
+        World.New()
+            .With(new Position(14, 10, 10))
+            .With(new Scale(2, 2))
+            .With(Origin.Center())
+            .With(new Rotation(0))
+            .With(new Name("SQUARE"))
+            .With(Sprite.From("assets/square.png"))
+            .With<Hoverable>()
+            .With<Selectable>();
+       
         for (int x = 0; x < gameMap.LayerWidth; x++)
         {
             for (int y = 0; y < gameMap.LayerHeight; y++)
             {
-                if ((x != 1 && y != 1) && (x == 0 || y == 0 || y == 5 || x == 7 || Random.Shared.Next(0, 3) == 1) && !gameMap.CellHasEntityWith<BlockCell>(x,y))
+                if (x == 0 || y == 0 || y == gameMap.LayerHeight - 1 || x == gameMap.LayerWidth - 1)
                 {
                     tileFactory.CreateTileFromID(TileIds.AutumnTree, x, y);
                 }

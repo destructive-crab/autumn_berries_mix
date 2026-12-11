@@ -23,7 +23,7 @@ public sealed class MoveAbilitySystem : UnitSkillSystem<MoveAbility>, IGameLogic
         Vec2I position = World.GetCellPositionOfUnitFromSkill(entity);
         IEnumerable<Vec2I> availableCellsToMove = gameMap.GetExistingCellsAroundPositionThatDoesNotHaveEntitiesWith<BlockCell>(position);
         
-        AddEntitiesToSelectionBuffer(overlayFactory.SpawnArrows(availableCellsToMove, position));
+        AddEntitiesToSelectionBuffer(overlayFactory.SpawnSelectableArrows(availableCellsToMove, position));
 
         selectionSystem.PushAsFirstProcessor(this);
     }
@@ -37,10 +37,7 @@ public sealed class MoveAbilitySystem : UnitSkillSystem<MoveAbility>, IGameLogic
     {
         int unit = World.GetUnitOfSkill(abilityId);
 
-        if (World.HasIn<Sprite>(unit))
-        {
-            World.Comp<Sprite>(unit).MirroredHorizontal = World.Comp<Position>(unit).X > destPosition.X;
-        }
+        GameplayUTL.TryFaceEntitySpriteTowardsPosition(World, CurrentSkillOwner(), destPosition);
         
         World.Pool<PositionTween>().New(unit, (ref PositionTween t) =>
         {

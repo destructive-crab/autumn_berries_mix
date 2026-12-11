@@ -1,5 +1,6 @@
 using System.Numerics;
 using destruct;
+using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.renderer;
@@ -45,7 +46,7 @@ public sealed class HoverSystem : ISystem, IInputsProcessSystem
         
         foreach (int entity in entities)
         {
-            Vector2 p = world.Pool<Position>().Get(entity).ToV2();
+            Vector2 p = world.Comp<Position>(entity).ToV2();
             
             if (world.Pool<Origin>().Has(entity))
             {
@@ -55,18 +56,21 @@ public sealed class HoverSystem : ISystem, IInputsProcessSystem
             
             ref Scale s = ref world.Pool<Scale>().Get(entity);
 
-            Vector2 posInUnits = UTL.TranslatePositionInPixelsToUnits(inputService.GlobalMousePosition);
+            Vector2 mp = inputService.GlobalMousePosition;
+            Vector2 ep = UTL.UnitsToPixels(p.X, p.Y);
+            Vector2 es = UTL.UnitsToPixels(s.X, s.Y);
 
             var hovered = hoveredPool.Has(entity);
             
             if (!hovered &&
-                posInUnits.X > p.X       && posInUnits.Y > p.Y &&
-                posInUnits.X < p.X + s.X && posInUnits.Y < p.Y + s.Y)
+                mp.X > ep.X && mp.Y > ep.Y &&
+                mp.X < ep.X + es.X && mp.Y < ep.Y + es.Y)
             {
+                LGR.PM(entity + " " + mp + " " + es + " " + ep);
                 hoveredPool.New(entity);
             }
-            else if (hovered && !(posInUnits.X > p.X && posInUnits.Y > p.Y &&
-                                  posInUnits.X < p.X + s.X && posInUnits.Y < p.Y + s.Y))
+            else if (hovered && !(mp.X > ep.X && mp.Y > ep.Y &&
+                 mp.X < ep.X + es.X && mp.Y < ep.Y + es.Y))
             {
                 hoveredPool.Remove(entity);
             }

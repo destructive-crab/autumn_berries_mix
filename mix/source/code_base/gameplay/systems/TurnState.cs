@@ -71,6 +71,7 @@ public sealed class EnemyTurn : Turn
         {
             LGR.PM($"ENEMY {entity} IS TAKING TURN");
             world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = true;
+            LGR.PM("enemy unit id "+EntityComponent<EnemyUnit>.TypeIndex);
             while (world.Comp<EnemyUnit>(entity).ReadyToTakeTurn)
             {
                 await Task.Yield();

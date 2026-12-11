@@ -68,7 +68,10 @@ public sealed class GameMap
         world.BlockFiltersEvaluation();
         {
             for (var i = 0; i < cells.Length; i++)
+            {
+                LGR.PM("CREATED CELL " + IndexToV2I(i));
                 cells[i] = CreateNewCellOn(IndexToV2I(i));
+            }
         }
         world.UnblockFiltersEvaluationAndEvaluate();
     }

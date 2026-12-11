@@ -1,4 +1,3 @@
-using System.Numerics;
 using destruct.DI;
 using destruct.gameplay.systems;
 using destruct.tweens;
@@ -63,6 +62,8 @@ public sealed class PushAttackSystem : UnitSkillSystem<PushAttackSkill>, IGameLo
         Vec2I goalPosition = originalTilePosition + moveVector;
 
         int damage = DamageOfCurrent();
+        
+        GameplayUTL.TryFaceEntitySpriteTowardsAnotherEntity(World, CurrentSkillOwner(), pushableTile);
         
         Game.AudioService.PlaySound(AudioAssets.HammerAudio, 1f, 1f);
 

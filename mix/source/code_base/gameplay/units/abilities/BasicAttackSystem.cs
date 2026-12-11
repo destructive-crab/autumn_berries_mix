@@ -2,6 +2,7 @@ using destruct;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
+using destruct.renderer;
 using mix.code_base.gameplay.systems;
 using mix.gameplay.overlay;
 
@@ -59,6 +60,8 @@ public sealed class BasicAttackSystem : UnitSkillSystem<BasicAttackSkill>, IGame
         HealthUTL.Hit(World, entityToHit, CurrentSkill().Damage);
         World.AddComponentTo<PerformingChainsawAttack>(CurrentSkillOwner());
 
+        GameplayUTL.TryFaceEntitySpriteTowardsAnotherEntity(World, CurrentSkillOwner(), entityToHit);
+        
         //if (World.HasIn<Animator>(attackerUnit))
         //{
         //    ref Animator animator = ref World.GetFrom<Animator>(attackerUnit);

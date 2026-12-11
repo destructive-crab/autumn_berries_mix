@@ -1,3 +1,4 @@
+using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.scenes;
@@ -35,8 +36,9 @@ public sealed class CellSelectionSystemsRoot : ISystem
         this.World = world;
         
         pointedCellOverlayEntity = overlayFactory.CreatePointedCellOverlay(world);
-        
         selectedCellOverlayEntity = overlayFactory.CreateSelectedCellOverlay(world);
+
+        LGR.PM($"IDS FOR POINTED OVERLAY AND SELECTED OVERLAY: {pointedCellOverlayEntity} {selectedCellOverlayEntity}");
         
         world.Filter()
             .In<Selected>()
@@ -50,10 +52,10 @@ public sealed class CellSelectionSystemsRoot : ISystem
         {
             if (e.Count() == 0) return;
             
-            world.Pool<Sprite>().Get(pointedCellOverlayEntity).Hidden = e.Last() == CurrentSelectedCell;
+            world.Comp<Sprite>(pointedCellOverlayEntity).Hidden = e.Last() == CurrentSelectedCell;
             
-            world.Pool<Position>().Get(pointedCellOverlayEntity).X = world.Pool<Position>().Get(e.Last()).X;
-            world.Pool<Position>().Get(pointedCellOverlayEntity).Y = world.Pool<Position>().Get(e.Last()).Y;
+            world.Comp<Position>(pointedCellOverlayEntity).X = world.Comp<Position>(e.Last()).X;
+            world.Comp<Position>(pointedCellOverlayEntity).Y = world.Comp<Position>(e.Last()).Y;
         }).Evaluate();
     }
 

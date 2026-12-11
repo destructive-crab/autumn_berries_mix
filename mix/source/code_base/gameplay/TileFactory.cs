@@ -140,8 +140,8 @@ public sealed class TileFactory : ITileFactory
                     .With<BlockCell>()
                     .With<HitSound>(new HitSound(SFX.ChainyHit, 1))
                     .With(new Health(5,5))
-                    .With(new Name("Chainy"))
-                    .With(new Description("chain chain chain swag"))
+                    .With(new Name("Siberian"))
+                    .With(new Description("ohh"))
                     .With((ref PlayerUnit u) =>
                          {
                              Entity moveAbility = world.New()

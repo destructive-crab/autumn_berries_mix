@@ -6,6 +6,8 @@ using destruct.ecs;
 using destruct.gameplay.systems;
 using destruct.renderer;
 using destruct.tweens;
+using mix.gameplay.abilities;
+using mix.gameplay.overlay;
 
 namespace destruct.gameplay.units.ghost;
 
@@ -32,7 +34,13 @@ public sealed class GhostSystem : IGameLogicSystem
     private ECSWorld world;
 
     private GameplayFilters filters;
-    private GameMap map;
+    private GameMap gameMap;
+
+    [Inject] private OverlayFactory overlayFactory;
+    
+    private int planOverlay = ECS.INVALID_ENTITY;
+
+    private Dictionary<int, IEnumerable<int>> predictionOverlays = new();
 
     private const int GhostMoveRecursionLimit = 3;
 
@@ -41,7 +49,7 @@ public sealed class GhostSystem : IGameLogicSystem
     {
         this.world = world;
         this.filters = filters;
-        this.map = map;
+        this.gameMap = map;
         
         filter = world.Filter()
             .In<Ghost>()
@@ -52,75 +60,88 @@ public sealed class GhostSystem : IGameLogicSystem
 
     public void Process()
     {
-        foreach (int entity in filter.Entities)
+        foreach (int ghostId in filter.Entities)
         {
-            ref EnemyUnit ghostUnit = ref world.Comp<EnemyUnit>(entity);
+            ref EnemyUnit ghostUnit = ref world.Comp<EnemyUnit>(ghostId);
             
             if (ghostUnit.ReadyToTakeTurn && !ghostUnit.TakingTurn)
             {
-                MakeMove(entity);
+                MakeMove(ghostId);
                 ghostUnit.TakingTurn = true;
             }
-
-            if (ghostUnit.ShowTurnPlan)
-            {
-                ghostUnit.ShowTurnPlan = false;
-            }
+            
+            if (world.WasRemovedFrom<Selected>(ghostId)) TryDestroyPlanOverlay(ghostId);
+            if (world.WasAddedTo<Selected>(ghostId))     CreatePlanOverlay(ghostId);
         }
+    }
+
+    public void CreatePlanOverlay(int forGhost)
+    {
+        TryDestroyPlanOverlay(forGhost);
+        
+        Vec2I moveDir = CalculateMoveDirection(forGhost);
+        Vec2I p = world.TilePosition(forGhost);
+        
+        predictionOverlays.Add(forGhost, overlayFactory.SpawnAttackPointers(gameMap.CastRay(p, moveDir)));
+    }
+    
+    public bool TryDestroyPlanOverlay(int forGhost)
+    {
+        if (!ECS.IsInvalidEntityID(forGhost) && predictionOverlays.TryGetValue(forGhost, out var overlay))
+        {
+            LGR.PENUMERABLE(overlay);
+            world.Delete(overlay);
+            predictionOverlays.Remove(forGhost);
+            return true;
+        }
+
+        return false;
     }
 
     private async Task MakeMove(int entity)
     {
-        try
-        {
-        List<Vec2I> bestPath = null;
-
         AudioService.SoundLoopController loop = new();
         Game.AudioService.PlaySoundLoop(SFX.GhostIdle, 0.9f, UTL.RandomPitchForSound(), loop);
+
+        var moveDir = CalculateMoveDirection(entity);
+
+        if (moveDir == Vec2I.Zero) return;
         
-        if (!GameMap.TryGetCellPosition(world, entity, out var pStart))
-        {
-            LGR.PERR($"Failed getting cell position from ghost with id {entity}");
-            return;
-        }
+        await MakeMove(entity, world.TilePosition(entity), moveDir);
+        
+        loop.Stop();
+        world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = false;
+        world.Comp<EnemyUnit>(entity).TakingTurn = false;
+    }
+
+    private Vec2I CalculateMoveDirection(int ghostId)
+    {
+        List<Vec2I> bestPath = null;
+        
+        Vec2I startPosition = world.TilePosition(ghostId);
 
         foreach (int playerUnit in filters.PlayerUnits.Entities)
         {
             LGR.PM($"TRYING PLAYER UNIT {playerUnit} FOR GHOST");
-            if (GameMap.TryGetCellPosition(world, playerUnit, out var pEnd))
-            {
-                List<Vec2I> path = Pathfinder.FindPath(map, pStart, pEnd);
-                if (bestPath == null || path.Count < bestPath.Count)
-                    bestPath = path;
-            }
-            else
-            {
-                LGR.PW($"Player Unit {playerUnit} has no cell position");
-            }
+            
+            List<Vec2I> path = Pathfinder.FindPath(gameMap, startPosition, world.TilePosition(playerUnit));
+            if (path == null) continue;
+            if (bestPath == null || path.Count < bestPath.Count)
+                bestPath = path;
         }
 
         if (bestPath == null)
         {
-            LGR.PERR($"Something went wrong while defining ghost {entity} target path. Path was not found");
-            return;
+            LGR.PERR($"Something went wrong while defining ghost {ghostId} target path. Path was not found");
+            return Vec2I.Zero;
         }
 
-        Vec2I moveDir = bestPath[0] - pStart;
-        await MakeMove(entity, pStart, moveDir);
-        loop.Stop();
-        world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = false;
-        world.Comp<EnemyUnit>(entity).TakingTurn = false;
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
-            throw;
-        }
+        return bestPath[0] - startPosition;
     }
 
     private async Task MakeMove(int entity, Vec2I start, Vec2I moveDir, int howManyTimesAlreadyWasRepeated = 0)
     {
-        if (howManyTimesAlreadyWasRepeated == 0) map.QuitMap(entity);
+        if (howManyTimesAlreadyWasRepeated == 0) gameMap.QuitMap(entity);
         
         world.GetOrAdd(entity, (ref RotationTween t) => 
         {
@@ -134,34 +155,34 @@ public sealed class GhostSystem : IGameLogicSystem
 
         world.Comp<Sprite>(entity).MirroredHorizontal = moveDir.X < 0;
         
-        for (int i = 0; i < map.CellsCount; i++)
+        for (int i = 0; i < gameMap.CellsCount; i++)
         {
             Vec2I nextCell = currentCell + moveDir;
 
             if (howManyTimesAlreadyWasRepeated > GhostMoveRecursionLimit)
             {
-                if (map.IsCellWalkable(nextCell)) await PerformMoveTween(nextCell);
+                if (gameMap.IsCellWalkable(nextCell)) await PerformMoveTween(nextCell);
 
                 break;
             }
             
-            bool hasEntityToHit = map.Contains(nextCell) && map.CellHasEntityWith<Health>(nextCell);
+            bool hasEntityToHit = gameMap.Contains(nextCell) && gameMap.CellHasEntityWith<Health>(nextCell);
             
-            if (!map.IsCellWalkable(nextCell) && !hasEntityToHit) break;
+            if (!gameMap.IsCellWalkable(nextCell) && !hasEntityToHit) break;
             
             currentCell = await PerformMoveTween(nextCell);
             
             if (hasEntityToHit)
             {
-                foreach (var entityToHit in map.GetEntitiesWith<Health>(nextCell))
+                foreach (var entityToHit in gameMap.GetEntitiesWith<Health>(nextCell))
                 {
                     HealthUTL.Hit(world, entityToHit, world.Comp<Ghost>(entity).Damage);
                 }
 
                 Vec2I nextNextCell = currentCell + moveDir;
-                if (!map.Contains(nextNextCell) ||
-                   (!map.IsCellWalkable(nextNextCell) && 
-                    !map.CellHasEntityWith<Health>(nextNextCell)))
+                if (!gameMap.Contains(nextNextCell) ||
+                   (!gameMap.IsCellWalkable(nextNextCell) && 
+                    !gameMap.CellHasEntityWith<Health>(nextNextCell)))
                 {
                     await MakeMove(entity, currentCell, -moveDir, howManyTimesAlreadyWasRepeated+1);
                     return;
@@ -181,7 +202,7 @@ public sealed class GhostSystem : IGameLogicSystem
                 t.DestinationValue = 0;
             });
         }
-        map.AddTileToCell(entity, currentCell);
+        gameMap.AddTileToCell(entity, currentCell);
         world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = false;
             
         async Task<Vec2I> PerformMoveTween(Vec2I nextCell)
