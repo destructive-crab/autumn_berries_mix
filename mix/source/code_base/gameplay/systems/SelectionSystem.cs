@@ -87,13 +87,13 @@ public sealed class SelectionSystem : ISystem, IInputsProcessSystem
         {
             foreach (int entity in hoveredEntitiesSorted)
             {
-                if (currentSelected != -1)
+                foreach (SelectionProcessor processor in processors)
+                    if (!processor.ValidateSelection(entity)) return;
+                
+                if (!ECS.IsInvalidEntityID(currentSelected))
                 {
                     selectedPool.Remove(currentSelected);
                 }
-                
-                foreach (SelectionProcessor processor in processors)
-                    if (!processor.ValidateSelection(entity)) return;
                 
                 selectedPool.New(entity);
                 currentSelected = entity;
