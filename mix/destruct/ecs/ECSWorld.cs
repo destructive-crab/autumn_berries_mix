@@ -100,6 +100,12 @@ public sealed class ECSWorld
         entities[entityId].World = null;
     }
 
+    public void DeleteAndResetId(ref int entityId)
+    {
+        Delete(entityId);
+        ECS.ResetToInvalid(ref entityId);
+    }
+
     public IEntityComponentPool Pool(int index)
     {
         return pools[index];
@@ -158,16 +164,18 @@ public sealed class ECSWorld
         where TComponent : struct
     {
         int typeIndex = EntityComponent<TComponent>.TypeIndex;
-        
-        if (!pools.ContainsKey(typeIndex))
+
+        lock (pools)
         {
-            EntityComponentPool<TComponent> pool = new(entities.Length / 2, entities.Length / 2, this);
-            pools.Add(typeIndex, pool);
+            if (!pools.ContainsKey(typeIndex))
+            {
+                EntityComponentPool<TComponent> pool = new(entities.Length / 2, entities.Length / 2, this);
+                pools.Add(typeIndex, pool);
+            }
         }
         
         return pools[typeIndex] as EntityComponentPool<TComponent>;
     }
-    
 
     public IFilter Filter()
     {
