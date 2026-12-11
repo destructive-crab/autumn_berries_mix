@@ -11,7 +11,7 @@ public static class UTL
 {
     public static int   XYToIndex(int x, int y, int w, int h) => y * w + x;
     public static int   V2IToIndex(Vec2I v2i, int w, int h) => XYToIndex(v2i.X, v2i.Y, w, h);
-    public static Vec2I IndexToV2I(int index, int w, int h) => new Vec2I(index % h, index / h);
+    public static Vec2I IndexToV2I(int index, int w, int h) => new Vec2I(index % w, index / w);
 
     public static Vec2I[] GetAllOffsets()
     {
