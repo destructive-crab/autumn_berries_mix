@@ -1,11 +1,9 @@
-using destruct;
 using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
 using destruct.postprocessing;
 using destruct.renderer;
-using mix.gameplay.abilities;
 
 namespace destruct;
 
@@ -23,7 +21,7 @@ public static class GameMapUTL
     }
 }
 
-public sealed class GameMap
+public sealed class GameMap : IDisposable
 {
     public int LayerWidth { get; private set; }
     public int LayerHeight { get; private set; }
@@ -69,7 +67,6 @@ public sealed class GameMap
         {
             for (var i = 0; i < cells.Length; i++)
             {
-                LGR.PM("CREATED CELL " + IndexToV2I(i));
                 cells[i] = CreateNewCellOn(IndexToV2I(i));
             }
         }
@@ -92,6 +89,24 @@ public sealed class GameMap
                 newCells[i] = CreateNewCellOn(IndexToV2I(i));
         }
         world.UnblockFiltersEvaluationAndEvaluate();
+    }
+
+    public void Dispose()
+    {
+        LayerWidth = 0;
+        LayerHeight = 0;
+        
+        foreach (int cell in cells)
+        {
+            foreach (int tile in world.Comp<Cell>(cell).Entities)
+            {
+                world.Delete(tile);
+            }
+
+            world.Delete(cell);
+        }
+
+        cells = null;
     }
     
     public bool Contains(Vec2I pos)
