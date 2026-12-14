@@ -35,6 +35,7 @@ public sealed class TileFactory : ITileFactory
 {
     [Inject] private ECSWorld world;
 
+    public int CreateTileFromID(string id, Vec2I position) => CreateTileFromID(id, position.X, position.Y);
     public int CreateTileFromID(string id, int x, int y)
     {
         switch (id)

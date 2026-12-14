@@ -31,6 +31,7 @@ public sealed class HealthSystem : IGameLogicSystem
                 if (world.HasIn<DeathEntityWithAnimationSpawner>(entity))
                 {
                     var deathAnimation = world.Comp<DeathEntityWithAnimationSpawner>(entity);
+                    
                     world.New()
                         .With(world.Comp<Position>(entity))
                         .With(Scale.One())

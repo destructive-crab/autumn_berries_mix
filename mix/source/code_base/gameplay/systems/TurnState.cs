@@ -3,6 +3,7 @@ using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.units;
+using mix.inputs;
 
 namespace destruct.gameplay.systems;
 
@@ -64,9 +65,12 @@ public sealed class EnemyTurn : Turn
 {
     [Inject] private ECSWorld world;
     [Inject] private GameplayFilters filters;
+    [Inject] private IGameplayInputService inputService;
     
     public override async Task Perform()
     {
+        inputService.StopPlayerInputs();
+            
         foreach (int entity in filters.EnemyUnits.Entities)
         {
             LGR.PM($"ENEMY {entity} IS TAKING TURN");
@@ -77,5 +81,7 @@ public sealed class EnemyTurn : Turn
                 await Task.Yield();
             }
         }
+        
+        inputService.StartPlayerInputs();
     }
 }

@@ -125,12 +125,11 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
         }
 
         World.UnblockFiltersEvaluationAndEvaluate();
-
+        
         tileFactory.CreateTileFromID(TileIds.Chainy, 2, 4);
         tileFactory.CreateTileFromID(TileIds.Siberian, 2, 3);
         tileFactory.CreateTileFromID(TileIds.Ghost, 2, 2);
         tileFactory.CreateTileFromID(TileIds.Ghost, 2, 1);
-
 
         World.New()
             .With(new Position(10, 10, 10))
@@ -141,7 +140,6 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
             .With(Sprite.From("assets/square.png"))
             .With<Hoverable>()
             .With<Selectable>();
-        
 
         World.New()
             .With(new Position(14, 10, 10))
@@ -229,7 +227,7 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
 
     public void Finish(bool playerWon)
     {
-        inputService.Stop();
+        inputService.StopPlayerInputs();
         Finished = true;
     }
 

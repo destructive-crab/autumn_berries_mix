@@ -297,7 +297,7 @@ public sealed class GameMap
             world.Comp<Tile>(tileId).CellId = GetCellId(cellPosition);
         }
     }
-
+    
     public void AddTileToCell(int tileId, Vec2I cellPosition)
     {
         if (!Contains(cellPosition))

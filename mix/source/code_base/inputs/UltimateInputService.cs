@@ -8,17 +8,17 @@ namespace mix.inputs;
 public sealed class UltimateInputService : IGeneralInputService, IGridInputService, IGameplayInputService, ICameraInputSystem
 {
     [Inject] private Camera camera;
-    
-    private bool stopped = false;
+
+    public bool Stopped { get; private set; }
 
     public Vector2 ScreenMousePosition => Raylib.GetMousePosition();
     public Vector2 GlobalMousePosition => Raylib.GetScreenToWorld2D(Raylib.GetMousePosition(), camera.CurrentCamera);
-    public bool LeftMouseButtonDown => !stopped && Raylib.IsMouseButtonPressed(MouseButton.Left);
-    public bool RightMouseButtonDown => !stopped && Raylib.IsMouseButtonDown(MouseButton.Right);
+    public bool LeftMouseButtonDown => !Stopped && Raylib.IsMouseButtonPressed(MouseButton.Left);
+    public bool RightMouseButtonDown => !Stopped && Raylib.IsMouseButtonDown(MouseButton.Right);
 
     public Vector2 GetCameraPositionDelta()
     {
-        if (!Raylib.IsMouseButtonDown(MouseButton.Right) || stopped)
+        if (!Raylib.IsMouseButtonDown(MouseButton.Right) || Stopped)
             return new(0, 0);
         
         Vector2 d = Raylib.GetMouseDelta();
@@ -27,18 +27,23 @@ public sealed class UltimateInputService : IGeneralInputService, IGridInputServi
 
     public float GetCameraZoomDelta()
     {
-        if (stopped) return 0;
+        if (Stopped) return 0;
         
         return Raylib.GetMouseWheelMoveV().Y;
     }
 
     public bool IsCellSelectionPressed()
     {
-        return !stopped && Raylib.IsMouseButtonReleased(MouseButton.Left);
+        return !Stopped && Raylib.IsMouseButtonReleased(MouseButton.Left);
+    }
+    
+    public void StopPlayerInputs()
+    {
+        Stopped = true;
     }
 
-    public void Stop()
+    public void StartPlayerInputs()
     {
-        stopped = true;
+        Stopped = false;
     }
 }

@@ -1,0 +1,29 @@
+using destruct.assets;
+using destruct.debug;
+
+namespace mix.code_base.editor;
+
+public sealed class EditorContext
+{
+    private readonly Dictionary<string, TextureFragment> tilePreviews = new();
+
+    public IEnumerable<string> Tiles()               => tilePreviews.Keys;
+    public TextureFragment GetPreview(string tileId) => tilePreviews[tileId];
+    
+    public string CurrentSelectedTile { get; private set; }
+
+    public void AddTile(string id, TextureFragment previewTexture)
+    {
+        tilePreviews.Add(id, previewTexture);
+    }
+
+    public void SetCurrentTile(string tile)
+    {
+        if (!tilePreviews.ContainsKey(tile))
+        {
+            LGR.PERR($"No tile with id {tile} was registered in editor context");
+            return;
+        }
+        CurrentSelectedTile = tile;
+    }
+}

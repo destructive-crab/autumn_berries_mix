@@ -1,6 +1,7 @@
 using destruct;
 using destruct.DI;
 using destruct.imgui;
+using mix.code_base.editor;
 using Raylib_cs;
 
 namespace destruct;
@@ -48,7 +49,14 @@ public sealed class StartScreen : Scene, IDependenciesProvider
                     
                     deGUI.YSpace(20);
                     
-                    deGUI.ButtonWFull("Editor", deGUI.NextY(), buttonH);
+                    var editorPressed = deGUI.ButtonWFull("Editor", deGUI.NextY(), buttonH);
+                    
+                    if (editorPressed)
+                    {
+                        deGUI.EndGUI();
+                        await Game.G<SceneSwitcher>().SwitchTo(new EditorScene());
+                        return;
+                    }
                     deGUI.ElementBorder();
                     
                     deGUI.YSpace(20);

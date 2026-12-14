@@ -348,6 +348,11 @@ public static class deGUI
             TextCenter(label, fontSize, Color.Black);
         });
     }
+
+    public static bool DuplicateButtonNext(string label)
+    {
+        return Button(label, LastRelative().X, LastRelative().Y, LastRelative().H, LastRelative().W, Style.DefaultButton);
+    }
     
     /// <param name="containerX"> container relative x position </param>
     /// <param name="containerY"> container relative y position </param>
