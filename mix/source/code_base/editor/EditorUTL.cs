@@ -34,6 +34,10 @@ public static class EditorUTL
 
     private const string JSON_FILE_FORMATS_STRING = "Json Files (*.json)\0*.json\0All Files (*.*)\0*.*\0";
     
+    private const int OFN_NOCHANGEDIR = 0x00000008;
+    private const int OFN_PATHMUSTEXIST = 0x00000800;
+    private const int OFN_FILEMUSTEXIST = 0x00001000;
+    
     [DllImport("comdlg32.dll", SetLastError = true, CharSet = CharSet.Auto)]
     private static extern bool GetOpenFileName(ref OpenFileName ofn);
 
@@ -42,6 +46,7 @@ public static class EditorUTL
         var ofn = new OpenFileName();
         ofn.lStructSize = Marshal.SizeOf(ofn);
         
+        ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
         ofn.lpstrFilter = JSON_FILE_FORMATS_STRING;
         ofn.lpstrFile = new string(new char[256]);
         ofn.nMaxFile = ofn.lpstrFile.Length;
@@ -60,6 +65,7 @@ public static class EditorUTL
         var ofn = new OpenFileName();
         ofn.lStructSize = Marshal.SizeOf(ofn);
         
+        ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
         ofn.lpstrFilter = JSON_FILE_FORMATS_STRING;
         ofn.lpstrFile = new string(new char[256]);
         ofn.nMaxFile = ofn.lpstrFile.Length;
