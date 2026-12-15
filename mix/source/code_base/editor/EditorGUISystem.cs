@@ -62,7 +62,7 @@ public sealed class EditorGUISystem : IGUISystem
         {
             deGUI.BeginContainerCenter(deGUI.ConW()/2, 50);
             {
-                if (deGUI.Button("Save", 0, 0, deGUI.ConW() / 2 - 5, 40))
+                if (deGUI.Button("Save", 0, 0, deGUI.ConW() / 4 - 5, 40))
                 {
                     string levelPath = editorContext.CurrentLevelFile;
                     if (string.IsNullOrEmpty(editorContext.CurrentLevelFile)) levelPath = EditorUTL.OpenSaveLevelDialog();
@@ -71,6 +71,19 @@ public sealed class EditorGUISystem : IGUISystem
                     {
                         string levelJson = editorScene.ExportLevelJson();
                         File.WriteAllText(levelPath, levelJson);
+                        editorContext.SetEditingLevelFile(levelPath);
+                    }
+                }
+                
+                if (deGUI.Button("Save As", deGUI.NextX(), 0, deGUI.ConW() / 4 - 5, 40))
+                {
+                    string levelPath = EditorUTL.OpenSaveLevelDialog();
+                    
+                    if (!string.IsNullOrEmpty(levelPath))
+                    {
+                        string levelJson = editorScene.ExportLevelJson();
+                        File.WriteAllText(levelPath, levelJson);
+                        editorContext.SetEditingLevelFile(levelPath);
                     }
                 }
                 deGUI.XSpace(10);

@@ -65,7 +65,7 @@ public static class EditorUTL
         var ofn = new OpenFileName();
         ofn.lStructSize = Marshal.SizeOf(ofn);
         
-        ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
+        ofn.Flags = OFN_NOCHANGEDIR;
         ofn.lpstrFilter = JSON_FILE_FORMATS_STRING;
         ofn.lpstrFile = new string(new char[256]);
         ofn.nMaxFile = ofn.lpstrFile.Length;
