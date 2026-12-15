@@ -11,8 +11,8 @@ public sealed class AnimationSystem : ISystem, IWorldRendererSystem
 
     private ECSWorld world;
     private EntityComponentPool<SpriteAnimation> animatorsPool;
-    
-    private IEnumerable<int> animatedSprites = [];
+
+    private IFilter animatedSprites;
 
     [Inject] 
     private void Inject(ECSWorld world)
@@ -20,23 +20,17 @@ public sealed class AnimationSystem : ISystem, IWorldRendererSystem
         this.world = world;
         animatorsPool = world.Pool<SpriteAnimation>();
         
-        world.Filter()
+        animatedSprites = world.Filter()
             .In<SpriteAnimation>()
             .In<Sprite>()
-            .Subscribe(FilterEvaluated)
             .Evaluate();
-    }
-
-    private void FilterEvaluated(IEnumerable<int> entities)
-    {
-        animatedSprites = entities;
     }
 
     public void RenderWorld()
     {
         float deltaTimeMs = Game.DeltaTime * 1000;
         
-        foreach (int animatedSprite in animatedSprites)
+        foreach (int animatedSprite in animatedSprites.Entities)
         {
             ref SpriteAnimation spriteAnimation = ref animatorsPool.Get(animatedSprite);
             

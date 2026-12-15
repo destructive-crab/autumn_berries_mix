@@ -19,6 +19,8 @@ public sealed class EditorContext
     
     public EditorMode CurrentMode { get; set; }
 
+    public string CurrentLevelFile { get; private set; }
+
     public void AddTile(string id, TextureFragment previewTexture)
     {
         tilePreviews.Add(id, previewTexture);
@@ -32,5 +34,12 @@ public sealed class EditorContext
             return;
         }
         CurrentSelectedTile = tile;
+    }
+
+    public void SetEditingLevelFile(string path)
+    {
+        if (!File.Exists(path)) LGR.PERR("Cannot set level file that not exist");
+
+        CurrentLevelFile = path;
     }
 }

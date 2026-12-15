@@ -6,6 +6,7 @@ using destruct.gameplay.units.ghost;
 using destruct.gameplay.units.siberian;
 using destruct.renderer;
 using destruct.tweens;
+using mix.code_base.editor;
 using mix.code_base.gameplay.systems;
 using mix.gameplay.abilities;
 using Raylib_cs;
@@ -207,5 +208,21 @@ public sealed class TileFactory : ITileFactory
         }
 
         throw new Exception($"Factory has no initializer for {id}");
+    }
+
+    public void CreateLevel(int positionX, int positionY, Level level)
+    {
+        for (int x = 0; x < level.Width; x++)
+        { 
+            for (int y = 0; y < level.Height; y++)
+            {
+                string[] cellTiles = level.Tiles[UTL.XYToIndex(x,y,level.Width,level.Height)];
+                for (var i = 0; i < cellTiles.Length; i++)
+                {
+                    if (string.IsNullOrEmpty(cellTiles[i])) continue;
+                    CreateTileFromID(cellTiles[i], positionX+x, positionY+y);
+                }
+            }
+        }
     }
 }

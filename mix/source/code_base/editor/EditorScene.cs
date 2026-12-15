@@ -58,7 +58,7 @@ public sealed class EditorScene : ECSScene, IDependenciesProvider
         gameMap.Create(10, 10);
     }
 
-    public string ExportLevel()
+    public Level ExportLevel()
     {
         string[][] tiles = new string[gameMap.LayerWidth*gameMap.LayerHeight][];
             
@@ -78,26 +78,18 @@ public sealed class EditorScene : ECSScene, IDependenciesProvider
             }
         }
 
-        return JsonConvert.SerializeObject(new Level(gameMap.LayerWidth, gameMap.LayerHeight, tiles));
+        return new Level(gameMap.LayerWidth, gameMap.LayerHeight, tiles);
+    }
+
+    public string ExportLevelJson()
+    {
+        return JsonConvert.SerializeObject(ExportLevel());
     }
 
     public void ImportLevel(Level level)
     {
         ClearLevel();
-        
-        for (int x = 0; x < level.Width; x++)
-        { 
-            for (int y = 0; y < level.Height; y++)
-            {
-                string[] cellTiles = level.Tiles[UTL.XYToIndex(x,y,level.Width,level.Height)];
-                for (var i = 0; i < cellTiles.Length; i++)
-                {
-                    if (string.IsNullOrEmpty(cellTiles[i])) continue;
-                    tileFactory.CreateTileFromID(cellTiles[i], x, y);
-                    LGR.PM($"Created tile on {x} {y}");
-                }
-            }
-        }
+        tileFactory.CreateLevel(0, 0, level);
     }
 
     public void PlayLevel()

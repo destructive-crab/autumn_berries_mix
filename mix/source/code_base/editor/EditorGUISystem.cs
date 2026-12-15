@@ -1,3 +1,4 @@
+using destruct;
 using destruct.debug;
 using destruct.DI;
 using destruct.imgui;
@@ -14,8 +15,24 @@ public sealed class EditorGUISystem : IGUISystem
     [Inject] private readonly EditorContext editorContext;
     [Inject] private readonly EditorScene editorScene;
 
-    public void DrawGUI()
+    public async void DrawGUI()
     {
+        deGUI.BeginContainer(0, 0, deGUI.ConW(), 60);
+        {
+            deGUI.TextCenter(editorContext.CurrentLevelFile, 30, Color.White);
+            deGUI.BeginContainerCenter(deGUI.ConW() / 2, 30);
+            {
+                if (deGUI.ButtonWFull("Play", 30, 30))
+                {
+                    deGUI.EndGUI();
+                    await Game.G<SceneSwitcher>().SwitchTo(new LevelScene(editorScene.ExportLevel()));
+                    return;
+                }
+            }
+            deGUI.EndContainer();
+        }
+        deGUI.EndContainer();
+        
         deGUI.BeginContainer(20, 20, 200, deGUI.ConH());
         {
             deGUI.FillContainer(new (0,0,0,100));
@@ -47,10 +64,12 @@ public sealed class EditorGUISystem : IGUISystem
             {
                 if (deGUI.Button("Save", 0, 0, deGUI.ConW() / 2 - 5, 40))
                 {
-                    string levelPath = EditorUTL.OpenSaveLevelDialog();
+                    string levelPath = editorContext.CurrentLevelFile;
+                    if (string.IsNullOrEmpty(editorContext.CurrentLevelFile)) levelPath = EditorUTL.OpenSaveLevelDialog();
+                    
                     if (!string.IsNullOrEmpty(levelPath))
                     {
-                        string levelJson = editorScene.ExportLevel();
+                        string levelJson = editorScene.ExportLevelJson();
                         File.WriteAllText(levelPath, levelJson);
                     }
                 }
@@ -66,6 +85,8 @@ public sealed class EditorGUISystem : IGUISystem
                         
                         if (level == null) LGR.PERR("Invalid file was opened");
                         else               editorScene.ImportLevel(level.Value);
+                        
+                        editorContext.SetEditingLevelFile(levelPath);
                     }
                 }
             }

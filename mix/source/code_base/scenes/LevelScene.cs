@@ -17,6 +17,7 @@ using destruct.tweens;
 using mix.gameplay.abilities;
 using destruct.postprocessing;
 using destruct.renderer;
+using mix.code_base.editor;
 using mix.code_base.gameplay.systems;
 using mix.inputs;
 using Raylib_cs;
@@ -34,7 +35,7 @@ public interface ILevelScene
     public void Finish(bool playerWon);
 }
 
-public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
+public sealed class LevelScene : ECSScene, ILevelScene, IDependenciesProvider
 {
     private Camera camera;
     
@@ -45,11 +46,18 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
     private TurnState turnState;
     private List<Vec2I> path;
 
+    private Level level;
+
     public bool Finished { get; private set; }
 
     public override IDependenciesProvider[] GetProviders()
     {
         return [this];
+    }
+    
+    public LevelScene(Level level)
+    {
+        this.level = level;
     }
     
     protected override void OnSceneLoaded()
@@ -111,26 +119,16 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
         
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new LevelFinishSystem(), Systems));
        
-        gameMap.Create(4,8);
         camera.CurrentCamera = new Camera2D();
         camera.CurrentCamera.Zoom = 0.5f;
 
         World.BlockFiltersEvaluation();
-        for (int x = 0; x < gameMap.LayerWidth; x++)
-        {
-            for (int y = 0; y < gameMap.LayerHeight; y++)
-            {
-                tileFactory.CreateTileFromID(TileIds.AutumnTerrain, x, y);
-            }
-        }
+        
+        gameMap.Create(level.Width, level.Height);
+        tileFactory.CreateLevel(0,0,level);
 
         World.UnblockFiltersEvaluationAndEvaluate();
         
-        tileFactory.CreateTileFromID(TileIds.Chainy, 2, 4);
-        tileFactory.CreateTileFromID(TileIds.Siberian, 2, 3);
-        tileFactory.CreateTileFromID(TileIds.Ghost, 2, 2);
-        tileFactory.CreateTileFromID(TileIds.Ghost, 2, 1);
-
         World.New()
             .With(new Position(10, 10, 10))
             .With(new Scale(2, 2))
@@ -151,17 +149,6 @@ public sealed class TestScene : ECSScene, ILevelScene, IDependenciesProvider
             .With<Hoverable>()
             .With<Selectable>();
        
-        for (int x = 0; x < gameMap.LayerWidth; x++)
-        {
-            for (int y = 0; y < gameMap.LayerHeight; y++)
-            {
-                if (x == 0 || y == 0 || y == gameMap.LayerHeight - 1 || x == gameMap.LayerWidth - 1)
-                {
-                    tileFactory.CreateTileFromID(TileIds.AutumnTree, x, y);
-                }
-            }
-        }
-        
         turnState.StartTurnCycle(new PlayerTurn());
         
         Game.AudioService.PlayMusic("assets/audio/main_theme.ogg", 40);

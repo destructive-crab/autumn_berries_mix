@@ -41,7 +41,8 @@ public sealed class StartScreen : Scene, IDependenciesProvider
                     if (startPressed)
                     {
                         deGUI.EndGUI();
-                        await Game.G<SceneSwitcher>().SwitchTo(new TestScene());
+                        Level.From("assets/levels/first_level.json", out var level);
+                        await Game.G<SceneSwitcher>().SwitchTo(new LevelScene(level));
                         return;
                     }
                     
