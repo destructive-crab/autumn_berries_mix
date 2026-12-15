@@ -1,5 +1,6 @@
 using destruct;
 using destruct.assets;
+using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
@@ -10,6 +11,7 @@ using destruct.scenes;
 using mix.gameplay.map;
 using mix.gameplay.overlay;
 using mix.inputs;
+using Newtonsoft.Json;
 using Raylib_cs;
 
 namespace mix.code_base.editor;
@@ -36,11 +38,70 @@ public sealed class EditorScene : ECSScene, IDependenciesProvider
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new HoverSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SelectionSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CameraControlsSystem(), Systems));
+        
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new TilePlacingSystem(), Systems));
         
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CellSelectionSystemsRoot(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CellSelectionRedirector(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new EditorGUISystem(), Systems));
+        
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CursorSystem(), Systems));
+        
+    }
+
+    public void ClearLevel()
+    {
+        foreach (var entity in World.Filter().In<Tile>().Evaluate().Entities.ToArray())
+        {
+            World.Delete(entity);
+        }
+        gameMap.Create(10, 10);
+    }
+
+    public string ExportLevel()
+    {
+        string[][] tiles = new string[gameMap.LayerWidth*gameMap.LayerHeight][];
+            
+        for (int x = 0; x < gameMap.LayerWidth; x++)
+        { 
+            for (int y = 0; y < gameMap.LayerHeight; y++)
+            {
+                var cellTiles = gameMap.GetCell(x, y).Entities;
+                var cellIndex = UTL.XYToIndex(x, y, gameMap.LayerWidth, gameMap.LayerHeight);
+
+                tiles[cellIndex] = new string[cellTiles.Count];
+                
+                for (var i = 0; i < cellTiles.Count; i++)
+                {
+                    tiles[cellIndex][i] = World.Comp<Tile>(cellTiles[i]).TileId;
+                }
+            }
+        }
+
+        return JsonConvert.SerializeObject(new Level(gameMap.LayerWidth, gameMap.LayerHeight, tiles));
+    }
+
+    public void ImportLevel(Level level)
+    {
+        ClearLevel();
+        
+        for (int x = 0; x < level.Width; x++)
+        { 
+            for (int y = 0; y < level.Height; y++)
+            {
+                string[] cellTiles = level.Tiles[UTL.XYToIndex(x,y,level.Width,level.Height)];
+                for (var i = 0; i < cellTiles.Length; i++)
+                {
+                    if (string.IsNullOrEmpty(cellTiles[i])) continue;
+                    tileFactory.CreateTileFromID(cellTiles[i], x, y);
+                    LGR.PM($"Created tile on {x} {y}");
+                }
+            }
+        }
+    }
+
+    public void PlayLevel()
+    {
         
     }
     
@@ -145,4 +206,7 @@ public sealed class EditorScene : ECSScene, IDependenciesProvider
     
     [Provide(true)]
     private ICameraInputSystem ProvideCameraMovementInputServiceForDI() => inputService;
+    
+    [Provide(true)]
+    private EditorScene ProvideEditorSceneForDI() => this;
 }

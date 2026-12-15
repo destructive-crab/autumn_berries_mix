@@ -5,12 +5,19 @@ namespace mix.code_base.editor;
 
 public sealed class EditorContext
 {
+    public enum EditorMode
+    {
+        Brush
+    }
+    
     private readonly Dictionary<string, TextureFragment> tilePreviews = new();
 
     public IEnumerable<string> Tiles()               => tilePreviews.Keys;
     public TextureFragment GetPreview(string tileId) => tilePreviews[tileId];
     
     public string CurrentSelectedTile { get; private set; }
+    
+    public EditorMode CurrentMode { get; set; }
 
     public void AddTile(string id, TextureFragment previewTexture)
     {

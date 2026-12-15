@@ -2,7 +2,13 @@ namespace destruct;
 
 public struct Tile
 {
+    public string TileId;
     public int CellId;
+
+    public Tile(string tileId)
+    {
+        TileId = tileId;
+    }
 }
 
 public struct Name

@@ -39,6 +39,11 @@ public sealed class GameMap : IDisposable
     {
         foreach (int cell in cells)
         {
+            if (!world.HasIn<Cell>(cell))
+            {
+                LGR.PERR($"Cell {cell} does not have cell component on it");
+                continue;
+            }
             world.Comp<Cell>(cell).Entities.Clear();
         }
 
@@ -98,32 +103,28 @@ public sealed class GameMap : IDisposable
         
         foreach (int cell in cells)
         {
-            foreach (int tile in world.Comp<Cell>(cell).Entities)
+            foreach (int tile in world.Comp<Cell>(cell).Entities.ToArray())
             {
                 world.Delete(tile);
             }
-
-            world.Delete(cell);
         }
-
-        cells = null;
     }
     
     public bool Contains(Vec2I pos)
     {
         return pos.X >= 0 && pos.Y >= 0 && pos.X < LayerWidth && pos.Y < LayerHeight;
     }
+
+    public ref Cell GetCell(Vec2I pos) => ref GetCell(pos.X, pos.Y);
     
-    public ref Cell GetCell(Vec2I pos)
+    public ref Cell GetCell(int x, int y)
     {
-        ref Cell cell = ref world.Pool<Cell>().Get(GetCellId(pos));
+        ref Cell cell = ref world.Pool<Cell>().Get(GetCellId(x, y));
         return ref cell;
     }
 
-    private int GetCellId(Vec2I pos)
-    {
-        return cells[V2IToIndex(pos)];
-    }
+    private int GetCellId(Vec2I pos) => GetCellId(pos.X, pos.Y);
+    private int GetCellId(int x, int y) => cells[XYToIndex(x,y)];
 
     public IEnumerable<int> GetEntities(Vec2I pos)
     {

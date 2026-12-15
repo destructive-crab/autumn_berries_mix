@@ -85,12 +85,10 @@ public sealed class SelectionSystem : ISystem, IInputsProcessSystem
         
         if (inputService.LeftMouseButtonDown)
         {
-            LGR.PM($"{hoveredEntitiesSorted.Count}");
             foreach (int entity in hoveredEntitiesSorted)
             {
                 foreach (SelectionProcessor processor in processors)
                 {
-                    LGR.PM("VALIDATE PROCll");
                     if (!processor.ValidateSelection(entity)) return;
                 }
 

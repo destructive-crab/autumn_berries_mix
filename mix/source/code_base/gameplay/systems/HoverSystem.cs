@@ -66,7 +66,6 @@ public sealed class HoverSystem : ISystem, IInputsProcessSystem
                 mp.X > ep.X && mp.Y > ep.Y &&
                 mp.X < ep.X + es.X && mp.Y < ep.Y + es.Y)
             {
-                LGR.PM(entity + " " + mp + " " + es + " " + ep);
                 hoveredPool.New(entity);
             }
             else if (hovered && !(mp.X > ep.X && mp.Y > ep.Y &&

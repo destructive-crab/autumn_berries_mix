@@ -81,6 +81,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <PackageReference Include="Newtonsoft.Json" Version="14.0.1-beta2" />
       <PackageReference Include="Raylib-cs" Version="8.1.0" />
     </ItemGroup>
 

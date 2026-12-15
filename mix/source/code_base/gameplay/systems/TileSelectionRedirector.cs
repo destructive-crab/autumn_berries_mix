@@ -33,6 +33,8 @@ public sealed class CellSelectionRedirector : ISystemBasedOnCellSelection, ISyst
 
     public void OnCellSelected(int cell)
     {
+        if (world.Pool<Cell>().Get(cell).Entities.Count == 0) return;
+        
         int topTile = world.Pool<Cell>().Get(cell).Entities[^1];
 
         if (topTile == currentSelectedTile) return;

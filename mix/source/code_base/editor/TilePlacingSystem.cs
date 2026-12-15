@@ -1,5 +1,4 @@
 using destruct;
-using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.systems;
@@ -21,17 +20,18 @@ public sealed class TilePlacingSystem : SelectionProcessor, ISystem
     private void Inject(SelectionSystem selectionSystem)
     {
         selectionSystem.PushAsFirstProcessor(this);
-        LGR.PM("sdkjfsdkfjkksdfjkdskjfdkslfjldsk");
     }
     
     public override bool ValidateSelection(int selectedEntity)
     {
         if (!world.HasIn<Cell>(selectedEntity)) return true;
 
-        var cellPosition = world.Comp<Cell>(selectedEntity).Position;
-        tileFactory.CreateTileFromID(editorContext.CurrentSelectedTile, cellPosition);
-
-        LGR.PM("dskfjskldfj");
+        if (editorContext.CurrentMode == EditorContext.EditorMode.Brush)
+        {
+            var cellPosition = world.Comp<Cell>(selectedEntity).Position;
+            if (string.IsNullOrEmpty(editorContext.CurrentSelectedTile)) return true;
+            tileFactory.CreateTileFromID(editorContext.CurrentSelectedTile, cellPosition);
+        }
         
         return true;
     }

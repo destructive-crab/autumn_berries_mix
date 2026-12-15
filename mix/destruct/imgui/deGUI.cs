@@ -1,6 +1,7 @@
 using System.Numerics;
 using System.Text;
 using destruct.assets;
+using destruct.debug;
 using Raylib_cs;
 
 namespace destruct.imgui;
@@ -244,6 +245,9 @@ public static class deGUI
         => BeginContainer(ConX(), ConY()+margin, ConW(), ConH() - margin);
     
     public static void YSpace(int space) => PushLastDrawnElement(new(LastRelative().X, NextY(), ConW(), space));
+    
+
+    public static void XSpace(int space) => PushLastDrawnElement(new(NextX(), 0, space, ConH()));
 
     public static void Border(Rect globalRect)
     {
@@ -335,6 +339,9 @@ public static class deGUI
             Image(texture);
         });
     }
+
+    public static bool Button(string label, int containerX, int containerY, int w, int h)
+        => Button(label, containerX, containerY, w, h, Style.DefaultButton);
     
     public static bool Button(string label, int containerX, int containerY, int w, int h, ButtonStyle style)
     {
