@@ -14,9 +14,9 @@ using mix.inputs;
 using Newtonsoft.Json;
 using Raylib_cs;
 
-namespace mix.code_base.editor;
+namespace destruct.editor;
 
-public sealed class EditorScene : ECSScene, IDependenciesProvider
+public sealed class EditorScene : WorldScene
 {
     public override IDependenciesProvider[] GetProviders() => [this];
     
@@ -37,7 +37,7 @@ public sealed class EditorScene : ECSScene, IDependenciesProvider
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new GameMapSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new HoverSystem(), Systems));
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SelectionSystem(), Systems));
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CameraControlsSystem(), Systems));
+        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new ControllableCamerasSystem(), Systems));
         
         Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new TilePlacingSystem(), Systems));
         

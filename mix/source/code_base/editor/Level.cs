@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace mix.code_base.editor;
+namespace destruct.editor;
 
 public struct Level
 {

@@ -6,7 +6,7 @@ using destruct.scenes;
 using Newtonsoft.Json;
 using Raylib_cs;
 
-namespace mix.code_base.editor;
+namespace destruct.editor;
 
 public sealed class EditorGUISystem : IGUISystem
 {

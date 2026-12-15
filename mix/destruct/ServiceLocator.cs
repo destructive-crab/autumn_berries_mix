@@ -63,15 +63,20 @@ namespace destruct.ServiceLocators
         }
 
         public ServiceLocator<TServiceBase> Register<TService>(TService service)
-            where TService : TServiceBase
+            where TService : class, TServiceBase
+        {
+            return Register(service, typeof(TService));
+        }
+        
+        public ServiceLocator<TServiceBase> Register(TServiceBase service, Type type)
         {
             if (services == null)
             {
-                LGR.PERR($"[SERVICE LOCATOR : REGISTER] TRYING TO REGISTER SERVICE {typeof(TService)} BUT INSTANCE IS NULL");
+                LGR.PERR($"[SERVICE LOCATOR : REGISTER] TRYING TO REGISTER SERVICE {type.Name} BUT INSTANCE IS NULL");
                 return this;
             }
 
-            if(services.TryAdd(typeof(TService), service))
+            if(services.TryAdd(type, service))
             {
                 ClearFilterCache();
             }

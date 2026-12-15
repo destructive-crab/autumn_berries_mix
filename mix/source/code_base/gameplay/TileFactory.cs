@@ -6,8 +6,8 @@ using destruct.gameplay.units.ghost;
 using destruct.gameplay.units.siberian;
 using destruct.renderer;
 using destruct.tweens;
-using mix.code_base.editor;
-using mix.code_base.gameplay.systems;
+using destruct.editor;
+using destruct.gameplay.systems;
 using mix.gameplay.abilities;
 using Raylib_cs;
 

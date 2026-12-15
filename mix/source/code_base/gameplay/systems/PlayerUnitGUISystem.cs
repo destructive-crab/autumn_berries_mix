@@ -7,7 +7,7 @@ using destruct.scenes;
 using mix.gameplay.abilities;
 using Raylib_cs;
 
-namespace mix.code_base.gameplay.systems;
+namespace destruct.gameplay.systems;
 
 public struct ComponentReference
 {

@@ -4,7 +4,7 @@ using destruct.ecs;
 using destruct.gameplay.systems;
 using destruct.gameplay.units;
 
-namespace mix.code_base.gameplay.systems;
+namespace destruct.gameplay.systems;
 
 public sealed class LevelFinishSystem : IGameLogicSystem
 {

@@ -6,7 +6,7 @@ using destruct.gameplay.systems;
 using destruct.scenes;
 using mix.gameplay.abilities;
 
-namespace mix.code_base.gameplay.systems;
+namespace destruct.gameplay.systems;
 
 public abstract class OverlayBuilder
 {

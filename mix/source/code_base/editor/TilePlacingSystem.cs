@@ -5,7 +5,7 @@ using destruct.gameplay.systems;
 using destruct.scenes;
 using mix.gameplay.overlay;
 
-namespace mix.code_base.editor;
+namespace destruct.editor;
 
 public sealed class TilePlacingSystem : SelectionProcessor, ISystem
 {

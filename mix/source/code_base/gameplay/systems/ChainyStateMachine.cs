@@ -5,7 +5,7 @@ using destruct.gameplay.systems;
 using destruct.postprocessing;
 using destruct.renderer;
 
-namespace mix.code_base.gameplay.systems;
+namespace destruct.gameplay.systems;
 
 public struct Chainy { }
 public struct PerformingChainsawAttack {}

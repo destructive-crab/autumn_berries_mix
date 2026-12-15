@@ -1,7 +1,7 @@
 using destruct.assets;
 using destruct.debug;
 
-namespace mix.code_base.editor;
+namespace destruct.editor;
 
 public sealed class EditorContext
 {

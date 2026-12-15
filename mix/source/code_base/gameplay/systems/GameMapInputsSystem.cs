@@ -1,6 +1,6 @@
 using destruct.gameplay.systems;
 
-namespace mix.code_base.gameplay.systems;
+namespace destruct.gameplay.systems;
 
 public class GameMapInputsSystem : IGameLogicSystem
 {

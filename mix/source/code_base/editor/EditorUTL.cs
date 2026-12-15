@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace mix.code_base.editor;
+namespace destruct.editor;
 
 public static class EditorUTL
 {
