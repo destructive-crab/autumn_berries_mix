@@ -113,6 +113,7 @@ public static class Assets
         public delegate void UnloadFunction(TAsset path);
         
         private readonly Dictionary<string, TAsset> cache = new();
+        private readonly HashSet<string> staticAssets = new();
         
         private LoadFunction load;
         private UnloadFunction unload;
@@ -146,20 +147,38 @@ public static class Assets
             return asset;
         }
 
+        public void AddToStatic(string path)
+        {
+            staticAssets.Add(path);
+        }
+
         public void UnloadAll()
         {
-            foreach (TAsset asset in cache.Values)
-                unload.Invoke(asset);
+            List<string> toRemove = new();
+            
+            foreach (string key in cache.Keys)
+            {
+                if (staticAssets.Contains(key)) continue;
+                toRemove.Add(key);
+            }
+            
+            foreach (string key in toRemove)
+            {
+                unload.Invoke(cache[key]);
+                cache.Remove(key);
+            }
         }
 
         public void Unload(string path)
         {
-            if (cache.ContainsKey(path))
+            if (!cache.ContainsKey(path))
             {
                 LGR.PERR($"Cannot unload asset {typeof(TAsset).Name} from path {path}. No asset found in cache");
                 return;
             }
             unload.Invoke(cache[path]);
+            cache.Remove(path);
+            if (staticAssets.Contains(path)) staticAssets.Remove(path);
         }
     }
 

@@ -76,6 +76,7 @@ public sealed class GUIStyle
     {
         BorderTileSize = tileSize;
         Border = Assets.Textures.Load(assetPath);
+        Assets.Textures.AddToStatic(assetPath);
         int t = tileSize;
         
         TLBorderCornerTile = new(0,   0, t, t);
