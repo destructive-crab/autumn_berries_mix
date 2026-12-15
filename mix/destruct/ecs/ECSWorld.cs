@@ -1,3 +1,5 @@
+using destruct.debug;
+
 namespace destruct.ecs;
 
 public static class ECS
@@ -25,9 +27,7 @@ public sealed class ECSWorld
         entities = new EntityData[1000];
         
         for (var i = 0; i < entities.Length; i++)
-        {
             entities[i] = new();
-        }
     }
 
     public int EntitiesCount()
@@ -69,7 +69,12 @@ public sealed class ECSWorld
             index = lastEntityId++;
         
             if (index >= entities.Length)
+            {
                 Array.Resize(ref entities, entities.Length * 2);
+                
+                for (var i = index; i < entities.Length; i++)
+                    entities[i] = new();
+            }
         }
         
         Entity entity = new(index, this);
@@ -221,7 +226,18 @@ public sealed class ECSWorld
     
     public void AddComponentTo(int entityId, int componentIndex)
     {
+        if (!EntityExists(entityId))
+        {
+            throw new Exception($"Can not add component to non existing entity {entityId}");
+        }
+
+        if (GetData(entityId).Components == null)
+        {
+            LGR.PM($"{entityId} ID NULL COMPONENTS LIST!! {entities.Length}");
+        }
+        
         GetData(entityId).Components.Add(componentIndex);
+        
         EvaluateFiltersWith(componentIndex);
     }
 

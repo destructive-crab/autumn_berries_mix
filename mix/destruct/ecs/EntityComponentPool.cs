@@ -42,7 +42,7 @@ public sealed class EntityComponentPool<TComponent> : IEntityComponentPool
 
     private int GetNewComponentIndexFor(int entityId)
     {
-        if (entityToComponent.Length <= entityId)
+        while(entityToComponent.Length <= entityId)
         {
             entitiesCapacity *= 2;
             Array.Resize(ref entityToComponent, entitiesCapacity);
