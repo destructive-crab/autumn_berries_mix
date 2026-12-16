@@ -1,18 +1,18 @@
 using System.Numerics;
+using destruct;
 using destruct.DI;
-using mix.gameplay.overlay;
 using Raylib_cs;
 
 namespace mix.inputs;
 
-public sealed class UltimateInputService : IGeneralInputService, IGridInputService, IGameplayInputService, ICameraInputSystem
+public sealed class UltimateInputServiceForWorldScenes : IGeneralInputService, IGridInputService, IGameplayInputService, ICameraInputSystem
 {
-    [Inject] private Camera camera;
-
+    [Inject] private WorldScene worldScene;
+    
     public bool Stopped { get; private set; }
 
     public Vector2 ScreenMousePosition => Raylib.GetMousePosition();
-    public Vector2 GlobalMousePosition => Raylib.GetScreenToWorld2D(Raylib.GetMousePosition(), camera.CurrentCamera);
+    public Vector2 GlobalMousePosition => Raylib.GetScreenToWorld2D(Raylib.GetMousePosition(), worldScene.WorldCamera);
     public bool LeftMouseButtonDown => !Stopped && Raylib.IsMouseButtonPressed(MouseButton.Left);
     public bool RightMouseButtonDown => !Stopped && Raylib.IsMouseButtonDown(MouseButton.Right);
 

@@ -28,9 +28,7 @@ public interface ILevelScene
 
 public sealed class LevelScene : WorldScene, ILevelScene 
 {
-    private Camera camera;
-    
-    private readonly UltimateInputService inputService = new();
+    private readonly UltimateInputServiceForWorldScenes inputService = new();
     private TileFactory tileFactory;
     private GameMap gameMap;
 
@@ -111,9 +109,6 @@ public sealed class LevelScene : WorldScene, ILevelScene
             .SetSmoothness(1)
             .SetRoundness(1);
         
-        camera.CurrentCamera = new Camera2D();
-        camera.CurrentCamera.Zoom = 0.5f;
-
         World.BlockFiltersEvaluation();
         
         gameMap.Create(level.Width, level.Height);
@@ -142,13 +137,6 @@ public sealed class LevelScene : WorldScene, ILevelScene
 
     [Provide(true)]
     private ILevelScene ProvideLevelSceneForDI() => this;
-
-    [Provide(true)]
-    private Camera ProvideCameraForDI()
-    {
-        camera = new Camera();
-        return camera;
-    }
     
     [Provide(true)]
     private ITileFactory ProvideTileFactoryForDI()

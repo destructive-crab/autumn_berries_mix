@@ -1,10 +1,7 @@
-using destruct;
-using destruct.assets;
-using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
+using destruct.features.camera;
 using destruct.gameplay.systems;
-using destruct.imgui;
 using destruct.postprocessing;
 using destruct.renderer;
 using destruct.scenes;
@@ -12,7 +9,6 @@ using mix.gameplay.map;
 using mix.gameplay.overlay;
 using mix.inputs;
 using Newtonsoft.Json;
-using Raylib_cs;
 
 namespace destruct.editor;
 
@@ -21,32 +17,37 @@ public sealed class EditorScene : WorldScene
     public override IDependenciesProvider[] GetProviders() => [this];
     
     private GameMap gameMap;
-    private Camera camera;
-    private readonly UltimateInputService inputService = new();
+    private readonly UltimateInputServiceForWorldScenes inputService = new();
     private TileFactory tileFactory;
 
-    protected override void OnSceneLoaded()
+    protected override ISystem[] ConfigureSystems()
+    {
+        return
+        [
+            new GameMapSystem(),
+            new HoverSystem(),
+            new SelectionSystem(),
+            new ControllableCamerasSystem(),
+            new TilePlacingSystem(),
+            new CellSelectionSystemsRoot(),
+            new CellSelectionRedirector(),
+            new EditorGUISystem(),
+            new CursorSystem(),
+            new ControllableCamerasSystem(),
+            new CameraSystem()
+        ];
+    }
+
+    protected override void PrepareWorld()
     {
         gameMap.Create(10,10);
-        tileFactory.CreateTileFromID(TileIds.AutumnTerrain, 0,0);
         
-        camera.CurrentCamera = new Camera2D();
-        camera.CurrentCamera.Zoom = 0.5f;
-        
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SpriteRendererSystem(World), Systems));
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new GameMapSystem(), Systems));
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new HoverSystem(), Systems));
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new SelectionSystem(), Systems));
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new ControllableCamerasSystem(), Systems));
-        
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new TilePlacingSystem(), Systems));
-        
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CellSelectionSystemsRoot(), Systems));
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CellSelectionRedirector(), Systems));
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new EditorGUISystem(), Systems));
-        
-        Systems.Register(Game.G<DIKernel>().InjectWithBaseAnd(new CursorSystem(), Systems));
-        
+        World.New()
+            .With(new WorldCamera(true))
+            .With<ControllableCamera>()
+            .With(new Position())
+            .With(new Scale(1,1))
+            .With(new Rotation());
     }
 
     public void ClearLevel()
@@ -92,59 +93,9 @@ public sealed class EditorScene : WorldScene
         tileFactory.CreateLevel(0, 0, level);
     }
 
-    public void PlayLevel()
+    public async Task PlayLevel()
     {
-        
-    }
-    
-    public override Task DisposeScene()
-    {
-        Assets.UnloadAll();
-        return base.DisposeScene();
-    }
-
-    public override void PrepareRenderer()
-    {
-        foreach (var inputsProcessor in Systems.Filter<IInputsProcessSystem>())
-        {
-            inputsProcessor.ProcessInputs(deGUI.GUIWasOverlapped());
-        }
-        
-        foreach (var gameLogic in Systems.Filter<IGameLogicSystem>())
-            gameLogic.Process();
-        
-        World.FinishECSLogicUpdate();
-        
-        foreach (var preWorldRenderer in Systems.Filter<IPreRendererSystem>())
-            preWorldRenderer.PreRenderer();
-    }
-
-    public override void Renderer()
-    {
-        foreach (var renderer in Systems.Filter<IRendererSystem>())
-            renderer.Render();
-        
-        Raylib.BeginMode2D(camera.CurrentCamera);
-        {
-            foreach (var renderer in Systems.Filter<IWorldRendererSystem>())
-                renderer.RenderWorld();
-        }
-        Raylib.EndMode2D();
-        
-        foreach (var postRenderer in Systems.Filter<IPostWorldRendererSystem>())
-        {
-            postRenderer.PostWorldRenderer();
-        }
-        
-        deGUI.BeginGUI();
-        {
-            foreach (var guiSystem in Systems.Filter<IGUISystem>())
-            {
-                guiSystem.DrawGUI();
-            }
-        }
-        deGUI.EndGUI();
-        
+        await Game.G<SceneSwitcher>().SwitchTo(new LevelScene(ExportLevel()));
     }
 
     [Provide(true)]
@@ -175,13 +126,6 @@ public sealed class EditorScene : WorldScene
         gameMap = Game.G<DIKernel>().InjectWithBase(new GameMap());
         
         return gameMap;
-    }
-    
-    [Provide(true)]
-    private Camera ProvideCameraForDI()
-    {
-        camera = new Camera();
-        return camera;
     }
     
     [Provide(true)]

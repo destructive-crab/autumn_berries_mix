@@ -25,7 +25,7 @@ public sealed class EditorGUISystem : IGUISystem
                 if (deGUI.ButtonWFull("Play", 30, 30))
                 {
                     deGUI.EndGUI();
-                    await Game.G<SceneSwitcher>().SwitchTo(new LevelScene(editorScene.ExportLevel()));
+                    await editorScene.PlayLevel();
                     return;
                 }
             }

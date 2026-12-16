@@ -14,7 +14,6 @@ public sealed class ControllableCamerasSystem : ISystem, IInputsProcessSystem
 {
     public string DebugName() => nameof(ControllableCamerasSystem);
 
-    [Inject] private Camera camera;
     [Inject] private ICameraInputSystem inputService;
     
     private IFilter filter;
