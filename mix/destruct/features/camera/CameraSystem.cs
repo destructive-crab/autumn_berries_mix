@@ -1,3 +1,4 @@
+using destruct.debug;
 using destruct.gameplay.systems;
 using destruct.renderer;
 using destruct.ecs;
@@ -53,6 +54,6 @@ public sealed class CameraSystem : IGameLogicSystem
         
         worldScene.WorldCamera.Zoom     = world.Comp<Scale>(currentCameraEntity).Y;
         worldScene.WorldCamera.Rotation = world.Comp<Rotation>(currentCameraEntity).Angle;
-        worldScene.WorldCamera.Target   = world.Comp<Position>(currentCameraEntity).ToV2();
+        worldScene.WorldCamera.Target   = UTL.UnitsToPixels(world.Comp<Position>(currentCameraEntity));
     }
 }

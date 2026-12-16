@@ -84,6 +84,10 @@ public static class UTL
         return new(x,y);
     }
 
+    public static int UnitsToPixels(float units)
+    {
+        return (int)(units * Global.PixelsPerUnit);
+    }
     public static Vector2 UnitsToPixels(Vec2I p)
     {
         return UnitsToPixels(p.X, p.Y);
@@ -98,6 +102,8 @@ public static class UTL
     {
         return UnitsToPixels(position.X, position.Y);
     }
+
+    public static float PixelsToUnits(float x) => x / Global.PixelsPerUnit;
     
     public static Vector2 PixelsToUnits(in Position position)
     {

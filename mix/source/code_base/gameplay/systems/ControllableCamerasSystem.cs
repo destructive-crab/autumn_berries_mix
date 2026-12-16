@@ -44,8 +44,8 @@ public sealed class ControllableCamerasSystem : ISystem, IInputsProcessSystem
 
             var delta = inputService.GetCameraPositionDelta() / scale.Y;
 
-            position.X -= delta.X;
-            position.Y -= delta.Y;
+            position.X -= UTL.PixelsToUnits(delta.X);
+            position.Y -= UTL.PixelsToUnits(delta.Y);
             
             scale.X += inputService.GetCameraZoomDelta()/10;
             scale.Y += inputService.GetCameraZoomDelta()/10;

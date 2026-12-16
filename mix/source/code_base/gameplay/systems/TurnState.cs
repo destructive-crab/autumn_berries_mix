@@ -1,5 +1,3 @@
-using destruct;
-using destruct.debug;
 using destruct.DI;
 using destruct.ecs;
 using destruct.gameplay.units;
@@ -73,9 +71,10 @@ public sealed class EnemyTurn : Turn
             
         foreach (int entity in filters.EnemyUnits.Entities)
         {
-            LGR.PM($"ENEMY {entity} IS TAKING TURN");
+            if (!world.HasIn<EnemyUnit>(entity)) continue;
+            
             world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = true;
-            LGR.PM("enemy unit id "+EntityComponent<EnemyUnit>.TypeIndex);
+            
             while (world.Comp<EnemyUnit>(entity).ReadyToTakeTurn)
             {
                 await Task.Yield();

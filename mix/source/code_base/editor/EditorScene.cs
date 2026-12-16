@@ -34,7 +34,8 @@ public sealed class EditorScene : WorldScene
             new EditorGUISystem(),
             new CursorSystem(),
             new ControllableCamerasSystem(),
-            new CameraSystem()
+            new CameraSystem(),
+            new GameMapGridRendererSystem(gameMap)
         ];
     }
 

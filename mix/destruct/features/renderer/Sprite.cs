@@ -28,6 +28,12 @@ public struct Scale
 {
     public float X;
     public float Y;
+    
+    public Scale(float XY)
+    {
+        X = XY;
+        Y = XY;
+    }
 
     public Scale(float x, float y)
     {

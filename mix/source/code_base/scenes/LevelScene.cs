@@ -1,4 +1,5 @@
 using destruct.assets;
+using destruct.debug;
 using destruct.developer_tools;
 using destruct.DI;
 using destruct.gameplay;
@@ -120,11 +121,18 @@ public sealed class LevelScene : WorldScene, ILevelScene
         
         Game.AudioService.PlayMusic("assets/audio/main_theme.ogg", 40);
 
+        float scale = Math.Min(
+            Raylib.GetScreenWidth()  / UTL.UnitsToPixels(level.Width + 1),
+            Raylib.GetScreenHeight() / UTL.UnitsToPixels(level.Height + 1)
+            );
+
+        scale = Math.Clamp(scale, 0.1f, 4);
+        
         World.New()
             .With(new WorldCamera(true))
             .With<ControllableCamera>()
-            .With(new Position())
-            .With(new Scale(1,1))
+            .With(new Position(level.Width/2f, level.Height/2f, 0))
+            .With(new Scale(scale))
             .With(new Rotation());
     }
 
