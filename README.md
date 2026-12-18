@@ -1,5 +1,5 @@
 # Main ideas
-- Engine itself is just an GameLoop 
+- Engine itself is just a game loop. All logic and features are implemented by game modules and scenes 
 - Game has an entry point class that is derived from abstract class StartPoint
 
 - Game logic is defined in different scenes. Scene is a class that is derived from abstract class Scene
@@ -47,6 +47,7 @@ public sealed class PingPongSystem : ISystem, IGameLogicSystem
     private ECSWorld world;
     private IFilter filter;
 
+    //using DI we get ECSWorld. Then we create filter that with ping pong object archetype
     [Inject]
     private void Inject(ECSWorld world)
     {
@@ -60,6 +61,7 @@ public sealed class PingPongSystem : ISystem, IGameLogicSystem
     
     public void Process()
     {
+        //just doing ping pong logic
         foreach (int entity in filter.Entities)
         {
             ref Position position = ref world.Comp<Position>(entity);
@@ -83,9 +85,10 @@ public sealed class PingPongSystem : ISystem, IGameLogicSystem
 Ping Pong Scene
 
 ```csharp
+//here we derive from WorldScene which already has whole game loop for multiple scene interfaces. And it already has Sprite renderer system
 public sealed class PingPongScene : WorldScene
 {
-    private string SquareSprite = "assets/square.png";
+    private const string SquareSprite = "assets/square.png";
 
     protected override ISystem[] ConfigureSystems()
     {
@@ -94,6 +97,7 @@ public sealed class PingPongScene : WorldScene
 
     protected override void PrepareWorld()
     {
+        //here we create two ping pong entities
         World.New()
             .With(new Position(0, 0, 0))
             .With(Scale.One())
@@ -112,6 +116,7 @@ public sealed class PingPongScene : WorldScene
             .With(new PingPong(new(5,2)))
             .With(Sprite.From(SquareSprite));
 
+        //also we need to create current camera and reset its offset so window bounds are correct
         int cameraEntityId = CameraSystem.CreateCurrentCamera(World, 0, 0, 1).Id;
         World.Comp<WorldCamera>(cameraEntityId).Offset = Vector2.Zero;
     }
