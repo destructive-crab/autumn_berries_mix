@@ -122,3 +122,44 @@ public sealed class PingPongScene : WorldScene
     }
 }
 ```
+
+# How Game Modules work
+1. Game Module is just an singleton service that will be with Game until the end.
+2. Game Modules can implement IGMModuleBoot IGMModuleQuit IGMModuleTick interfaces and do logic when game is booted, when game is quitting and on every frame
+3. Create your Game Module if you need to have singleton service for your game
+4. Game Modules are configured in game start points
+
+# How Game Start Points work
+1. Game Start Point is an entry point that runs Game. Every Game Start Point should derive from GameStartPoint class
+2. Start Point can configure Game Modules. It base GameStartPoint abstract class SceneSwitcher module and DIKernel module are already registered
+3. Start Point should load first game scene
+
+Example of start point for Ping Pong Game
+```csharp
+public sealed class PingPongStartPoint : GameStartPoint
+{
+    public override bool AllowDebug() => false;
+
+    public override Task BuildModules(GMModulesStorage modulesStorage, GMModulesStorage debugStorage)
+    {
+        base.BuildModules(modulesStorage, debugStorage);
+        
+        modulesStorage.AutoRegister<MyGameModule>(new MyGameModule());
+        debugStorage.AutoRegister<MyGameDebugModule>(new MyGameModule());
+
+        return Task.CompletedTask;
+    }
+
+    public override async void Complete()
+    {
+        base.Complete();
+
+        await Game.G<SceneSwitcher>().SwitchTo(new PingPongScene());
+    }
+}
+```
+
+# How DI works
+1. DIKernel is a game module of DI framework that is used in engine. You need to access it by Game.G<DIKernel>()
+2. DIKernel can register core dependencies and local dependencies. Core dependencies are never change in game loop. Local dependencies can be overridden every time new local dependencies are registered. Usually if you use SceneSwitcher you use local dependencies for scene dependencies
+3. Game Modules and Scene Systems are included in InjectWithBase injection method
