@@ -3,6 +3,8 @@ using destruct.DI;
 using destruct.scenes;
 using destruct.ServiceLocators;
 
+namespace destruct;
+
 public abstract class Scene 
 {
     public readonly ServiceLocator<ISystem> Systems = new();

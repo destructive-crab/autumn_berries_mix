@@ -74,6 +74,9 @@ public sealed class GUIStyle
 
     public GUIStyle ImportBorder(int tileSize, string assetPath)
     {
+        LGR.PM("BORDER LOADED");
+
+        
         BorderTileSize = tileSize;
         Border = Assets.Textures.Load(assetPath);
         Assets.Textures.AddToStatic(assetPath);
@@ -172,7 +175,7 @@ public static class deGUI
     
     public static void BeginGUI()
     {
-        if (containers.Count > 0) throw new Exception("Cannot begin GUI until previous GUI is ended");
+        if (containers.Count > 0) EndGUI();
 
         BeginContainer(0, 0, Raylib.GetScreenWidth(), Raylib.GetScreenHeight());
         guiWasOverlapped = false;

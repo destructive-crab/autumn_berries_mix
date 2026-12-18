@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Text;
 using AsepriteDotNet.Common;
 using AsepriteDotNet.IO;
 using AsepriteDotNet.Processors;
@@ -49,6 +51,11 @@ public sealed class RaylibCachedTexture : CachedTexture
     public RaylibCachedTexture(string assetPath)
     {
         texture = Raylib.LoadTexture(assetPath);
+    }
+    
+    public RaylibCachedTexture(string fileExtension, byte[] memory)
+    {
+        texture = Raylib.LoadTextureFromImage(Raylib.LoadImageFromMemory(fileExtension, memory));
     }
 
     ~RaylibCachedTexture() 
@@ -186,25 +193,71 @@ public static class Assets
     public static readonly CacheContainer<AnimationsContainer> AnimationContainers;
     public static readonly CacheContainer<Shader>              Shaders;
     public static readonly CacheContainer<Sound>               Sounds;
+    public static readonly CacheContainer<Font>                Fonts;
 
     private const string AseFileExtensions = ".ase";
+
+    public static Assembly Assembly;
 
     static Assets()
     {
         Textures            = new(LoadRaylibTexture,       UnloadRaylibTexture);
         AnimationContainers = new(LoadAnimationsContainer, UnloadAnimationsContainer);
         Shaders             = new(LoadShader,              Raylib.UnloadShader);
-        Sounds              = new(Raylib.LoadSound,        Raylib.UnloadSound);
+        Sounds              = new(LoadRaylibSound,         Raylib.UnloadSound);
+        Fonts               = new(LoadRaylibFont,          Raylib.UnloadFont);
+    }
+
+    private static string LoadEmbeddedText(string path)
+    {
+        using var stream = Assembly.GetManifestResourceStream(ProcessAssetsPath(path));
+        if (stream == null) throw new FileNotFoundException($"No asset with path {path} found in embedded resources");
+
+        using var reader = new StreamReader(stream, Encoding.UTF8);
+        return reader.ReadToEnd();
+    }
+
+    public static Stream LoadEmbeddedAssetStream(string path)
+    {
+        Stream? stream = Assembly.GetManifestResourceStream(ProcessAssetsPath(path));
+        if (stream == null) throw new FileNotFoundException($"No asset with path {path} found in embedded resources");
+
+        return stream;
+    }
+    private static byte[] LoadEmbeddedAssetBytes(string path)
+    {
+        using MemoryStream ms = new MemoryStream();
+        LoadEmbeddedAssetStream(path).CopyTo(ms);
+        
+        return ms.ToArray();
+    }
+
+    public static string ProcessAssetsPath(string path) => Assembly.GetName().Name + "." + path;
+    
+    private static Sound LoadRaylibSound(string path)
+    {
+        var bytes = LoadEmbeddedAssetBytes(path);
+        
+        return Raylib.LoadSoundFromWave(Raylib.LoadWaveFromMemory(Path.GetExtension(path), bytes));
+    }
+
+    private static Font LoadRaylibFont(string path)
+    {
+        var bytes = LoadEmbeddedAssetBytes(path);
+        return Raylib.LoadFontFromMemory(Path.GetExtension(path), bytes, 32, null, 0);
     }
     
     private static CachedTexture LoadRaylibTexture(string path)
     {
-        if (Path.GetExtension(path) == AseFileExtensions)
+        string assetExtension = Path.GetExtension(path);
+        
+        if (assetExtension == AseFileExtensions)
         {
-            return new AsepriteCachedTexture(SpriteSheetProcessor.Process(AsepriteFileLoader.FromFile(path), null).TextureAtlas.Texture);
+            return new AsepriteCachedTexture(SpriteSheetProcessor.Process(AsepriteFileLoader.FromStream(Path.GetFileNameWithoutExtension(path), LoadEmbeddedAssetStream(path)), null).TextureAtlas.Texture);
         }
         
-        return new RaylibCachedTexture(path);
+        LGR.PM($"loading texture {path}");
+        return new RaylibCachedTexture(assetExtension, LoadEmbeddedAssetBytes(path));
     }
 
     private static void UnloadRaylibTexture(CachedTexture t) 
@@ -215,11 +268,15 @@ public static class Assets
     private static void UnloadAnimationsContainer(AnimationsContainer c)
         => c.Dispose();
 
-    private static Shader LoadShader(string path) => Raylib.LoadShader(null, path);
+    private static Shader LoadShader(string path)
+    {
+        Raylib.LoadShaderFromMemory(null, LoadEmbeddedText(path));
+        return Raylib.LoadShader(null, path);
+    }
 
     public static void LoadMusic(string path, out Music music)
     {
-        music = Raylib.LoadMusicStream(path);
+        music = Raylib.LoadMusicStreamFromMemory(Path.GetExtension(path), LoadEmbeddedAssetBytes(path));
         music.Looping = true;
     } 
     public static void UnloadMusic(CachedMusic music) => music.Dispose(); 

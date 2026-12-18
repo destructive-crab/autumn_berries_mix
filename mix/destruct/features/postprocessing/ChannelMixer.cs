@@ -7,7 +7,7 @@ public sealed class ChannelMixer : PostprocessingOverride
 {
     private Shader shader;
 
-    private const string SHADER_ASSET_PATH = "assets/shaders/postprocessing/channel_mixer.fs";
+    private const string SHADER_ASSET_PATH = "assets.shaders.postprocessing.channel_mixer.fs";
 
     private const string OUT_RED_NAME = "outRed";
     private const string OUT_GREEN_NAME = "outGreen";

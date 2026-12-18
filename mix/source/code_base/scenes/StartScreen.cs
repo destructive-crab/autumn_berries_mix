@@ -1,4 +1,6 @@
 using destruct;
+using destruct.assets;
+using destruct.debug;
 using destruct.DI;
 using destruct.imgui;
 using destruct.editor;
@@ -13,9 +15,11 @@ public sealed class StartScreen : Scene, IDependenciesProvider
 
     protected override void OnSceneLoaded()
     {
-        deGUI.Font = Raylib.LoadFont("assets/font.ttf");
+        LGR.PM("FONT LOADED");
+        deGUI.Font = Assets.Fonts.Load(GUIAssets.MainFont);
+        LGR.PM("FONT LOADED");
         deGUI.NewStyle()
-            .ImportBorder(8, "assets/gui/styles/swag/border.png")
+            .ImportBorder(8, GUIAssets.Border)
             .SetDefaultButtonIdleColor(Color.Gray)
             .SetDefaultButtonHoveredColor(Color.White)
             .SetDefaultButtonPressedColor(Color.Gray);

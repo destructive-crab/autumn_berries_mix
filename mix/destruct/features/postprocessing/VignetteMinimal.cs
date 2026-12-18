@@ -7,7 +7,7 @@ public sealed class VignetteMinimal : PostprocessingOverride
 {
     private Shader shader;
 
-    private const string SHADER_ASSET_PATH = "assets/shaders/postprocessing/vignette.fs";
+    private const string SHADER_ASSET_PATH = "assets.shaders.postprocessing.vignette.fs";
 
     private const string INTENSITY_NAME  = "intensity";
     

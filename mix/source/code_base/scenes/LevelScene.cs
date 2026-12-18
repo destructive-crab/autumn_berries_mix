@@ -1,5 +1,4 @@
 using destruct.assets;
-using destruct.debug;
 using destruct.developer_tools;
 using destruct.DI;
 using destruct.gameplay;
@@ -119,7 +118,7 @@ public sealed class LevelScene : WorldScene, ILevelScene
         
         turnState.StartTurnCycle(new PlayerTurn());
         
-        Game.AudioService.PlayMusic("assets/audio/main_theme.ogg", 40);
+        Game.AudioService.PlayMusic("assets.audio.main_theme.ogg", 40);
 
         float scale = Math.Min(
             Raylib.GetScreenWidth()  / UTL.UnitsToPixels(level.Width + 1),

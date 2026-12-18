@@ -1,5 +1,6 @@
 using System.Numerics;
 using destruct;
+using destruct.assets;
 using Raylib_cs;
 
 public sealed class Cursor : IGMModuleBoot, IGMModuleTick

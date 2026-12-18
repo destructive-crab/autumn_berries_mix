@@ -17,6 +17,6 @@ public class SelectionSoundSystem : ISystem
 
     private void OnSelected(EntityComponentPool<Selected> pool, int entityId)
     {
-        Game.AudioService.PlaySound("assets/audio/click.ogg", 0.4f, Random.Shared.Next(90, 101)/100f);
+        Game.AudioService.PlaySound(SFX.Select, 0.4f, Random.Shared.Next(90, 101)/100f);
     }
 }

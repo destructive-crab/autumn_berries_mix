@@ -20,8 +20,8 @@ public sealed class BackgroundSystem : IPreRendererSystem, IRendererSystem
 
     public BackgroundSystem()
     {
-        noiseShader = Assets.Shaders.Load("assets/shaders/background/noise.fs");
-        cloudsShader = Assets.Shaders.Load("assets/shaders/background/clouds.fs");
+        noiseShader = Assets.Shaders.Load("assets.shaders.background.noise.fs");
+        cloudsShader = Assets.Shaders.Load("assets.shaders.background.clouds.fs");
         
         timeLoc = Raylib.GetShaderLocation(noiseShader, "u_time");
         UpdateScreenSize();

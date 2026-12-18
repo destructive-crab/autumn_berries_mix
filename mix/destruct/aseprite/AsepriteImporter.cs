@@ -11,7 +11,7 @@ public static class AsepriteImporter
 {
     public static AnimationClip[] ImportClips(string assetPath)
     {
-        AsepriteFile file = AsepriteFileLoader.FromFile(assetPath);
+        AsepriteFile file = AsepriteFileLoader.FromStream(Path.GetFileNameWithoutExtension(assetPath), Assets.LoadEmbeddedAssetStream(assetPath));
         SpriteSheet sheet = SpriteSheetProcessor.Process(file, null);
 
         CachedTexture texture 

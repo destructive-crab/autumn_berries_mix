@@ -7,7 +7,7 @@ public sealed class Vignette : PostprocessingOverride
 {
     private Shader shader;
 
-    private const string SHADER_ASSET_PATH = "assets/shaders/postprocessing/vignette.fs";
+    private const string SHADER_ASSET_PATH = "assets.shaders.postprocessing.vignette.fs";
 
     private const string COLOR_NAME      = "color";
     private const string CENTER_NAME     = "center";

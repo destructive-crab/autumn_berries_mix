@@ -18,10 +18,6 @@ public struct Level
 
     public static bool From(string levelPath, out Level level)
     {
-        if (levelPath.StartsWith("assets/"))
-        {
-            levelPath = Path.Combine(AppContext.BaseDirectory, levelPath);
-        }
         string levelJson = File.ReadAllText(levelPath);
 
         Level? deserializedObject = JsonConvert.DeserializeObject<Level?>(levelJson);
