@@ -116,6 +116,9 @@ public sealed class GhostSystem : IGameLogicSystem
 
     private Vec2I CalculateMoveDirection(int ghostId)
     {
+        try
+        {
+
         List<Vec2I> bestPath = null;
         
         Vec2I startPosition = world.TilePosition(ghostId);
@@ -137,6 +140,12 @@ public sealed class GhostSystem : IGameLogicSystem
         }
 
         return bestPath[0] - startPosition;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
     }
 
     private async Task MakeMove(int entity, Vec2I start, Vec2I moveDir, int howManyTimesAlreadyWasRepeated = 0)
@@ -202,7 +211,9 @@ public sealed class GhostSystem : IGameLogicSystem
                 t.DestinationValue = 0;
             });
         }
-        gameMap.AddTileToCell(entity, currentCell);
+
+        LGR.PM($"FHOST FINISHED MOVE TO {currentCell}");
+        gameMap.MoveTile(entity, currentCell);
         world.Comp<EnemyUnit>(entity).ReadyToTakeTurn = false;
             
         async Task<Vec2I> PerformMoveTween(Vec2I nextCell)

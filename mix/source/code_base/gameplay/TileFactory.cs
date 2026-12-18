@@ -90,19 +90,19 @@ public sealed class TileFactory : ITileFactory
                     .With<RendererColor>(new RendererColor(Color.White))
                     .With<BlockCell>()
                     .With<HitSound>(new HitSound(SFX.ChainyHit, 1))
-                    .With(new Health(5,5))
+                    .With(new Health(1,5))
                     .With(new Name("Chainy"))
                     .With(new Description("chain chain chain swag"))
                     .With((ref PlayerUnit u) =>
                          {
                              Entity moveAbility = world.New()
-                                 .With(new UnitAbility(tileEntity.Id, "assets/units/player/move_ability.png"))
+                                 .With(new UnitAbility(tileEntity.Id, UnitsUI.ChainyMoveAbility))
                                  .With(new Name("Move"))
                                  .With(new Description("Allows to move in every direction"))
                                  .With(new MoveAbility());
                              
                              Entity chainsawAttack = world.New()
-                                 .With(new UnitAbility(tileEntity.Id, "assets/units/player/chainsaw_attack_ability.png"))
+                                 .With(new UnitAbility(tileEntity.Id, UnitsUI.ChainyChainsawAbility))
                                  .With(new BasicAttackSkill(1, SFX.Chainsaw));
                              
                              u.Default();

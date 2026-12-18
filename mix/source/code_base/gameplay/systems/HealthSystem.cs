@@ -12,7 +12,8 @@ public sealed class HealthSystem : IGameLogicSystem
 
     private IFilter healthFilter;
     private ECSWorld world;
-
+    [Inject] private GameMap gameMap;
+    
     private readonly Dictionary<int, int> healthLastFrame = new();
     
     [Inject]
@@ -41,6 +42,7 @@ public sealed class HealthSystem : IGameLogicSystem
                         .With<DeleteEntityAfterAnimationFinished>();
                 }
                 
+                gameMap.QuitMap(entity);
                 world.Delete(entity);
             }
             
